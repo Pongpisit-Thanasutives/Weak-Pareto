@@ -1,0 +1,7 @@
+system,margin,n,n_support,n_complete
+space,0.1,5,2,0
+space,0.15,5,1,0
+space,0.2,5,1,0
+time_space,0.1,5,5,0
+time_space,0.15,5,5,0
+time_space,0.2,5,5,0

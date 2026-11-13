@@ -1,0 +1,5 @@
+benchmark,noise,seed,recovered,true_eq,discovered_eq
+Frac. RD (space),0,2,True,"\partial_t u = 0.04\,u + 0.18\,\mathcal{R}_{1.65}u","\partial_t u = 0.04\,u + 0.18\,\mathcal{R}_{1.65}u"
+Frac. RD (space),5,4,False,"\partial_t u = 0.04\,u + 0.18\,\mathcal{R}_{1.65}u","D_t^{0.8000}u = 0.04\,u + 0.17\,\mathcal{R}_{1.39}u"
+Frac. RD (time-space),0,1,True,"D_t^{0.8200}u = 0.03\,u + 0.12\,\mathcal{R}_{1.55}u","D_t^{0.8208}u = 0.03\,u + 0.12\,\mathcal{R}_{1.55}u"
+Frac. RD (time-space),5,3,False,"D_t^{0.8200}u = 0.03\,u + 0.12\,\mathcal{R}_{1.55}u","D_t^{0.6500}u = -0.07\,\mathcal{R}_{0.46}u + 0.18\,\mathcal{R}_{1.57}u"

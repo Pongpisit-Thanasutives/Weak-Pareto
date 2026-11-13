@@ -25,6 +25,10 @@ def integer_time_derivative(U: ArrayLike, order: int, dt: float) -> NDArray[np.f
     U = np.asarray(U, dtype=float)
     if order == 0:
         return U.copy()
+    if dt <= 0 or not np.isfinite(dt):
+        raise ValueError("dt must be finite and positive")
+    if order in (1, 2) and (U.ndim == 0 or U.shape[0] <= order):
+        raise ValueError(f"order {order} needs at least {order + 1} time nodes")
     if order == 1:
         out = np.empty_like(U, dtype=float)
         out[1:-1] = (U[2:] - U[:-2]) / (2.0 * dt)
@@ -44,12 +48,14 @@ def caputo_l1_time(U: ArrayLike, alpha: float, dt: float) -> NDArray[np.float64]
     """Caputo L1 derivative for 0 <= alpha <= 2 on a uniform time grid.
 
     For 1 < alpha < 2, the implementation applies an L1 derivative of order
-    alpha-1 to a finite-difference first derivative.  This is adequate for the
-    benchmark generator/evaluator; publication experiments should use the same
-    backend consistently in both data generation and discovery diagnostics.
+    alpha-1 to a finite-difference first derivative. The weak temporal target
+    uses the transpose of this same discrete operator. Independent solution
+    checks are described in the reproduction guides.
     """
     U = np.asarray(U, dtype=float)
     alpha = float(alpha)
+    if dt <= 0 or not np.isfinite(dt):
+        raise ValueError("dt must be finite and positive")
     if not (0.0 <= alpha <= 2.0):
         raise ValueError("alpha must lie in [0, 2]")
     if abs(alpha - round(alpha)) < 1e-11:

@@ -17,7 +17,8 @@ env/
 .ipynb_checkpoints/
 
 # Local results and caches
-results/
+/results/*
+!/results/nonlinear_bias.csv
 *.log
 
 # Editors and OS
@@ -32,3 +33,14 @@ results/
 *.fls
 *.out
 *.synctex.gz
+
+# External research inputs (fetched and verified locally)
+/data/*.dat
+/external_data/frozen_soil/*.mat
+/external_baselines/yu2025/original/
+
+# Locally reconstructed FADE input bundles
+/reproduce/reference_results/revision_smoothing_matched/inputs/*.npz
+/reproduce/reference_results/revision_smoothing_confirmation/inputs/*.npz
+/reproduce/reference_results/revision_weak_nlm_followup/inputs/*.npz
+/reproduce/reference_results/.restore-fade-*/

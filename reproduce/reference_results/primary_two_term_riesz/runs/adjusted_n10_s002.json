@@ -1,0 +1,332 @@
+{
+  "dataset": "synthetic_two_fractional_rhs",
+  "setting": "adjusted",
+  "seed": 2,
+  "noise_percent": 10.0,
+  "measurement_seed": 9938759694362151644,
+  "measurement_namespace": 20261103,
+  "clean_sha256": "39f0aa0f07db7ddbab3a31ee3d971ed45cb32e4961a6361004e6951901f4c3c3",
+  "noisy_sha256": "bd757959b2e9841e85fc6d3acd34ee36e1b70804a5994b02f59402bfd4d31c31",
+  "grid": [
+    90,
+    128
+  ],
+  "configuration": {
+    "backend": "spectral_l1",
+    "alpha_grid": [
+      0.8,
+      0.807608695652174,
+      0.8152173913043479,
+      0.8228260869565218,
+      0.8304347826086956,
+      0.8380434782608696,
+      0.8456521739130435,
+      0.8532608695652174,
+      0.8608695652173913,
+      0.8684782608695653,
+      0.8760869565217392,
+      0.883695652173913,
+      0.8913043478260869,
+      0.8989130434782608,
+      0.9065217391304348,
+      0.9141304347826087,
+      0.9217391304347826,
+      0.9293478260869565,
+      0.9369565217391305,
+      0.9445652173913044,
+      0.9521739130434782,
+      0.9597826086956521,
+      0.967391304347826,
+      0.975,
+      0.9826086956521739,
+      0.9902173913043478,
+      0.9978260869565216,
+      1.0054347826086956,
+      1.0130434782608695,
+      1.0206521739130434,
+      1.0282608695652173,
+      1.0358695652173913,
+      1.0434782608695652,
+      1.0510869565217391,
+      1.058695652173913,
+      1.066304347826087,
+      1.0739130434782607,
+      1.0815217391304346,
+      1.0891304347826085,
+      1.0967391304347824,
+      1.1043478260869564,
+      1.1119565217391303,
+      1.1195652173913042,
+      1.1271739130434781,
+      1.134782608695652,
+      1.142391304347826,
+      1.15
+    ],
+    "beta_grid": [
+      0.3,
+      0.3482758620689655,
+      0.39655172413793105,
+      0.44482758620689655,
+      0.49310344827586206,
+      0.5413793103448277,
+      0.5896551724137931,
+      0.6379310344827587,
+      0.6862068965517242,
+      0.7344827586206897,
+      0.7827586206896553,
+      0.8310344827586207,
+      0.8793103448275863,
+      0.9275862068965517,
+      0.9758620689655173,
+      1.024137931034483,
+      1.0724137931034483,
+      1.120689655172414,
+      1.1689655172413793,
+      1.217241379310345,
+      1.2655172413793105,
+      1.313793103448276,
+      1.3620689655172415,
+      1.4103448275862072,
+      1.4586206896551726,
+      1.5068965517241382,
+      1.5551724137931036,
+      1.6034482758620692,
+      1.6517241379310348,
+      1.7000000000000002,
+      1.7482758620689658,
+      1.7965517241379312,
+      1.8448275862068968,
+      1.8931034482758624,
+      1.9413793103448278,
+      1.9896551724137934,
+      2.037931034482759,
+      2.086206896551724,
+      2.13448275862069,
+      2.1827586206896554,
+      2.231034482758621,
+      2.279310344827586,
+      2.3275862068965516,
+      2.3758620689655174,
+      2.424137931034483,
+      2.472413793103448,
+      2.520689655172414,
+      2.5689655172413794,
+      2.617241379310345,
+      2.6655172413793107,
+      2.713793103448276,
+      2.7620689655172415,
+      2.810344827586207,
+      2.8586206896551727,
+      2.906896551724138,
+      2.9551724137931035,
+      3.0034482758620693,
+      3.0517241379310347,
+      3.1
+    ],
+    "cmax": 4,
+    "p_values": [
+      0
+    ],
+    "max_patterns_per_c": null,
+    "maxiter": 24,
+    "popsize": 7,
+    "polish": false,
+    "seed": 2,
+    "val_fraction": 0.25,
+    "trim_t": 3,
+    "trim_x": 0,
+    "noise_percent": 0.0,
+    "smooth_sigma_t": 0.0,
+    "smooth_sigma_x": 0.0,
+    "lam_t": 1e-08,
+    "lam_x": 1e-06,
+    "regularized_time_kind": "caputo",
+    "regularized_space_kind": "caputo",
+    "regularized_space_side": "left",
+    "power_mode": "raw",
+    "spectral_riesz": true,
+    "selection": "aic",
+    "sparse_relaxed_tol": 0.08,
+    "two_point_elbow_margin": 0.15,
+    "selected_contribution_prune_tol": 0.0001,
+    "selected_coef_prune_abs_tol": 1e-10,
+    "selected_coef_prune_rel_tol": 0.001,
+    "exact_order_refit": true,
+    "exact_order_polish": true,
+    "alpha_branch_epsilon": 0.001,
+    "branch_aware_time": true,
+    "duplicate_beta_gap": 0.04,
+    "duplicate_penalty": 0.02,
+    "ridge": 0.001,
+    "beta_min_positive": 0.0,
+    "auto_stop": true,
+    "auto_stop_min_c": 2,
+    "auto_stop_patience": 1,
+    "auto_stop_rel_improvement": 0.02,
+    "auto_stop_log10_improvement": 0.015,
+    "auto_stop_use_selection_stability": true,
+    "auto_stop_selection_patience": 1,
+    "progress": false,
+    "progress_de": false,
+    "progress_leave": false,
+    "weak_space_kind": null
+  },
+  "noise_application": "once to the clean field; discovery noise_percent=0",
+  "selected": {
+    "c": 2,
+    "alpha": 0.9080216360160647,
+    "alpha_mode": "fractional_subunit",
+    "p_tuple": [
+      0,
+      0
+    ],
+    "beta_tuple": [
+      0.3,
+      2.753083063528325
+    ],
+    "coefficients": [
+      0.045043729288381,
+      0.005010229930173573
+    ],
+    "train_mse": 4.6536245892104277e-07,
+    "val_mse": 4.4714738761250607e-07,
+    "train_rel_mse": 0.05525452855834053,
+    "val_rel_mse": 0.05245581402329407,
+    "aic": -13703.914161108463,
+    "bic": -13679.695411363433,
+    "objective": -1.2802063690853325,
+    "full_data_rel_l2": 0.2312253704864526,
+    "n_train": 2812,
+    "n_val": 938,
+    "backend": "weak-pareto-de",
+    "equation": "D_t^0.90802 u = (0.045044)*D_x^0.30000 u + (0.0050102)*D_x^2.75308 u",
+    "terms": [
+      [
+        0,
+        0.3
+      ],
+      [
+        0,
+        2.753083063528325
+      ]
+    ]
+  },
+  "metrics": {
+    "symbolic_form_ok": true,
+    "support_power_ok": true,
+    "operator_structure_ok": false,
+    "e_alpha": 0.09197836398393533,
+    "alpha_mode_ok": false,
+    "selected_alpha_mode": "fractional_subunit",
+    "truth_alpha_mode": "integer",
+    "e_beta_max": 0.25000000000000006,
+    "e_xi_max": 0.0991254142303976,
+    "e_xi_l2": 0.09863368375573398,
+    "e_xi_abs_max": 0.0049562707116190055,
+    "val_rel_mse": 0.05245581402329407,
+    "full_data_rel_l2": 0.2312253704864526
+  },
+  "best_by_c": {
+    "1": {
+      "c": 1,
+      "alpha": 0.908281443270904,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.706396314219829
+      ],
+      "coefficients": [
+        0.005763672761370109
+      ],
+      "train_mse": 4.6791008699869833e-07,
+      "val_mse": 4.506644597336933e-07,
+      "train_rel_mse": 0.055583607788077936,
+      "val_rel_mse": 0.05289292447575203,
+      "aic": -13700.56511456824,
+      "bic": -13686.033864721221,
+      "objective": -1.2766024199621246,
+      "full_data_rel_l2": null,
+      "n_train": 2812,
+      "n_val": 938,
+      "backend": "scipy-de:fractional_subunit",
+      "equation": "D_t^0.90828 u = (0.0057637)*D_x^2.70640 u",
+      "terms": [
+        [
+          0,
+          2.706396314219829
+        ]
+      ]
+    },
+    "2": {
+      "c": 2,
+      "alpha": 0.9084260800119158,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.43469056067078093,
+        2.7978755187520026
+      ],
+      "coefficients": [
+        0.05132520984183528,
+        0.004404801119787215
+      ],
+      "train_mse": 4.6536245892104277e-07,
+      "val_mse": 4.4714738761250607e-07,
+      "train_rel_mse": 0.05525452855834053,
+      "val_rel_mse": 0.05245581402329407,
+      "aic": -13703.914161108463,
+      "bic": -13679.695411363433,
+      "objective": -1.2802063690853325,
+      "full_data_rel_l2": null,
+      "n_train": 2812,
+      "n_val": 938,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.90843 u = (0.051325)*D_x^0.43469 u + (0.0044048)*D_x^2.79788 u",
+      "terms": [
+        [
+          0,
+          0.43469056067078093
+        ],
+        [
+          0,
+          2.7978755187520026
+        ]
+      ]
+    }
+  },
+  "auto_stop": {
+    "auto_stop_enabled": true,
+    "stopped_early": true,
+    "stop_c": 2,
+    "reason": "validation improvement plateaued: relative improvement < 0.02 and log10 improvement < 0.015 for 1 consecutive step(s)",
+    "history": [
+      {
+        "c": 1,
+        "best_val_rel_mse": 0.05289292447575203,
+        "relative_improvement_from_previous_c": null,
+        "log10_improvement_from_previous_c": null,
+        "plateau": false,
+        "plateau_count": 0,
+        "selected_c_so_far": null,
+        "selection_stable": false,
+        "selection_stability_count": 0
+      },
+      {
+        "c": 2,
+        "best_val_rel_mse": 0.05245581402329407,
+        "relative_improvement_from_previous_c": 0.008264062855105397,
+        "log10_improvement_from_previous_c": 0.003603949123207828,
+        "plateau": true,
+        "plateau_count": 1,
+        "selected_c_so_far": 2,
+        "selection_stable": false,
+        "selection_stability_count": 0
+      }
+    ]
+  }
+}

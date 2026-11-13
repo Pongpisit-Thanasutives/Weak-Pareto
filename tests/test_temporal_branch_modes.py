@@ -160,5 +160,13 @@ def test_equation_renderer_preserves_fractional_riesz_order_and_integer_time_mod
         [(1, 1.0, -1.0)],
         "integer",
     )
-    assert r"u\,u_x" in nonlinear
+    assert r"u\,D_x^{1}u" in nonlinear
     assert "u^{1}" not in nonlinear
+
+
+def test_low_positive_spatial_order_never_prints_as_identity():
+    from reproduce.make_equations import equation_latex
+
+    text = equation_latex("synthetic_space_fractional_RD", 1.0,
+                          [(0, 0.0, 0.04), (0, 0.001, 0.18)], "integer")
+    assert r"0.04\,u + 0.18\,\mathcal{R}_{0.001}u" in text

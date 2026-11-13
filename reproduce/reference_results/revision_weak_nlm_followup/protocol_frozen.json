@@ -1,0 +1,71 @@
+{
+  "frozen_utc": "2026-11-06T04:00:10.392376+00:00",
+  "protocol": {
+    "schema": "weak-nlm-followup-v1",
+    "benchmark": "paper_FADE_tsfade_fft",
+    "noise_percent": 10,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "arm": "weak_nlm",
+    "n_new_fits": 20,
+    "status": "subsequent exploratory follow-up; original confirmation unchanged",
+    "observations": "the exact archived twenty FADE fields; no regeneration or additional noise",
+    "selection": "one existing NLM configuration fixed before fitting; no tuning on these observations",
+    "denoiser": {
+      "method": "nlm",
+      "backend": "scikit-image",
+      "version": "0.25.2",
+      "halo": 8,
+      "boundary_time": "edge",
+      "boundary_space": "periodic",
+      "patch_size": 5,
+      "patch_distance": 6,
+      "fast_mode": true,
+      "sigma_rule": "rho*sqrt(mean(observed**2)/(3*(1+rho**2/3)));rho=0.10",
+      "sigma_factor": 1.0,
+      "transform": "standardize",
+      "h_rule": "max(0.6*sigma_scaled,0.03)",
+      "clip_percentiles": [
+        0,
+        100
+      ],
+      "preserve_mean_after_crop": true,
+      "fallback_permitted": false
+    },
+    "search": "copy each archived raw-weak configuration, seed and prescribed test windows; no order polishing",
+    "refit": "exact selected orders on all finite rows; same column-normalized ridge; no structure changes",
+    "comparators": [
+      "weak_raw",
+      "strong_gaussian4"
+    ],
+    "comparators_reused": true,
+    "recovery": "support, temporal branch and complete recovery over all twenty fields; same order tolerance0.15 and identity labels",
+    "conditional_errors": "means/sample SD on support-correct fits; no failure imputation",
+    "paired_errors": "comparator minus NLM weak, on support-correct pairs only; positive favours NLM weak",
+    "uncertainty": "Wilson95% for recovery; exploratory paired-t95% for maximum relative coefficient error, separately for each comparator; no multiplicity adjustment",
+    "failure_handling": "retain every identification failure; halt on execution errors; report all exclusions",
+    "scope": "single trajectory with independent measurement noise; no claim of optimal denoising, consistency or general superiority"
+  },
+  "protocol_sha256": "05a1517e74d8aa8ec8849c2404eb185fe40eb0f3a9e96bc1e6bd2fc431caa4f6",
+  "runs_present_at_freeze": 0
+}

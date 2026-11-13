@@ -1,0 +1,10 @@
+{
+  "runs": 70,
+  "paired_input_files": 35,
+  "hashes_verified": 105,
+  "exact_order_refits_verified_in_driver": 70,
+  "stage_metrics_preserved": 70,
+  "nlm_backends_verified": 10,
+  "aggregate_recomputed": true,
+  "source_snapshot_files_verified": 20
+}

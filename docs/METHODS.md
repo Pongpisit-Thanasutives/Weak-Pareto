@@ -6,7 +6,7 @@ The Caputo family is separated into `0<alpha<1`, the exact `alpha=1`
 integer operator, and `1<alpha<2`. Each admitted mode is optimised separately.
 Feature interpolation and local polishing remain within the selected mode, with
 `alpha_branch_epsilon=1e-3` separating fractional bounds from the exact integer
-candidate. The manuscript's empirical validation is restricted to `0<alpha<=1`.
+candidate. The fixed-support superunit diagnostic tests `alpha=1.65`. The corrected two-dimensional implementation also uses separate fractional branches, an exact integer candidate and branch-confined interpolation and polishing. All 95 reported two-dimensional fits use this correction; the earlier single-grid results are retained only as a historical archive.
 This branch mechanism is temporal and Caputo-specific; the spatial order
 families used in the benchmarks vary continuously with order.
 
@@ -39,6 +39,8 @@ For nonlinear terms already present in the original model class,
 =
 \langle u,(D_x^\beta)^*(u^p\phi)\rangle .
 \]
+
+The continuum variance rate assumes that the fixed test has bounded discrete adjoint norm under refinement. The implementation wraps the shortest spatial distance in its Gaussian tests. These windows have a derivative jump at the antipode and need not satisfy that assumption at orders of 1.5 or higher. The finite-grid transpose remains exact.
 
 For periodic FFT-generated directional benchmarks, the weak adjoint is matched to the same spectral operator used by the vanilla backend. If the model-side multiplier is \((ik)^\beta\), then the test-side adjoint uses \(\overline{(ik)^\beta}\). This avoids falsely mixing a periodic FFT dataset with a finite-domain one-sided GL/RL weak operator.
 
@@ -78,7 +80,7 @@ The benchmark output separates symbolic recovery from numerical accuracy:
 - `max_coef_rel_error` reports the largest matched relative coefficient error when benchmark coefficient truth is available.
 - `structure_and_orders_recovered` additionally requires the correct temporal mode, exact identity terms, and an absolute error no greater than `0.15` for every positive temporal or spatial derivative order. This tolerance is used only for reporting; it is not passed to the optimizer.
 
-The value `0.15` is a predefined operational criterion rather than a statistically optimal cutoff. Across the positive true orders in the reported experiments (approximately `0.8` to `2.0`), it corresponds to relative deviations of `7.5%` to `18.75%`. Rescoring the 60 noisy matched runs gives Weak-Pareto recovery totals of `45/60`, `47/60`, and `47/60` at absolute tolerances `0.125`, `0.15`, and `0.175`, while Strong Pareto remains `0/60`. Continuous order errors are therefore reported alongside the binary counts. The supporting per-run and summary files are under `reproduce/reference_results/operator_tolerance_sensitivity/`.
+The value `0.15` is a predefined operational criterion rather than a statistically optimal cutoff. Across the positive true orders in the reported experiments (approximately `0.8` to `2.0`), it corresponds to relative deviations of `7.5%` to `18.75%`. Rescoring the 60 noisy runs in the original unsmoothed comparison gives Weak-Pareto recovery totals of `45/60`, `47/60`, and `47/60` at absolute tolerances `0.125`, `0.15`, and `0.175`, while unregularised Strong Pareto remains `0/60`. Continuous order errors are therefore reported alongside the binary counts. The supporting per-run and summary files are under `reproduce/reference_results/operator_tolerance_sensitivity/`.
 
 ### Post-selection inactive-term pruning
 

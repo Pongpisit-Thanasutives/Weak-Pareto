@@ -74,9 +74,15 @@ def load_creep(path: Path, n_grid: int = 400) -> tuple[int, np.ndarray, np.ndarr
         raise FileNotFoundError(
             f"Missing {path}. See external_data/frozen_soil/README.md for acquisition instructions."
         )
+    if n_grid < 4:
+        raise ValueError("n_grid must be at least 4 to fit two coefficients and an order")
     mat = loadmat(path)
     t_obs = np.asarray(mat["t"], dtype=float).ravel()
     eps_obs = np.asarray(mat["ex"], dtype=float).ravel()
+    if (len(t_obs) != len(eps_obs) or len(t_obs) < 2
+            or not np.all(np.isfinite(t_obs)) or not np.all(np.isfinite(eps_obs))
+            or np.any(t_obs < 0) or len(np.unique(t_obs)) < 2):
+        raise ValueError(f"{path} must have paired finite strains at two or more distinct nonnegative times")
     n_raw = int(len(t_obs))
     t_obs, eps_obs = _deduplicate_by_mean(t_obs, eps_obs)
 
@@ -112,10 +118,11 @@ def fit_at_order(t: np.ndarray, eps: np.ndarray, alpha: float) -> dict:
     integral = fractional_integral_piecewise_constant(eps, h, alpha)
     design = np.column_stack((t**alpha / gamma(alpha + 1.0), integral))
     rows = np.arange(1, len(t))  # the t=0 equation is identically zero
-    coeff, *_ = np.linalg.lstsq(design[rows], eps[rows], rcond=None)
-    fitted = design @ coeff
+    strain_change = eps - eps[0]
+    coeff, *_ = np.linalg.lstsq(design[rows], strain_change[rows], rcond=None)
+    fitted = eps[0] + design @ coeff
     residual = eps - fitted
-    rel = float(np.linalg.norm(residual[rows]) / (np.linalg.norm(eps[rows]) + 1e-14))
+    rel = float(np.linalg.norm(residual[rows]) / (np.linalg.norm(strain_change[rows]) + 1e-14))
     return {
         "alpha": float(alpha),
         "c0": float(coeff[0]),
@@ -138,6 +145,8 @@ def identify(path: Path, spec: SoilSpec, n_grid: int = 400) -> dict:
         method="bounded",
         options={"xatol": 1e-8, "maxiter": 250},
     )
+    if not opt.success:
+        raise RuntimeError(f"Order fit failed for {path}: {opt.message}")
     fit = fit_at_order(t, eps, float(opt.x))
     c0, c1 = fit["c0"], fit["c1"]
     eta = float(spec.stress_mpa / c0)
@@ -187,6 +196,8 @@ def main() -> None:
     parser.add_argument("--n-grid", type=int, default=400)
     args = parser.parse_args()
 
+    if args.n_grid < 4:
+        parser.error("--n-grid must be at least 4")
     data_dir = Path(args.data_dir)
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -209,7 +220,7 @@ def main() -> None:
     (outdir / "manifest.json").write_text(json.dumps({
         "model": "D_t^alpha epsilon = sigma/eta - (E/eta) epsilon",
         "integral_form": "epsilon-epsilon(0) = c0*t^alpha/Gamma(alpha+1) + c1*I_t^alpha epsilon",
-        "quadrature": "left-endpoint product integration on a 400-point PCHIP grid",
+        "quadrature": f"left-endpoint product integration on a {args.n_grid}-point PCHIP grid",
         "alpha_bounds": [0.10, 0.90],
         "data_files_redistributed": False,
         "soil_specs": [asdict(spec) for spec in SOILS],

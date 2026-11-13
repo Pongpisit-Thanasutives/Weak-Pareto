@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "stability",
+    "group": "fade",
+    "arm": "baseline",
+    "n": 5,
+    "support": 5,
+    "complete": 5,
+    "errors_n": 5,
+    "e_alpha": 0.0016063361632664198,
+    "e_beta_max": 0.07198031268085843,
+    "e_xi_l2": 0.08290399968023074,
+    "full_data_rel_l2": 0.022341640547030424,
+    "runtime_seconds_mean": 23.424299332601002
+  },
+  {
+    "stage": "stability",
+    "group": "fade",
+    "arm": "consensus",
+    "n": 5,
+    "support": 5,
+    "complete": 5,
+    "errors_n": 5,
+    "e_alpha": 0.0016059831392573275,
+    "e_beta_max": 0.07197841187646614,
+    "e_xi_l2": 0.08290055178217026,
+    "full_data_rel_l2": 0.02234164053380007,
+    "runtime_seconds_mean": 141.48741539240072
+  },
+  {
+    "stage": "stability",
+    "group": "riesz",
+    "arm": "baseline",
+    "n": 5,
+    "support": 1,
+    "complete": 0,
+    "errors_n": 1,
+    "e_alpha": 0.19999999999999996,
+    "e_beta_max": 0.6030959468434698,
+    "e_xi_l2": 1.110008828529562,
+    "full_data_rel_l2": 0.6471669087179581,
+    "runtime_seconds_mean": 10.171343738599536
+  },
+  {
+    "stage": "stability",
+    "group": "riesz",
+    "arm": "consensus",
+    "n": 5,
+    "support": 1,
+    "complete": 0,
+    "errors_n": 1,
+    "e_alpha": 0.19999999999999996,
+    "e_beta_max": 0.6040523071703542,
+    "e_xi_l2": 1.1117962925894664,
+    "full_data_rel_l2": 0.6408529247215291,
+    "runtime_seconds_mean": 82.36589694199793
+  }
+]

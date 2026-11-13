@@ -1,0 +1,5 @@
+benchmark,noise,e_floor,e_field,support_power_recovered,operator_recovered,seed,reference_seed,reference_clean_sha256
+Frac. RD (space),0,3.032649080393095e-16,9.11823225922585e-05,True,True,2,0,f23de54e9bc23bbad5b9369e7a384eeaa3b9730aec7af2aca9cc035042537d51
+Frac. RD (space),5,3.032649080393095e-16,0.003850165753322709,True,False,4,0,f23de54e9bc23bbad5b9369e7a384eeaa3b9730aec7af2aca9cc035042537d51
+Frac. RD (time-space),0,1.6858159318753594e-16,0.00020022243985331003,True,True,1,0,941cf93846fd8474f57d3aebb0b1dbe2b909fe966092e775632f6c563ac28a37
+Frac. RD (time-space),5,1.6858159318753594e-16,0.004143856555246399,True,False,3,0,941cf93846fd8474f57d3aebb0b1dbe2b909fe966092e775632f6c563ac28a37

@@ -1,5 +1,7 @@
 ## Final branch-aware campaign
 
+Install the requirements and run `python scripts/fetch_benchmark_data.py` from the project root before starting the benchmarks. See [data setup](../data/README.md) for offline verification.
+
 Run the complete affected publication campaign with:
 
 ```bash
@@ -102,7 +104,7 @@ These files list the best equation found at each support size `c`, including `al
 
 ## Candidate library scope
 
-The paper configuration uses an overcomplete RHS class with terms `u^p D_x^beta u`, `p_values=(0,1,2)`, and canonical `cmax=4`. This is broader than the true bundled linear two-term equations, so the proposed method must reject competing nonlinear candidates. The manuscript reproduction drivers override this to `cmax=4`, matching the reported experiments. For a heavier stress test, pass `--cmax 5` or `FPDE_CMAX=5`; this is slower and may require larger DE budgets.
+The paper configuration uses an overcomplete RHS class with terms `u^p D_x^beta u`, `p_values=(0,1,2)`, and canonical `cmax=4`. This is broader than the true benchmark linear two-term equations, so the proposed method must reject competing nonlinear candidates. The manuscript reproduction drivers override this to `cmax=4`, matching the reported experiments. For a heavier stress test, pass `--cmax 5` or `FPDE_CMAX=5`; this is slower and may require larger DE budgets.
 
 ## Yu et al. neural fractional-discovery comparison
 

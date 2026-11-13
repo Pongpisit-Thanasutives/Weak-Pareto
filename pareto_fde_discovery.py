@@ -121,9 +121,12 @@ class DiscoveryConfig:
         Define how vanilla strong-form derivatives are computed.  Weak methods
         read the same config and choose the corresponding weak adjoint operator.
     ``maxiter``/``popsize``
-        Differential-evolution budget.  These are runtime controls and may
+        Differential-evolution budget. These are runtime controls and may
         change between notebook and paper profiles without changing the candidate
         hypothesis class.
+    ``two_point_elbow_margin``
+        Log10 validation-error improvement required to retain c=2 while an elbow
+        front contains only c=1 and c=2. The publication default is 0.15.
     """
 
     backend: DerivativeBackend = "spectral_l1"
@@ -151,6 +154,9 @@ class DiscoveryConfig:
     spectral_riesz: bool = False
     selection: SelectionRule = "elbow"
     sparse_relaxed_tol: float = 0.08
+    # Special threshold used only while an elbow front contains exactly c=1,2.
+    # The publication default is 0.15 in log10 validation-error improvement.
+    two_point_elbow_margin: float = 0.15
 
     # Post-selection pruning for numerically inactive terms. With broad paper
     # libraries, DE may add a competing nonlinear term whose fitted contribution to
@@ -219,6 +225,8 @@ class DiscoveryConfig:
     progress: bool = True
     progress_de: bool = False
     progress_leave: bool = False
+
+    weak_space_kind: str | None = None  # explicit weak-family override, e.g. the bounded ADE control
 
 
 @dataclass
@@ -385,8 +393,9 @@ class FractionalFeatureBank:
             raise ValueError("alpha_grid and beta_grid must be strictly increasing")
         self.alpha_branch_epsilon = float(getattr(config, "alpha_branch_epsilon", 1e-3))
         self.alpha_modes = available_alpha_modes(
-            self.alpha_grid, branch_epsilon=self.alpha_branch_epsilon
-        ) if bool(getattr(config, "branch_aware_time", True)) else tuple()
+            self.alpha_grid, branch_epsilon=self.alpha_branch_epsilon,
+            branch_aware=bool(config.branch_aware_time),
+        )
         self.alpha_mode_grids: dict[str, NDArray[np.float64]] = {}
         self.time_mode_banks: dict[str, NDArray[np.float64]] = {}
         self.time_bank: NDArray[np.float64] | None = None
@@ -433,6 +442,17 @@ class FractionalFeatureBank:
         w = (z - lo) / (hi - lo + EPS)
         return (1.0 - w) * bank[i] + w * bank[i + 1]
 
+    def _target_direct(self, alpha: float) -> NDArray[np.float64]:
+        if self.config.backend == "regularized":
+            raw = regularized_time_derivative(
+                self.U, alpha, self.data.dt, lam=self.config.lam_t,
+                kind=self.config.regularized_time_kind, initial="first",
+            )
+            values = 0.5 * (raw[:, :-1] + raw[:, 1:])
+        else:
+            values = caputo_l1_time(self.U, alpha, self.data.dt)
+        return values.reshape(-1)[self.mask_flat]
+
     def precompute(self, verbose: bool = True) -> None:
         """Precompute all target and spatial derivative features.
         
@@ -460,26 +480,6 @@ class FractionalFeatureBank:
             self.mask_flat = mask.reshape(-1)
             u_cell = 0.25 * (U[:-1, :-1] + U[1:, :-1] + U[:-1, 1:] + U[1:, 1:])
             self.u_flat = u_cell.reshape(-1)[self.mask_flat]
-            t_cols = []
-            if verbose:
-                print(f"[{self.data.name}] precomputing branch-aware regularized time derivatives")
-            self.alpha_mode_grids = {
-                mode: branch_grid(self.alpha_grid, mode, branch_epsilon=self.alpha_branch_epsilon)
-                for mode in self.alpha_modes
-            }
-            for mode, grid_mode in self.alpha_mode_grids.items():
-                rows = []
-                for a in _tqdm(grid_mode, enabled=verbose and cfg.progress, desc=f"time {mode}", leave=cfg.progress_leave):
-                    raw_t = regularized_time_derivative(
-                        U, float(a), self.data.dt, lam=cfg.lam_t,
-                        kind=cfg.regularized_time_kind, initial="first",
-                    )
-                    cell_t = 0.5 * (raw_t[:, :-1] + raw_t[:, 1:])
-                    rows.append(cell_t.reshape(-1)[self.mask_flat])
-                self.time_mode_banks[mode] = np.vstack(rows)
-            # Backward-compatible aggregate bank on the declared grid.
-            for a in self.alpha_grid:
-                t_cols.append(self._target_from_mode(float(a), infer_alpha_mode(float(a))))
             if verbose:
                 print(f"[{self.data.name}] precomputing regularized spatial derivatives: {len(self.beta_grid)} orders")
             x_cols = []
@@ -499,21 +499,6 @@ class FractionalFeatureBank:
             mask = self._cell_mask(U.shape)
             self.mask_flat = mask.reshape(-1)
             self.u_flat = U.reshape(-1)[self.mask_flat]
-            t_cols = []
-            if verbose:
-                print(f"[{self.data.name}] precomputing branch-aware Caputo-L1 time derivatives")
-            self.alpha_mode_grids = {
-                mode: branch_grid(self.alpha_grid, mode, branch_epsilon=self.alpha_branch_epsilon)
-                for mode in self.alpha_modes
-            }
-            for mode, grid_mode in self.alpha_mode_grids.items():
-                rows = []
-                for a in _tqdm(grid_mode, enabled=verbose and cfg.progress, desc=f"time {mode}", leave=cfg.progress_leave):
-                    raw_t = caputo_l1_time(U, float(a), self.data.dt)
-                    rows.append(raw_t.reshape(-1)[self.mask_flat])
-                self.time_mode_banks[mode] = np.vstack(rows)
-            for a in self.alpha_grid:
-                t_cols.append(self._target_from_mode(float(a), infer_alpha_mode(float(a))))
             x_cols = []
             if verbose:
                 print(f"[{self.data.name}] precomputing spectral spatial derivatives: {len(self.beta_grid)} orders")
@@ -522,7 +507,16 @@ class FractionalFeatureBank:
                 x_cols.append(raw_x.reshape(-1)[self.mask_flat])
         else:  # pragma: no cover
             raise ValueError(f"unknown backend {cfg.backend!r}")
-        self.time_bank = np.vstack(t_cols)
+        self.alpha_mode_grids = {
+            mode: branch_grid(self.alpha_grid, mode, branch_epsilon=self.alpha_branch_epsilon)
+            for mode in self.alpha_modes
+        }
+        for mode, nodes in self.alpha_mode_grids.items():
+            rows = [self._target_direct(float(a)) for a in _tqdm(
+                nodes, enabled=verbose and cfg.progress, desc=f"time {mode}", leave=cfg.progress_leave
+            )]
+            self.time_mode_banks[mode] = np.vstack(rows)
+        self.time_bank = np.vstack([self._declared_grid_target(float(a)) for a in self.alpha_grid])
         self.space_bank = np.vstack(x_cols)
         if verbose:
             print(f"[{self.data.name}] feature bank ready: {self.n_points} points in {time.time() - t0:.2f}s")
@@ -541,9 +535,7 @@ class FractionalFeatureBank:
 
     def available_alpha_modes(self) -> tuple[TemporalAlphaMode, ...]:
         """Temporal Caputo modes admitted by the declared search interval."""
-        if self.alpha_modes:
-            return tuple(self.alpha_modes)  # type: ignore[return-value]
-        return (infer_alpha_mode(float(np.mean(self.alpha_grid))),)
+        return self.alpha_modes
 
     def alpha_grid_for_mode(self, mode: TemporalAlphaMode) -> NDArray[np.float64]:
         if mode in self.alpha_mode_grids:
@@ -553,10 +545,21 @@ class FractionalFeatureBank:
     def alpha_bounds(self, mode: TemporalAlphaMode) -> tuple[float, float]:
         return alpha_bounds_for_mode(self.alpha_grid, mode, branch_epsilon=self.alpha_branch_epsilon)
 
+    def _declared_grid_target(self, alpha: float) -> NDArray[np.float64]:
+        # Retain exact values at user-supplied nodes inside an excluded gap
+        # for the compatibility array without offering them to the optimizer.
+        mode = infer_alpha_mode(alpha)
+        nodes = self.alpha_mode_grids.get(mode)
+        if nodes is None or alpha < nodes[0] - 1e-14 or alpha > nodes[-1] + 1e-14:
+            return self._target_direct(alpha)
+        return self._target_from_mode(alpha, mode)
+
     def _target_from_mode(self, alpha: float, mode: TemporalAlphaMode) -> NDArray[np.float64]:
         if mode not in self.time_mode_banks:
-            raise RuntimeError(f"time mode {mode!r} was not precomputed")
+            raise ValueError(f"time mode {mode!r} is outside the declared search interval")
         grid = self.alpha_grid_for_mode(mode)
+        if alpha < grid[0] - 1e-12 or alpha > grid[-1] + 1e-12:
+            raise ValueError(f"alpha={alpha} lies outside the grid for {mode}")
         bank = self.time_mode_banks[mode]
         if mode == "integer":
             return bank[0]
@@ -1038,7 +1041,10 @@ def support_size_sweep(
         if bool(config.auto_stop_use_selection_stability) and len(best_by_c) >= 2:
             try:
                 current_pareto = pareto_front(best_by_c)
-                selected_so_far = select_model(current_pareto, config.selection, config.sparse_relaxed_tol)
+                selected_so_far = select_model(
+                    current_pareto, config.selection, config.sparse_relaxed_tol,
+                    config.two_point_elbow_margin,
+                )
                 selected_c_so_far = int(selected_so_far.c)
                 selection_stable = selected_c_so_far < int(c)
                 selection_stability_count = selection_stability_count + 1 if selection_stable else 0
@@ -1127,6 +1133,8 @@ def pareto_front(best_by_c: dict[int, PDEModel]) -> dict[int, PDEModel]:
 def term_contribution_ratios(
     optimizer: ParetoFDEOptimizer,
     model: PDEModel,
+    *,
+    coefficient_fallback: bool = True,
 ) -> NDArray[np.float64]:
     """Return scale-aware RHS contribution ratios for the selected terms.
 
@@ -1147,6 +1155,10 @@ def term_contribution_ratios(
         return np.zeros(0, dtype=float)
 
     try:
+        if getattr(optimizer.bank, "time_form", None) == "caputo_integral":
+            # The Volterra-form RHS depends on the model order, not on the
+            # last trial visited by differential evolution.
+            optimizer.bank.target(rec.alpha, alpha_mode=rec.alpha_mode)
         X = optimizer.bank.library(rec.p_tuple, rec.beta_tuple)
         X = np.asarray(X, dtype=float)
         finite = np.all(np.isfinite(X), axis=1)
@@ -1160,7 +1172,9 @@ def term_contribution_ratios(
             denom = float(np.sum(np.linalg.norm(contributions, axis=0))) + EPS
         ratios = np.linalg.norm(contributions, axis=0) / max(denom, EPS)
         return np.asarray(ratios, dtype=float)
-    except Exception:
+    except (AttributeError, ValueError):
+        if not coefficient_fallback:
+            return np.zeros(0, dtype=float)
         scale = float(np.max(np.abs(coefs)))
         return np.abs(coefs) / max(scale, EPS)
 
@@ -1201,15 +1215,17 @@ def prune_inactive_selected_terms(
     coefs = np.asarray(rec.coefficients, dtype=float)
     if coefs.size == 0:
         return model
-    ratios = term_contribution_ratios(optimizer, rec)
+    threshold = contribution_tol
+    ratios = term_contribution_ratios(optimizer, rec, coefficient_fallback=False)
     if ratios.size != coefs.size:
         scale = float(np.max(np.abs(coefs)))
         ratios = np.abs(coefs) / max(scale, EPS)
+        threshold = coef_rel_fallback_tol
     keep = [
         i
         for i, c in enumerate(coefs)
         if abs(float(c)) > float(abs_tol)
-        and float(ratios[i]) > float(contribution_tol)
+        and float(ratios[i]) > float(threshold)
     ]
     if len(keep) == len(coefs) or len(keep) == 0:
         return model
@@ -1224,7 +1240,12 @@ def prune_inactive_selected_terms(
     pruned.backend = model.backend
     return pruned
 
-def select_model(candidates: dict[int, PDEModel], rule: SelectionRule = "elbow", sparse_relaxed_tol: float = 0.08) -> PDEModel:
+def select_model(
+    candidates: dict[int, PDEModel],
+    rule: SelectionRule = "elbow",
+    sparse_relaxed_tol: float = 0.08,
+    two_point_margin: float = 0.15,
+) -> PDEModel:
     """Select one model from the Pareto candidates.
     
     Rules
@@ -1259,8 +1280,11 @@ def select_model(candidates: dict[int, PDEModel], rule: SelectionRule = "elbow",
     if len(models) == 1:
         return models[0]
     if len(models) == 2:
+        margin = float(two_point_margin)
+        if not np.isfinite(margin) or margin < 0.0:
+            raise ValueError("two_point_margin must be finite and nonnegative")
         improvement = math.log10(models[0].val_rel_mse + EPS) - math.log10(models[1].val_rel_mse + EPS)
-        return models[1] if improvement > 0.15 else models[0]
+        return models[1] if improvement > margin else models[0]
     x = (cs.astype(float) - cs.min()) / (cs.max() - cs.min() + EPS)
     y = np.array([math.log10(m.val_rel_mse + EPS) for m in models])
     benefit = -y
@@ -1287,9 +1311,8 @@ def run_pareto_discovery(data: GridDataset, config: DiscoveryConfig, output_dir:
     ``summary.json``, ``all_models.csv``, and ``best_by_c.csv``.
 
     When ``output_dir`` is provided and ``export_selected_fde=True``, this also
-    writes ``selected_fde.json``. That file is the bridge to the
-    ``fractional_pinn`` package: it can be loaded as a ``ModelSpec`` for the
-    PINN + Gauss--Jacobi refinement stage.
+    writes ``selected_fde.json``, a portable record of the selected equation,
+    coefficients and operator conventions; see :mod:`selected_fde_io`.
     """
     bank = FractionalFeatureBank(data, config)
     bank.precompute(verbose=verbose)
@@ -1297,7 +1320,9 @@ def run_pareto_discovery(data: GridDataset, config: DiscoveryConfig, output_dir:
     opt = ParetoFDEOptimizer(bank, train_idx, val_idx, config)
     all_models, best_by_c, stop_info = support_size_sweep(opt, config, verbose=verbose)
     pareto = pareto_front(best_by_c)
-    selected_raw = select_model(pareto, config.selection, config.sparse_relaxed_tol)
+    selected_raw = select_model(
+        pareto, config.selection, config.sparse_relaxed_tol, config.two_point_elbow_margin
+    )
     selected = prune_inactive_selected_terms(
         opt,
         selected_raw,

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "space_x4_n5_s000.json",
+    "elapsed_seconds": 41.79916804900131
+  },
+  {
+    "file": "space_x4_n5_s001.json",
+    "elapsed_seconds": 40.72104590500021
+  },
+  {
+    "file": "space_x4_n5_s002.json",
+    "elapsed_seconds": 37.80580550400191
+  },
+  {
+    "file": "space_x4_n5_s003.json",
+    "elapsed_seconds": 36.72003018000032
+  },
+  {
+    "file": "space_x4_n5_s004.json",
+    "elapsed_seconds": 38.25197150900203
+  },
+  {
+    "file": "space_x4_n10_s000.json",
+    "elapsed_seconds": 37.70121460500013
+  },
+  {
+    "file": "space_x4_n10_s001.json",
+    "elapsed_seconds": 15.030091059998085
+  },
+  {
+    "file": "space_x4_n10_s002.json",
+    "elapsed_seconds": 38.420547990997875
+  },
+  {
+    "file": "space_x4_n10_s003.json",
+    "elapsed_seconds": 41.424821894997876
+  },
+  {
+    "file": "space_x4_n10_s004.json",
+    "elapsed_seconds": 38.215565205999155
+  }
+]

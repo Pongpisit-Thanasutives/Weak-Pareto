@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """End-to-end tutorial for weak-form FPDE discovery with Weak-Pareto.
 
-The tutorial uses the bundled FADE benchmark and deliberately small optimizer
+The tutorial uses the FADE benchmark from the data setup step and deliberately small optimizer
 budgets so it runs quickly. It separates the two conceptual stages:
 
 1. construct an adjoint-consistent weak candidate library; and
 2. run Pareto-based best-subset selection over support size and orders.
 
-The publication experiments use broader power sets, support sizes, five seeds,
+The publication experiments use broader power sets, support sizes, multiple seeds,
 and the full optimizer budget; see ``docs/PAPER_RESULTS_GUIDE.md``.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ def run_tutorial(output_dir: Path, noise_percent: float, seed: int) -> dict:
     print(f"Dataset: {data.name}")
     print(f"Grid: {data.U.shape}; truth: {data.truth}")
 
-    # Stage 1: construct weak integral measurements and order-indexed features.
+    # Stage 1: construct weak regression rows and order-indexed features.
     bank = build_weak_candidate_library(
         data,
         config,

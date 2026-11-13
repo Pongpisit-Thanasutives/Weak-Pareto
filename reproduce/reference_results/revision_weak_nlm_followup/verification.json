@@ -1,0 +1,10 @@
+{
+  "n_new_fits": 20,
+  "n_unique_observations": 20,
+  "original_comparators_reused": 40,
+  "protocol_frozen_before_fitting": true,
+  "all_observations_and_grids_match": true,
+  "parent_archive_unchanged": true,
+  "numerical_sources_unchanged": true,
+  "exact_refits_checked": true
+}

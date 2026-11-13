@@ -1,9 +1,7 @@
-"""Validated data inputs for manuscript Figure 1.
+"""Validated inputs for the historical additive-noise graphical overview.
 
-The graphical overview is intentionally assembled from archived publication
-outputs rather than manually copied constants.  This module centralises those
-lookups so the manuscript renderer and regression tests use the same source of
-truth.
+Retained for provenance and regression checks. The current Figure 1 renderer reads the matched smoothing studies and the
+corrected two-dimensional archive for the displayed outcomes.
 """
 from __future__ import annotations
 
@@ -19,12 +17,12 @@ MAIN_ARCHIVE = ROOT / "reproduce" / "reference_results" / "branch_aware_campaign
 GAUSSIAN_ARCHIVE = (
     ROOT / "reproduce" / "reference_results" / "branch_aware_campaign" / "additive_gaussian"
 )
-TWO_D_RESULTS = ROOT / "two_dimensional" / "reference_results" / "per_run_B.jsonl"
+TWO_D_RESULTS = ROOT / "two_dimensional" / "legacy_single_grid_reference_results" / "per_run_B.jsonl"
 
 
 @dataclass(frozen=True)
 class GraphicalOverviewInputs:
-    """Numerical values displayed in the graphical overview."""
+    """Numerical values displayed in the historical graphical overview."""
 
     support_sizes: tuple[int, ...]
     validation_errors: tuple[float, ...]
@@ -59,7 +57,7 @@ def _additive_gaussian_counts() -> tuple[int, int, int]:
     summary = pd.read_csv(GAUSSIAN_ARCHIVE / "summary.csv")
     subset = summary[summary["benchmark"].isin(["FADE", "Fractional Burgers"])]
     if len(subset) != 4:
-        raise RuntimeError("Incomplete additive-Gaussian summary for Figure 1.")
+        raise RuntimeError("Incomplete historical additive-Gaussian overview summary.")
     denominators = set(int(v) for v in subset["n_seeds"])
     if len(denominators) != 1:
         raise RuntimeError("Inconsistent seed counts in the additive-Gaussian summary.")
@@ -71,7 +69,7 @@ def _additive_gaussian_counts() -> tuple[int, int, int]:
 
 
 def _twod_example(seed: int = 1) -> tuple[float, tuple[float, float, float], tuple[float, float, float]]:
-    """Read one fixed 10% multiplicative-noise anisotropic 2-D discovery."""
+    """Read the historical single-grid 10% anisotropic 2-D example."""
     selected = None
     for line in TWO_D_RESULTS.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
@@ -90,7 +88,7 @@ def _twod_example(seed: int = 1) -> tuple[float, tuple[float, float, float], tup
 
 
 def load_graphical_overview_inputs(*, twod_seed: int = 1) -> GraphicalOverviewInputs:
-    """Load and validate every numerical value displayed in Figure 1."""
+    """Load and validate values retained from historical overview versions."""
     progress = pd.read_csv(MAIN_ARCHIVE / "table_progress.csv").sort_values("c")
     selected_rows = progress[progress["selected"].astype(str).str.lower().isin(["true", "1"])]
     if len(selected_rows) != 1:

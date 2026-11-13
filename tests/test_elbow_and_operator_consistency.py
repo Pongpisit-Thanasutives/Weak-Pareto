@@ -37,6 +37,21 @@ def test_signed_elbow_rejects_convex_anti_elbow() -> None:
     assert select_model(candidates, "elbow").c == 1
 
 
+def test_two_point_elbow_margin_is_configurable() -> None:
+    # log10(1 / 0.75) ~= 0.125: c=2 clears 0.10 but not 0.15 or 0.20.
+    candidates = {1: _model(1, 1.0), 2: _model(2, 0.75)}
+    assert select_model(candidates, "elbow", two_point_margin=0.10).c == 2
+    assert select_model(candidates, "elbow", two_point_margin=0.15).c == 1
+    assert select_model(candidates, "elbow", two_point_margin=0.20).c == 1
+
+
+def test_two_point_elbow_margin_rejects_invalid_values() -> None:
+    candidates = {1: _model(1, 1.0), 2: _model(2, 0.5)}
+    import pytest
+    with pytest.raises(ValueError):
+        select_model(candidates, "elbow", two_point_margin=-0.01)
+
+
 def test_periodic_riesz_matches_fourier_mode() -> None:
     n = 64
     beta = 1.7

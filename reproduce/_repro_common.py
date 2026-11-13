@@ -1,16 +1,14 @@
 """Shared helpers for reproducing the paper's tables and figures.
 
-These scripts drive the released package (``dataset_configs``,
-``weak_pareto_fde_discovery``, ``pareto_fde_discovery``) to regenerate every
-non-placeholder number and figure in the manuscript.
+These helpers run the original one-dimensional benchmark tables and figures.
+See reproduce/README.md for the other experiment drivers.
 
 Run from the repository root, e.g.::
 
     PYTHONPATH=. python3 reproduce/make_tables.py --fast
     PYTHONPATH=. python3 reproduce/make_figures.py --fast --figdir /path/to/paper/figures
 
-Omit ``--fast`` for the full publication settings (more seeds, larger DE budget);
-this is slower but reproduces the paper-scale results.
+Omit ``--fast`` to use the original publication settings (more seeds and a larger DE budget).
 """
 from __future__ import annotations
 

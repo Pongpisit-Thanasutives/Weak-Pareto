@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,10 +27,11 @@ PUBLIC_API_MODULES = {
 def main() -> None:
     """Run the static documentation audit and exit nonzero on missing docs."""
     failures: list[str] = []
-    python_files = sorted(
-        p for p in ROOT.rglob("*.py")
-        if "tests" not in p.parts and "__pycache__" not in p.parts
-    )
+    python_files: list[Path] = []
+    ignored = {"tests", "__pycache__", "venv", "env", "build", "dist", "original"}
+    for parent, directories, filenames in os.walk(ROOT):
+        directories[:] = [d for d in directories if d not in ignored and not d.startswith(".")]
+        python_files.extend(Path(parent) / f for f in filenames if f.endswith(".py"))
     for path in python_files:
         rel = path.relative_to(ROOT).as_posix()
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

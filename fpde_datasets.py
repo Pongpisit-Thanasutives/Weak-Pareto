@@ -585,8 +585,9 @@ def load_dataset_by_name(
         dat_path = data_dir / "Convection_diffusion.dat"
         if not dat_path.exists():
             raise FileNotFoundError(
-                f"Could not find {dat_path}. Put Convection_diffusion.dat in the data directory "
-                "or choose one of the synthetic dataset names."
+                f"Could not find {dat_path}. From the project root, run "
+                "python scripts/fetch_benchmark_data.py to install the benchmark fields. "
+                "Use --data-dir for a custom input directory."
             )
         data = load_convection_diffusion(dat_path)
 
@@ -595,9 +596,9 @@ def load_dataset_by_name(
         dat_path = data_dir / "tsfade_fft.dat"
         if not dat_path.exists():
             raise FileNotFoundError(
-                f"Could not find {dat_path}. Put tsfade_fft.dat in the data directory "
-                "or choose one of the synthetic dataset names. It can be downloaded "
-                "from yxn1019/FDE_discovery/dataset/tsfade_fft.dat."
+                f"Could not find {dat_path}. From the project root, run "
+                "python scripts/fetch_benchmark_data.py to install the benchmark fields. "
+                "Use --data-dir for a custom input directory."
             )
         data = load_paper_fade(dat_path)
 

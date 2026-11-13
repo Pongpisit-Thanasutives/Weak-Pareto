@@ -346,6 +346,7 @@ def run_all_methods(args: argparse.Namespace) -> list[dict[str, Any]]:
                 maxiter=args.maxiter,
                 popsize=args.popsize,
                 cmax=args.cmax,
+                p_values=args.p_values,
                 noise_percent=float(noise),
                 seed=int(seed),
                 dataset_names=args.datasets,

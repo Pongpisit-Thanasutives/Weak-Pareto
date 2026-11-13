@@ -1,0 +1,57 @@
+\paragraph{Prespecified initial-spectrum control.}
+For each original Riesz initial field, we retained its smoothed Gaussian
+perturbation $\eta_s$ and replaced only its deterministic three-mode component
+by
+\[
+ \widetilde u_0(x)=\sum_{m=1}^{8}m^{-1/2}
+ \sin\!\left(\frac{2\pi m x}{L}+0.4(m-1)\right)+\eta_s(x).
+\]
+An affine transformation matches the original initial mean and centred
+Euclidean norm for that seed. The modes, amplitudes and phases were fixed
+before fitting. We retained the original equations, sampling grids,
+observation horizons, Gaussian test widths and counts, ridge parameter, power
+set, support-size search, order bounds, differential-evolution budget and
+selection rule. The space-fractional equation uses its original exact
+exponential modal propagation; the time--space equation uses its original
+Caputo L1 recurrence. Thus this comparison changes excitation without changing
+the forward discretisation. The latter remains a shared-discretisation
+benchmark. Its discrepancy from an independent Mittag--Leffler modal solution
+was at most $0.001600$ in relative field norm. We evaluated negative modal
+arguments by a positive Laplace-density integral, avoiding cancellation in an
+alternating series. Doubling the quadrature order and extending its log-rate
+interval changed the reference field by less than $2.5\times10^{-14}$ in
+relative norm. The space-fractional discrepancy was below $3.4\times10^{-16}$.
+
+At $5\%$ and $10\%$ multiplicative noise, we used seeds 0--19 and independent
+measurement streams generated from the same namespace as the primary Riesz
+experiment. Each observed field was fitted twice. The unrestricted fit is the
+discovery result. The oracle diagnostic supplies the exact temporal order and
+branch, $\alpha=1$ or $0.82$, but still searches the RHS powers, support size
+and spatial orders. It is not an automatic selector. The paired fits use
+identical observations, tests, row splits and optimisation seeds. Four
+additional seed-zero clean fits, one per equation and fitting mode, recovered
+the complete operator structure.
+
+The mean clean true-support sensitivities changed from $0.11793$ to $0.22863$
+for space-fractional dynamics and from $0.09743$ to $0.22927$ for time--space
+dynamics. The corresponding mean relative endpoint field changes increased
+from $0.04025$ to $0.21274$ and from $0.06307$ to $0.28175$. These are local
+geometry diagnostics at known truth, not guarantees of discovery. The six
+failed space-fractional oracle fits at $5\%$ all replaced the identity term
+with a positive-order derivative. At $10\%$, all 20 space-fractional oracle
+fits selected one term. For time--space dynamics, every run recovered the
+support size and powers; the oracle's 10 and 11 failures at the two noise
+levels all substituted a positive-order derivative for the identity. Fixing
+the temporal operator therefore does not resolve every ambiguity in the
+spatial library or the support selector.
+
+Temporal bias also persists with broader excitation. In unrestricted
+time--space fits, the mean temporal estimate was $0.7871$ at $5\%$ noise and
+$0.7303$ at $10\%$, compared with the truth $0.82$. Tightening both continuous
+order tolerances from $0.15$ to $0.05$, while retaining strict operator-mode
+matching, changes complete recovery from $11/20$ to $9/20$ at $5\%$ and from
+$10/20$ to $1/20$ at $10\%$. The corresponding oracle counts are $10/20$ at
+either tolerance for $5\%$, and $9/20$ versus $7/20$ for $10\%$. Broader
+excitation permits recovery of Riesz spatial orders in this controlled
+setting, but complete recovery at the declared tolerances should not be read
+as an absence of temporal-order bias.

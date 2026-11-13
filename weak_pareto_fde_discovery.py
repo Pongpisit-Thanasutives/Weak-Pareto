@@ -71,7 +71,7 @@ from temporal_modes import (
     model_mode,
 )
 
-SpaceWeakKind = Literal["riesz", "riemann_liouville", "grunwald_letnikov", "integer"]
+SpaceWeakKind = Literal["caputo", "spectral_directional", "riesz", "riemann_liouville", "grunwald_letnikov", "integer"]
 TimeWeakKind = Literal["caputo", "riemann_liouville", "grunwald_letnikov", "integer"]
 WeakTimeForm = Literal["derivative", "caputo_integral"]
 
@@ -112,33 +112,19 @@ def _default_test_counts(nt: int, nx: int, *, budget: Literal["smoke", "standard
 
 def weak_operator_kinds_for_config(config: DiscoveryConfig, dataset_name: str | None = None) -> tuple[TimeWeakKind, SpaceWeakKind]:
     """Choose weak operator definitions matching a dataset/config convention."""
-    # Time: existing spectral_l1 backend uses Caputo-L1; regularized backend may
-    # be Caputo/RL/GL according to config.regularized_time_kind.
-    tk = str(getattr(config, "regularized_time_kind", "caputo")).lower()
-    time_kind: TimeWeakKind = "caputo" if tk not in {"riemann_liouville", "grunwald_letnikov", "integer"} else tk  # type: ignore[assignment]
-    if str(config.backend) == "spectral_l1":
-        time_kind = "caputo"
-
-    # Space: Riesz synthetic data should use the self-adjoint Riesz operator.
-    # The paper FADE benchmark and bounded ADE control use one-sided GL/RL weak
-    # operators as the closest weak analogue of the directional finite-domain
-    # derivative used in the original candidate library.
-    if bool(getattr(config, "spectral_riesz", False)):
-        space_kind: SpaceWeakKind = "riesz"
-    elif str(config.backend) == "spectral_l1":
-        # The paper FADE benchmark is named ``tsfade_fft`` and the vanilla
-        # backend evaluates D_x^beta with the periodic Fourier multiplier
-        # (i k)^beta.  The weak library must use the exact discrete adjoint of
-        # that same operator, not a one-sided finite-domain GL/RL adjoint.
+    time_kind = "caputo" if config.backend == "spectral_l1" else config.regularized_time_kind
+    if time_kind not in {"caputo", "riemann_liouville", "grunwald_letnikov", "integer"}:
+        raise ValueError(f"unsupported weak temporal operator {time_kind!r}")
+    if config.weak_space_kind is not None:
+        space_kind = config.weak_space_kind
+    elif config.spectral_riesz:
+        space_kind = "riesz"
+    elif config.backend == "spectral_l1":
         space_kind = "spectral_directional"
     else:
-        sk = str(getattr(config, "regularized_space_kind", "riemann_liouville")).lower()
-        if sk in {"caputo", "riemann_liouville"}:
-            space_kind = "riemann_liouville"
-        elif sk in {"grunwald_letnikov", "integer"}:
-            space_kind = sk  # type: ignore[assignment]
-        else:
-            space_kind = "riemann_liouville"
+        space_kind = config.regularized_space_kind
+    if space_kind not in {"caputo", "riemann_liouville", "grunwald_letnikov", "integer", "spectral_directional", "riesz"}:
+        raise ValueError(f"unsupported weak spatial operator {space_kind!r}")
     return time_kind, space_kind
 
 
@@ -165,7 +151,8 @@ class WeakFractionalFeatureBank:
     ``data`` and ``config``
         Clean gridded data plus the shared canonical candidate configuration.
         Noise is injected inside the feature bank using ``config.noise_percent``
-        and ``config.seed`` so all methods see the same noisy realization.
+        and ``config.seed`` by default. Set ``measurement_seed`` to decouple the
+        noise generator from the seed used for fitting.
     ``test_budget``
         ``smoke``/``standard``/``paper`` controls how many weak test functions
         are used.  It changes numerical resolution, not the candidate library.
@@ -201,9 +188,11 @@ class WeakFractionalFeatureBank:
         space_side: Literal["left", "right", "symmetric"] | None = None,
         denoise: DenoiseConfig | None = None,
         time_form: WeakTimeForm = "derivative",
+        measurement_seed: int | None = None,
     ) -> None:
         U = np.asarray(data.U, dtype=float)
-        U = add_multiplicative_uniform_noise(U, config.noise_percent, seed=config.seed)
+        self.measurement_seed = config.seed if measurement_seed is None else measurement_seed
+        U = add_multiplicative_uniform_noise(U, config.noise_percent, seed=self.measurement_seed)
         self.denoise_config = denoise or DenoiseConfig(method="none")
         U, self.denoise_metadata = denoise_spacetime_field(
             U,
@@ -222,8 +211,9 @@ class WeakFractionalFeatureBank:
             raise ValueError("alpha_grid and beta_grid must be strictly increasing")
         self.alpha_branch_epsilon = float(getattr(config, "alpha_branch_epsilon", 1e-3))
         self.alpha_modes = available_alpha_modes(
-            self.alpha_grid, branch_epsilon=self.alpha_branch_epsilon
-        ) if bool(getattr(config, "branch_aware_time", True)) else tuple()
+            self.alpha_grid, branch_epsilon=self.alpha_branch_epsilon,
+            branch_aware=bool(config.branch_aware_time),
+        )
         self.alpha_mode_grids: dict[str, NDArray[np.float64]] = {}
         self.time_mode_banks: dict[str, NDArray[np.float64]] = {}
         nt, nx = U.shape
@@ -234,7 +224,8 @@ class WeakFractionalFeatureBank:
         else:
             n_t, n_x = _default_test_counts(nt, nx, budget=test_budget)
         if time_width is None:
-            # Broad enough to smooth noise, narrow enough to give many independent rows.
+            # Broad enough to average noise while retaining local variation;
+            # overlapping test windows do not give independent regression rows.
             time_width = max(3.0 * data.dt, 0.070 * (float(data.t[-1]) - float(data.t[0]) + data.dt))
         if space_width is None:
             space_width = max(2.0 * data.dx, data.Lx / max(18.0, 0.75 * n_x))
@@ -260,13 +251,21 @@ class WeakFractionalFeatureBank:
         self.weak = SeparableWeakLibrary2D(data.t, data.x, self.time_tests, self.space_tests)
         self.time_kind: TimeWeakKind = auto_time_kind if time_kind is None else time_kind
         self.space_kind: SpaceWeakKind = auto_space_kind if space_kind is None else space_kind
+        if self.time_kind == "integer":
+            if "integer" not in self.alpha_modes:
+                raise ValueError("the integer temporal operator requires alpha=1 in the search interval")
+            self.alpha_modes = ("integer",)
+        if self.space_kind == "integer" and (
+            self.beta_grid.size != 1 or self.beta_grid[0] not in (0, 1, 2)
+        ):
+            raise ValueError("the integer spatial operator requires a fixed beta_grid of (0,), (1,) or (2,)")
         self.time_form: WeakTimeForm = time_form
         if self.time_form == "caputo_integral" and self.time_kind not in {"caputo", "integer"}:
             raise ValueError("caputo_integral time_form is valid only for Caputo/integer time operators")
         self._active_alpha = float(self.alpha_grid[0]) if self.alpha_grid.size else 0.0
         self.space_side = str(config.regularized_space_side if space_side is None else space_side)
         if self.space_side not in {"left", "right", "symmetric"}:
-            self.space_side = "left"
+            raise ValueError(f"unsupported spatial side {self.space_side!r}")
         self.time_bank: NDArray[np.float64] | None = None
         self.time_discretization = (
             "caputo_volterra_integral" if self.time_form == "caputo_integral"
@@ -291,12 +290,14 @@ class WeakFractionalFeatureBank:
         return self.weak.n_rows
 
     def _time_spec(self, alpha: float) -> FractionalOperatorSpec:
-        kind = "caputo" if self.time_kind == "integer" else self.time_kind
-        return FractionalOperatorSpec(kind=kind, order=float(alpha), axis="t", side="left")
+        if self.time_kind == "integer" and infer_alpha_mode(alpha) != "integer":
+            raise ValueError("the integer temporal operator requires alpha=1")
+        return FractionalOperatorSpec(kind=self.time_kind, order=float(alpha), axis="t", side="left")
 
     def _space_spec(self, beta: float) -> FractionalOperatorSpec:
-        kind = self.space_kind
-        return FractionalOperatorSpec(kind=kind, order=float(beta), axis="x", side=self.space_side)  # type: ignore[arg-type]
+        if self.space_kind == "integer" and beta not in (0, 1, 2):
+            raise ValueError("the integer spatial operator requires beta=0, 1 or 2")
+        return FractionalOperatorSpec(kind=self.space_kind, order=float(beta), axis="x", side=self.space_side)  # type: ignore[arg-type]
 
     def precompute(self, verbose: bool = True) -> None:
         """Precompute weak target vectors and common RHS feature columns.
@@ -322,7 +323,7 @@ class WeakFractionalFeatureBank:
         # Backward-compatible aggregate bank; branch-aware target() does not use
         # interpolation across alpha=1.
         self.time_bank = np.vstack([
-            self._target_from_mode(float(a), infer_alpha_mode(float(a))) for a in self.alpha_grid
+            self._declared_grid_target(float(a)) for a in self.alpha_grid
         ])
         # Precompute p=0 for the derivative form. In the optional Caputo-integral
         # diagnostic, alpha also enters the RHS and the feature is evaluated
@@ -407,9 +408,7 @@ class WeakFractionalFeatureBank:
             self.space_feature_cache[p] = np.vstack([self._space_feature_direct(p, float(b)) for b in self.beta_grid])
 
     def available_alpha_modes(self) -> tuple[TemporalAlphaMode, ...]:
-        if self.alpha_modes:
-            return tuple(self.alpha_modes)  # type: ignore[return-value]
-        return (infer_alpha_mode(float(np.mean(self.alpha_grid))),)
+        return self.alpha_modes
 
     def alpha_grid_for_mode(self, mode: TemporalAlphaMode) -> NDArray[np.float64]:
         if mode in self.alpha_mode_grids:
@@ -419,13 +418,27 @@ class WeakFractionalFeatureBank:
     def alpha_bounds(self, mode: TemporalAlphaMode) -> tuple[float, float]:
         return alpha_bounds_for_mode(self.alpha_grid, mode, branch_epsilon=self.alpha_branch_epsilon)
 
+    def _declared_grid_target(self, alpha: float) -> NDArray[np.float64]:
+        # Retain exact values at user-supplied nodes inside an excluded gap
+        # for the compatibility array without offering them to the optimizer.
+        if self.time_kind == "integer":
+            return self.time_mode_banks["integer"][0]
+        mode = infer_alpha_mode(alpha)
+        nodes = self.alpha_mode_grids.get(mode)
+        if nodes is None or alpha < nodes[0] - 1e-14 or alpha > nodes[-1] + 1e-14:
+            return self._target_direct(alpha)
+        return self._target_from_mode(alpha, mode)
+
     def _target_from_mode(self, alpha: float, mode: TemporalAlphaMode) -> NDArray[np.float64]:
         if mode not in self.time_mode_banks:
-            raise RuntimeError(f"time mode {mode!r} was not precomputed")
+            raise ValueError(f"time mode {mode!r} is outside the declared search interval")
+        grid = self.alpha_grid_for_mode(mode)
+        if alpha < grid[0] - 1e-12 or alpha > grid[-1] + 1e-12:
+            raise ValueError(f"alpha={alpha} lies outside the grid for {mode}")
         bank = self.time_mode_banks[mode]
         if mode == "integer":
             return bank[0]
-        return _interp(float(alpha), self.alpha_grid_for_mode(mode), bank)
+        return _interp(float(alpha), grid, bank)
 
     def target(self, alpha: float, alpha_mode: str | None = None) -> NDArray[np.float64]:
         """Return the weak temporal target within one Caputo mode."""
@@ -483,9 +496,10 @@ class WeakFractionalFeatureBank:
     # ``target``/``spatial_feature``/``library`` interpolate precomputed features
     # across the order grid for differential-evolution speed.  The methods below
     # evaluate the weak operators *exactly* at the requested continuous orders, with
-    # no grid and no interpolation.  They are used to refit the final selected model
-    # (and the truth-structure diagnostic) so that the reported coefficients, orders
-    # and residual do not depend on the precompute grid (see refit_selected_exact).
+    # no order-grid interpolation. They refit the final selected model and evaluate
+    # the truth-structure diagnostic directly. The selected support, orders and
+    # optimisation basin can still depend on the precompute grid; only the
+    # conditional feature evaluation removes interpolation error.
     def target_exact(self, alpha: float, alpha_mode: str | None = None) -> NDArray[np.float64]:
         """Weak LHS target evaluated exactly within the selected temporal mode."""
         mode = model_mode(float(alpha), alpha_mode)
@@ -951,7 +965,10 @@ def run_stability_selected_weak_pareto_discovery(
                         opt = ParetoFDEOptimizer(bank, tr, va, cfg_fold)  # type: ignore[arg-type]
                         all_models, best_by_c, stop_info = support_size_sweep(opt, cfg_fold, verbose=False)
                         pareto = pareto_front(best_by_c)
-                        chosen = select_model(pareto, stab.fold_selection_rule or cfg_fold.selection, cfg_fold.sparse_relaxed_tol).canonicalized()
+                        chosen = select_model(
+                            pareto, stab.fold_selection_rule or cfg_fold.selection,
+                            cfg_fold.sparse_relaxed_tol, cfg_fold.two_point_elbow_margin,
+                        ).canonicalized()
                         chosen.backend = "weak-stability-fold"
                         selected_models.append(chosen)
                         records.append({
@@ -1121,6 +1138,8 @@ def run_stability_selected_weak_pareto_discovery(
                 output_dir / "selected_fde.json",
                 dataset_name=data.name,
                 config=config,
+                operator={key: summary["weak_feature_bank"][key] for key in
+                          ("time_kind", "time_form", "time_discretization", "space_kind", "space_side")},
                 metadata={
                     "truth": data.truth,
                     "selection": config.selection,
@@ -1349,7 +1368,9 @@ def run_best_subset_pareto_de(
     """
     all_models, best_by_c, stop_info = support_size_sweep(problem.optimizer, config, verbose=verbose)
     pareto = pareto_front(best_by_c)
-    selected_raw = select_model(pareto, config.selection, config.sparse_relaxed_tol)
+    selected_raw = select_model(
+        pareto, config.selection, config.sparse_relaxed_tol, config.two_point_elbow_margin
+    )
     selected_raw.backend = "weak-pareto-de"
     selected = prune_inactive_selected_terms(
         problem.optimizer,
@@ -1404,6 +1425,7 @@ def run_best_subset_pareto_de(
             "n_weak_rows": int(problem.bank.n_points),
             "test_budget": getattr(problem.bank, "test_budget", None),
             "time_discretization": problem.bank.time_discretization,
+            "time_form": problem.bank.time_form,
         },
         "support_size_progress": rows,
         "best_by_c": {str(c): m.to_dict() for c, m in best_by_c.items()},
@@ -1412,6 +1434,9 @@ def run_best_subset_pareto_de(
         "selected_exact_refit": exact_refit_info,
         "auto_stop": stop_info,
     }
+    measurement_seed = getattr(problem.bank, "measurement_seed", config.seed)
+    if measurement_seed != config.seed:
+        summary["weak_feature_bank"]["measurement_seed"] = measurement_seed
     if output_dir is not None:
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -1421,6 +1446,8 @@ def run_best_subset_pareto_de(
                 output_dir / "selected_fde.json",
                 dataset_name=data.name,
                 config=config,
+                operator={key: summary["weak_feature_bank"][key] for key in
+                          ("time_kind", "time_form", "time_discretization", "space_kind", "space_side")},
                 metadata={"truth": data.truth, "selection": config.selection, "feature_form": "weak"},
             )
             summary["selected_fde_path"] = str(selected_path)
@@ -1481,6 +1508,17 @@ def run_weak_pareto_discovery(
         export_selected_fde=export_selected_fde,
     )
 
+def _exact_coefficients(X: NDArray[np.float64], y: NDArray[np.float64], ridge: float) -> NDArray[np.float64]:
+    if ridge < 0:
+        raise ValueError("ridge must be nonnegative")
+    if ridge == 0:
+        return np.linalg.lstsq(X, y, rcond=None)[0]
+    scales = np.linalg.norm(X, axis=0)
+    scales[scales < EPS] = 1.0
+    Xn = X / scales
+    return np.linalg.solve(Xn.T @ Xn + ridge * np.eye(Xn.shape[1]), Xn.T @ y) / scales
+
+
 def fit_coefficients_for_structure(bank: Any, alpha: float, terms: Sequence[tuple[int, float]], ridge: float = 1e-3, alpha_mode: str | None = None) -> tuple[NDArray[np.float64], float]:
     """Fit coefficients for a fixed truth/probe structure and return rel RMSE.
 
@@ -1488,9 +1526,6 @@ def fit_coefficients_for_structure(bank: Any, alpha: float, terms: Sequence[tupl
     bank supports them, so the truth-structure diagnostic does not inherit any
     order-grid interpolation error; falls back to the interpolated API otherwise.
     """
-    if hasattr(bank, "precompute"):
-        # Caller should have precomputed, but doing it twice is prevented by tests.
-        pass
     if hasattr(bank, "target_exact") and hasattr(bank, "library_exact"):
         try:
             y = bank.target_exact(float(alpha), alpha_mode=alpha_mode)
@@ -1504,11 +1539,9 @@ def fit_coefficients_for_structure(bank: Any, alpha: float, terms: Sequence[tupl
     finite = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
     Xf = X[finite]
     yf = y[finite]
-    scales = np.linalg.norm(Xf, axis=0)
-    scales[scales < EPS] = 1.0
-    Xn = Xf / scales[None, :]
-    coef_n = np.linalg.solve(Xn.T @ Xn + float(ridge) * np.eye(Xn.shape[1]), Xn.T @ yf)
-    coef = coef_n / scales
+    if not len(yf):
+        raise ValueError("cannot fit coefficients without finite regression rows")
+    coef = _exact_coefficients(Xf, yf, ridge)
     resid = yf - Xf @ coef
     rel = float(np.linalg.norm(resid) / (np.linalg.norm(yf) + EPS))
     return coef.astype(float), rel
@@ -1554,12 +1587,14 @@ def _polish_selected_orders_exact(bank: Any, model: PDEModel, config: DiscoveryC
     b_hi = float(bg.max())
     pos = bg[bg > 1e-9]
     b_pos_min = float(pos.min()) if pos.size else float(bg.min())
+    if np.any(np.isclose(bg, 0.0)):
+        b_pos_min = max(b_pos_min, float(config.beta_min_positive))
     uq = np.unique(bg)
     spacing = float(np.median(np.diff(uq))) if uq.size > 1 else 0.05
     delta = max(3.0 * spacing, 0.15)
 
     betas0 = [float(b) for b in model.beta_tuple]
-    is_ident = [b < b_pos_min for b in betas0]
+    is_ident = [b == 0.0 for b in betas0]
     free_idx = [j for j, idj in enumerate(is_ident) if not idj]
 
     def _full_betas(z: NDArray[np.float64]) -> list:
@@ -1583,9 +1618,7 @@ def _polish_selected_orders_exact(bank: Any, model: PDEModel, config: DiscoveryC
         Xf, yf = X[finite], y[finite]
         if Xf.shape[0] == 0:
             return 1e6
-        s = np.linalg.norm(Xf, axis=0); s[s < EPS] = 1.0
-        Xn = Xf / s[None, :]
-        coef = np.linalg.solve(Xn.T @ Xn + float(ridge) * np.eye(Xn.shape[1]), Xn.T @ yf) / s
+        coef = _exact_coefficients(Xf, yf, ridge)
         return float(np.linalg.norm(yf - Xf @ coef) / (np.linalg.norm(yf) + EPS))
 
     beta_bounds = [

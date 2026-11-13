@@ -32,8 +32,7 @@ from weak_pareto_fde_discovery import (  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
-# Scale factors applied to the paper-preset test counts.  1.0 is the setting
-# used for every table and figure in the paper.
+# Scale factors applied to the benchmark preset. 1.0 is the main FADE setting.
 FULL_SCALES = (0.35, 0.5, 0.71, 1.0, 1.41)
 FAST_SCALES = (0.35, 0.5, 1.0, 1.41)
 

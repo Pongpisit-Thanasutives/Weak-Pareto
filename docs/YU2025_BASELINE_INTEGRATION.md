@@ -4,20 +4,21 @@
 
 The upstream Yu et al. source snapshot is **not included** in this supplementary archive because no clear redistribution licence was available. The package contains a newly written adapter, `external_baselines/yu2025/yu_baseline.py`, and a comparison runner, `scripts/run_yu2025_comparison.py`.
 
-Because the upstream snapshot is absent, the packaged campaign cannot independently verify byte identity against an upstream file. The provenance manifest therefore records `yu_original_sha256: null`, `byte_identical: false`, `upstream_snapshot_included: false`, and `upstream_byte_identity_verified: false`. In this context, `byte_identical: false` means **not verified**, not a demonstrated mismatch. No undocumented prior independent check is presented as evidence.
+The archived campaign did not include a second copy of the benchmark data under the upstream snapshot path. Its input-file manifest therefore records `yu_original_sha256: null`, `byte_identical: false`, `upstream_snapshot_included: false`, and `upstream_byte_identity_verified: false`. These fields concern the benchmark data, not the source code. Here, `byte_identical: false` means **not verified**, not a demonstrated mismatch.
 
-The clean field actually consumed by every packaged method, every noisy realisation, and its SHA-256 digest are retained in the run directory. This verifies within-campaign input sharing, but not identity with an absent upstream snapshot.
+The packaged results retain per-run field hashes and fitted models. The clean field is retrieved separately using the verified data script; the comparison runner regenerates and saves each noisy realisation. The archived hashes document within-campaign input sharing, not a comparison with the absent second data copy.
 
 ## What is compared
 
 The declared contemporary neural fractional-discovery framework comparison is limited to FADE. Weak-Pareto and the Yu adapter share:
 
-- the packaged clean field;
+- the same verified external clean field;
 - the nominal governing equation;
 - the target temporal and spatial fractional orders;
 - the same multiplicative-uniform noisy field for each seed;
-- a frozen train/validation split for each run; and
 - the same post hoc recovery definitions.
+
+Each method uses its own fixed train/validation split because weak and pointwise rows differ.
 
 The numerical operator realisations are **different** and are not called mathematically compatible or identical:
 
@@ -26,14 +27,14 @@ The numerical operator realisations are **different** and are not called mathema
 
 The comparison is therefore an end-to-end, method-faithful comparison on shared data, not an operator-identical ablation. The periodic signed-Riesz reaction--diffusion benchmarks are outside this scope and are recorded as `skipped_operator_scope` rather than silently reinterpreted.
 
-## Full framework and optimiser-only variant
+## Adapted neural framework and Yu spline variant
 
 The runner keeps two Yu variants distinct:
 
 1. `yu2025_full`: neural field reconstruction, automatic differentiation, pointwise fractional features, STRidge, and differential-evolution order search;
-2. `yu2025_optimizer_only`: a deterministic tensor-product spline replaces the neural reconstruction, while the Yu fractional-feature and selection stages remain.
+2. `yu2025_optimizer_only`, labelled **Yu spline** in the paper: `RectBivariateSpline(t, x, U, kx=5, ky=5, s=0)` interpolates the observed samples with a quintic spline in each coordinate. It replaces neural-network training and applies no smoothing penalty; fractional differentiation, sparse regression and order optimisation remain. The label describes our adaptation of Yu et al.’s framework. The CLI and archived identifier are retained for compatibility.
 
-The optimiser-only run is not described as the full Yu method. Runtime fields cover the stages executed by each variant. The final manuscript compares them with Weak-Pareto only after both campaigns were run sequentially on the same Apple M4 Pro CPU; the resulting wall-clock values are directly comparable for these tested implementations and configurations, but are not theoretical complexity measures.
+The Yu spline run is a distinct adaptation rather than the full neural framework. Runtime fields cover the stages executed by each variant. The final manuscript compares them with Weak-Pareto only after both campaigns were run sequentially on the same Apple M4 Pro CPU; the resulting wall-clock values are directly comparable for these tested implementations and configurations, but are not theoretical complexity measures.
 
 ## Adapter corrections and reproducibility controls
 
@@ -77,7 +78,7 @@ For the complete branch-aware campaign, use `bash run_branch_aware_campaign.sh r
 
 ## Final packaged outputs
 
-The final Weak-Pareto rows are stored in `reproduce/reference_results/branch_aware_campaign/yu_weak/`. The adapted neural fractional-discovery framework and optimiser-only rows reproduced under the shared CPU environment are stored in `reproduce/reference_results/yu_framework_comparison/`. Both directories retain per-run noise-realisation hashes and the explicit unverified-upstream provenance status.
+The final Weak-Pareto rows are stored in `reproduce/reference_results/branch_aware_campaign/yu_weak/`. The adapted neural fractional-discovery framework and Yu spline rows reproduced under the shared CPU environment are stored in `reproduce/reference_results/yu_framework_comparison/`. Both directories retain per-run noise-realisation hashes and the explicit unverified-upstream provenance status.
 
 ## Citation
 

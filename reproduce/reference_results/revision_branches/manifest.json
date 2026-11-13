@@ -1,0 +1,105 @@
+{
+  "fixed_support": "one linear periodic Riesz term",
+  "alpha": [
+    0.82,
+    1.0,
+    1.65
+  ],
+  "beta": 1.7,
+  "diffusion": 0.12,
+  "noise_percent": [
+    0.0,
+    1.0,
+    5.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "modes_amplitude_phase": {
+    "training": [
+      [
+        1,
+        1.0,
+        0.0
+      ],
+      [
+        2,
+        0.55,
+        0.35
+      ],
+      [
+        3,
+        0.3,
+        -0.25
+      ]
+    ],
+    "calibration": [
+      [
+        1,
+        0.35,
+        -0.45
+      ],
+      [
+        3,
+        1.0,
+        0.65
+      ],
+      [
+        4,
+        0.32,
+        0.2
+      ]
+    ],
+    "test": [
+      [
+        2,
+        0.32,
+        -0.18
+      ],
+      [
+        4,
+        0.75,
+        -0.55
+      ],
+      [
+        5,
+        0.65,
+        0.8
+      ]
+    ]
+  },
+  "prescribed_superunit_initial_rate": 0,
+  "internal_split": "disjoint weak rows from the same field, 25 percent validation",
+  "selection_coefficients": "training-only ridge, no post-selection polish",
+  "near_tie_factor": 1.1,
+  "grid": [
+    96,
+    64
+  ],
+  "horizon": 2,
+  "fit_noise_seed": "seed",
+  "calibration_noise_seed": "100000+seed",
+  "known_input": "initial fields prescribed independently of measured perturbed trajectories",
+  "truth_generation": "Laplace branch-cut quadrature and residues; exponential at alpha=1",
+  "prediction": "Mittag-Leffler series, with Laplace inversion for large alternating terms",
+  "test_error": "positive times only"
+}

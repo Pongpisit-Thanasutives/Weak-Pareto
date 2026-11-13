@@ -1,68 +1,76 @@
-# Paper result-to-script guide
+# Manuscript result-to-script guide
 
-This guide maps each numerical object in the manuscript to the command that
-reproduces it and to the archived reference output shipped with the repository.
-Run commands from the `Supplementary_Code/` directory unless stated otherwise.
-The manuscript labels are more stable than table numbers, so both are shown.
+Use manuscript LaTeX labels or the descriptions below; table numbers can change during typesetting. [Reproduction commands](../reproduce/README.md) give executable commands and dependencies. Archive paths below are relative to `reproduce/reference_results/`. Current noisy Riesz results use `primary_riesz/` throughout, with the separate two-term example in `primary_two_term_riesz/`.
 
-## Main-text figures
+## Current revision evidence
 
-| Manuscript object | LaTeX label | Publication-asset renderer | Full-result reproduction | Output |
-|---|---|---|---|---|
-| Figure 1: graphical overview | `fig:overview` | `python ../Manuscript/make_graphical_overview.py` | Uses the bundled FADE data and archived manuscript values | `../Manuscript/figures/Fig1.{pdf,png}` and `../Manuscript/GraphicalAbstract.{pdf,png}` |
-| Figure 2: weak versus strong robustness | `fig:robustness` | `PYTHONPATH=. python reproduce/render_archived_paper_figures.py --only robustness --figdir ../Manuscript/figures` | `PYTHONPATH=. python reproduce/make_figures.py --only robustness --figdir ../Manuscript/figures` | `../Manuscript/figures/Fig2.{pdf,png}` |
-| Figure 3: Pareto elbow | `fig:pareto` | `PYTHONPATH=. python reproduce/render_archived_paper_figures.py --only pareto --figdir ../Manuscript/figures` | `PYTHONPATH=. python reproduce/make_figures.py --only pareto --figdir ../Manuscript/figures` | `../Manuscript/figures/Fig3.{pdf,png}` |
-| Figure 4: fractional Burgers field and residual separation | `fig:burgers` | `PYTHONPATH=. python reproduce/render_archived_paper_figures.py --only burgers --figdir ../Manuscript/figures` | `PYTHONPATH=. python reproduce/make_figures.py --only burgers --figdir ../Manuscript/figures` | `../Manuscript/figures/Fig4.{pdf,png}` |
+| Result | Driver in `reproduce/` | Reference files |
+|---|---|---|
+| Primary short/fourfold Riesz cohort and wrong spatial-family fits | `revision_primary_riesz.py` | `primary_riesz/runs/`, `summary.csv`, `wrong_family/`; source reuse recorded in `reused_reference_provenance.json` |
+| Riesz main rows, representative equations and representative forward errors | `revision_primary_diagnostics.py` | `primary_riesz/diagnostics/table_main_riesz.csv`, `table_equations_riesz.csv`, `table_forward_riesz.csv` |
+| Riesz local/fitted order sensitivity, full-selector margins and identity alternatives | `revision_primary_diagnostics.py` | `primary_riesz/diagnostics/local_order_summary.csv`, `local_order_profiles.csv`, `fitted_sensitivity.csv`, `full_selector_margin_summary.csv`, `identity_alternatives.json` and supporting files |
+| Untouched-field prediction of all twenty primary short-window space-Riesz 5% fits | `revision_prediction.py` | `primary_riesz/predictions/full_riesz_predictions.csv`, `full_riesz_prediction_summary.json`; each row identifies its source fit |
+| Separate two-term Riesz challenging example (`tab:appendix`) | `revision_two_term_riesz.py` | `primary_two_term_riesz/runs/`, `table_appendix.csv`; unchanged ADE provenance in `ade_provenance.json` |
+| Complete temporal-branch calibration and controlled branch recovery (`tab:branchcontrol`) | `revision_common_field.py` | `revision_branch_calibration/riesz_unrestricted/`, `riesz_linear/`, `control_n0/`, `control_n1/`, `control_n5/`, and combined `summary.csv` |
+| Temporal score/noise mechanism | `revision_temporal_profiles.py` | `revision_temporal_profiles/profiles.csv`, `minima.csv`, `metadata.json`, and profile figures |
+| Expanded, matched denoising comparison | `revision_smoothing.py` | `revision_smoothing_matched/runs.jsonl`, `aggregate.csv`, `aggregate_wilson95.json`, `inputs/`, `verification.json` |
+| Confirmation with twenty new paired noise realizations | `revision_smoothing_confirmation.py` | `revision_smoothing_confirmation/protocol_frozen.json`, `runs.jsonl`, `per_run.csv`, `aggregate.json`, `inputs/`, `verification.json` |
+| Raw pointwise follow-up on the same twenty observations | `revision_raw_pointwise_followup.py` | `revision_raw_pointwise_followup/aggregate.json` and per-seed records. Input arrays and the frozen numerical source come from `revision_smoothing_confirmation/`. |
+| Fixed NLM preprocessing for Weak-Pareto on the same twenty observations | `revision_weak_nlm_followup.py` | `revision_weak_nlm_followup/protocol_frozen.json`, `runs.jsonl`, `aggregate.json`, `inputs/`, and verification records. Subsequent exploratory comparison; original raw-weak/Gaussian-pointwise confirmation is unchanged. |
+| Broader spectral excitation and fixed-temporal-operator diagnostic | `revision_excitation.py`; secondary summaries from `revision_excitation_report.py` | `revision_excitation/runs/`, `fields/`, `summary.csv`, `detail_summary.csv`, `tolerance_rescoring.csv` |
+| Fixed-grid best subset, continuous-fit stability and automatic spatial-family comparison | `revision_additional_selectors.py` | `additional_selectors/grid_summary.csv`, `stability_summary.csv`, `family_summary.csv`, per-run JSON files and `verification.json` |
+| Projected temporal discretisation error and noise floor | `check_projected_target_error.py` | `projected_target_error/projected_target_error.csv`, `reference_checks.json` |
 
-The publication renderer is the fast deterministic route from the archived CSV
-summaries. Figure 4 uses `figure_burgers_curve.csv`, which stores all six plotted
-noise levels; `table_burgers.csv` remains the three-row summary used by Table 8.
-The full-result script reruns the discovery or fixed-structure calculations before
-writing the same manuscript-numbered vector PDF and 600-dpi PNG files. Figure 1 is generated directly from the supplied FADE data and validated archived outputs through `reproduce/graphical_overview_inputs.py`; it contains no generative imagery.
+Branch calibration retains every admitted branch finalist. Its unrestricted comparison can be unavailable when a finalist is nonlinear; the linear solver does not silently discard it. The temporal profiles and fixed-temporal-operator excitation arm use oracle information only for diagnosis. The supplementary family comparison uses a calibration field for selection, whereas the primary Riesz prediction uses an untouched field. These are different experiments.
 
-## Main-text and appendix tables
+The primary archive preserves the provenance of reused records. Its [README](../reproduce/reference_results/primary_riesz/README.md) explains why numerical replay checks for some older records do not establish bytewise field identity. See [RESULTS_STATUS.md](../RESULTS_STATUS.md) for a complete distinction between current, retained and historical evidence.
 
-| Current table | LaTeX label | What it reports | Reproduction entry point |
-|---|---|---|---|
-| Table 1 | `tab:method-positioning` | Method-positioning summary | Manuscript-only literature synthesis; no numerical script |
-| Table 2 | `tab:benchmarks` | Benchmark equations and grids | Definitions in `dataset_configs.py` and `fpde_datasets.py` |
-| Table 3 | `tab:main` | Main 10% benchmark results | `PYTHONPATH=. python reproduce/make_tables.py --only main` |
-| Table 4 | `tab:rdnoise` | Riesz reaction-diffusion at 0%, 2%, 5%, and 10% noise | `PYTHONPATH=. python reproduce/make_tables.py --only rd_noise` |
-| Table 5 | `tab:superunit` | Superunit Caputo diagnostic | `PYTHONPATH=. python reproduce/run_superunit_experiment.py --outdir results/superunit_final --jobs 5` |
-| Table 6 | `tab:robustness` | Weak versus strong-form FADE comparison | `PYTHONPATH=. python reproduce/make_tables.py --only robustness` |
-| Table 7 | `tab:progress` | Best equation at each support size | `PYTHONPATH=. python reproduce/make_tables.py --only progress` |
-| Table 8 | `tab:burgers` | Nonlinear Burgers recovery margin | `PYTHONPATH=. python reproduce/make_tables.py --only burgers` |
-| Table 9 | `tab:frozen-soil` | Frozen-soil Kelvin fits | `PYTHONPATH=. python real_data/frozen_soil_creep_weak.py --data-dir external_data/frozen_soil --outdir results/frozen_soil_creep` |
-| Table 10 | `tab:twod` | Two-dimensional directional recovery | `cd two_dimensional && ./run_all.sh publication` |
-| Table 11 | `tab:runtime` | Runtime and search budget | `PYTHONPATH=. python reproduce/make_tables.py --only runtime` |
-| Table 12 | `tab:ablation` | Weak-library, continuous-order, and polishing ablation | `PYTHONPATH=. python reproduce/make_ablation.py` |
-| Table 13 | `tab:conditioning` | Fixed-dictionary conditioning | `PYTHONPATH=. python reproduce/make_tables.py --only conditioning` |
-| Table 14 | `tab:searchranges` | Declared search domains | `dataset_configs.py`; export with `python scripts/export_canonical_configs.py` |
-| Table 15 | `tab:appendix` | Challenging ADE and two-term Riesz cases | `PYTHONPATH=. python reproduce/make_tables.py --only appendix` |
-| Table 16 | `tab:ksens` | Sensitivity to weak-row count | `PYTHONPATH=. python reproduce/make_ksens.py` |
-| Table 17 | `tab:gaussian-noise` | Additive-Gaussian robustness | `PYTHONPATH=. python scripts/run_alternative_robustness.py --conditions additive_gaussian --noise 10 --seeds 0 1 2 3 4 --restart --outdir results/alternative_robustness` |
-| Table 18 | `tab:forward` | Forward-model validation | `PYTHONPATH=. python reproduce/make_forward.py` |
-| Table 19 | `tab:equations` | Representative discovered equations | `PYTHONPATH=. python reproduce/make_equations.py` |
-| Table 20 | `tab:twod-width` | Two-dimensional window-width sensitivity | `cd two_dimensional && ./run_all.sh publication` |
-| Table 21 | `tab:twod-resolution` | Two-dimensional resolution check | See `two_dimensional/resolution_112/README.md` |
-| Table 22 | `tab:yu` | Adapted Yu-framework comparison | `FPDE_DEVICE=cpu bash scripts/run_yu2025_comparison.sh` |
+## Main tables and retained original evidence
 
-## Mathematical and diagnostic appendices
-
-| Claim or diagnostic | Script |
+| LaTeX label | Current source |
 |---|---|
-| Proposition 1 variance scaling | `python reproduce/check_variance_scaling.py` |
-| Riesz and Caputo operator convergence | `PYTHONPATH=. python reproduce/check_operator_convergence.py` |
-| Nonlinear weak-feature bias | `PYTHONPATH=. python reproduce/check_nonlinear_bias.py` |
-| Oracle temporal-order profiles | `PYTHONPATH=. python reproduce/profile_temporal_order.py` |
+| `tab:method-positioning` | Authored manuscript comparison and `Manuscript/references.bib`. |
+| `tab:benchmarks`, `tab:searchranges` | `fpde_datasets.py`, `dataset_configs.py`, `scripts/export_canonical_configs.py`. |
+| `tab:main` | FADE/Burgers rows from `branch_aware_campaign/main/table_main.csv`; Riesz rows from `primary_riesz/diagnostics/table_main_riesz.csv`. |
+| `tab:rdnoise` | `primary_riesz/summary.csv` and its seed-level fits. Original shared-stream Riesz noise tables are historical. |
+| `tab:local-identifiability` | Retained clean oracle results in `order_identifiability/`; refreshed noisy Riesz profiles in `primary_riesz/diagnostics/`. |
+| `tab:superunit` | `superunit_final/` for the original five-seed diagnostic; `revision_comparators/` experiment `superunit1` for the twenty-seed 1% replication. |
+| `tab:robustness` | Original FADE comparison in `branch_aware_campaign/main/`; twenty-seed FADE 20% results in `revision_comparators/`, experiment `fade20`. |
+| `tab:ablation` | Original controls and full-polish row in `branch_aware_campaign/main/`; current raw no-polish and Gaussian-smoothed rows in `revision_smoothing_matched/`, with the matched coefficient refit. |
+| `tab:progress`, `tab:burgers`, `tab:runtime`, `tab:conditioning`, `tab:ksens` | Retained support-size, Burgers, timing, conditioning and weak-row-count files in `branch_aware_campaign/main/`; corresponding original `make_tables.py`/`make_ksens.py` commands. |
+| `tab:elbow-margin-sensitivity` | Current Riesz full selections in `primary_riesz/diagnostics/`; retained non-Riesz controls in `revision_selector/`. Earlier restricted profiles remain explicitly diagnostic. |
+| `tab:appendix` | `primary_two_term_riesz/table_appendix.csv`: refreshed two-term Riesz rows and unchanged ADE rows. |
+| `tab:forward`, `tab:equations` | Riesz rows from `primary_riesz/diagnostics/table_forward_riesz.csv` and `table_equations_riesz.csv`; unchanged non-Riesz rows from the original main archive. |
+| `tab:gaussian-noise` | `branch_aware_campaign/additive_gaussian/`; generated by `scripts/run_alternative_robustness.py`. |
+| `tab:frozen-soil` | `real_data/frozen_soil_creep_weak.py` and `frozen_soil/`; [raw-data guide](../external_data/frozen_soil/README.md). |
+| `tab:twod`, `tab:twod-width`, `tab:twod-resolution` | Corrected implementation and archives indexed by the [2D guide](../two_dimensional/README.md). |
+| `tab:yu` | `yu_framework_comparison/` and `branch_aware_campaign/yu_weak/`. The operators differ, so recovery is agreement with the nominal FADE equation; timings concern the documented CPU and budgets. |
 
-## Full campaigns
+Original table emitters can reproduce historical outputs, including superseded Riesz rows. They do not by themselves regenerate every revised table. `revision_riesz/`, `revision_branches/` and old `revision_comparators/fade10` outputs are not the current sources for the corresponding revised claims.
 
-- Complete internal manuscript campaign: `reproduce/run_all.sh --jobs 2`
-- Final branch-aware campaign, including additive Gaussian and Weak-Pareto rows
-  for the neural comparison: `bash run_branch_aware_campaign.sh results/normalized_metric_final 5`
-- Fast software check only: `reproduce/run_all.sh --smoke`
+## Figures
 
-Archived publication outputs are under `reproduce/reference_results/`. Fast or
-smoke profiles verify the software path but must not be used to replace the
-reported publication numbers.
+Run the commands from the repository root. The renderers write to `results/figures/`.
+
+| Figure | Renderer and inputs |
+|---|---|
+| `fig:overview` | `python -m reproduce.make_graphical_overview`. The heatmap uses the clean FADE field obtained with `python scripts/fetch_benchmark_data.py` and the original seeded additive-noise formula. The elbow and FADE fit come from `branch_aware_campaign/main/`, complete-recovery counts for the same twenty observations from `revision_smoothing_confirmation/` and `revision_raw_pointwise_followup/`, and the 2D fit from `two_dimensional/reference_results/per_run_B.jsonl`. |
+| Graphical abstract | Original conceptual artwork supplied in the separate manuscript package as `GraphicalAbstract.pdf`. |
+| `fig:robustness` | `python -m reproduce.render_archived_paper_figures --only robustness`; retained FADE `table_robustness.csv`, using the unregularised pointwise baseline. |
+| `fig:pareto` | Same renderer with `--only pareto`; retained `table_progress.csv`. |
+| `fig:burgers` | Same renderer with `--only burgers`; retained `figure_burgers_curve.csv`. |
+| Temporal score/noise profiles | `revision_temporal_profiles.py`; current profile CSVs and separate temporal branches. |
+
+## Mathematical checks
+
+| Quantity | Verification source |
+|---|---|
+| Fixed-test variance and pointwise spectral noise | `reproduce/check_variance_scaling.py` |
+| Periodic Riesz and Caputo discretisation | `reproduce/check_operator_convergence.py` |
+| Quadratic weak-feature noise bias | `reproduce/check_nonlinear_bias.py` |
+| Local spatial-order sensitivity | `reproduce/run_local_order_identifiability.py`; primary noisy refresh above |
+| Projected target error/noise | `reproduce/check_projected_target_error.py` |
+| Covariance-aware temporal noise profiles | `reproduce/revision_temporal_profiles.py` |
+| Branch propagation/calibration, identity diagnostics, supplementary selectors | `tests/test_branch_validation.py`, `tests/test_primary_riesz_protocol.py`, `tests/test_supplementary_selectors.py` |
+
+[TEST_RESULTS.md](../TEST_RESULTS.md) records validation performed on the release; the presence of a script or reference output is not a claim that every historical campaign was rerun.

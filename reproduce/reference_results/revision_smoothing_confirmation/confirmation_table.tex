@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Confirmation on 20 new paired noise realizations (seeds 100--119) of the fixed FADE trajectory at 10\% multiplicative noise. The Gaussian width is fixed at four grid intervals. Order polishing is disabled; both methods refit coefficients at exact selected orders on all valid rows. Parameter errors are means $\pm$ sample standard deviations conditional on support/power recovery.}
+\label{tab:smoothing-confirmation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccrrrr}
+\toprule
+Method & Support & Complete & $e_\alpha$ & $e_\beta^{\max}$ & $e_\xi^{\max}$ & $e_{\xi,2}$ \\
+\midrule
+Weak, raw & 20/20 & 17/20 & $0.0034\pm0.0033$ & $0.0667\pm0.0641$ & $0.1255\pm0.1368$ & $0.0903\pm0.1003$ \\
+Pointwise, Gaussian 4 & 20/20 & 18/20 & $0.0120\pm0.0032$ & $0.0844\pm0.0539$ & $0.1666\pm0.1259$ & $0.0922\pm0.0770$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The paired coefficient-error contrast uses 20/20 pairs with jointly correct support. The mean pointwise-minus-weak difference is $0.041126$, with a prespecified paired-$t$ 95\% interval $[-0.025231, 0.107482]$ and $19$ degrees of freedom. The comparison is conditional on this trajectory and fixed preprocessing; the earlier five seeds are not pooled into it.

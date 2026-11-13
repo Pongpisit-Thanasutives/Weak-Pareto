@@ -1,0 +1,11 @@
+{
+  "half_order_max_abs_error": 2.220446049250313e-16,
+  "modal_volterra_max_abs_error": {
+    "0.82": 1.6220074727790745e-08,
+    "1.0": 1.2312373343092986e-13,
+    "1.65": 5.861977570020827e-14
+  },
+  "jacobi_nodes": 256,
+  "source": "continuum Volterra equation",
+  "volterra_acceptance_tolerance": 2e-06
+}

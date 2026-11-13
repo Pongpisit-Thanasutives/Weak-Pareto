@@ -8,11 +8,10 @@ authors:
     email: pongpisit.thanasutives@riken.jp
   - family-names: Kawahara
     given-names: Yoshinobu
-version: 1.0.0
-date-released: 2026-08-02
 abstract: >-
   Reference implementation and reproducibility package for adjoint-consistent
   weak-form discovery of fractional differential equations with Pareto-based
   best-subset selection over discrete term types and continuous orders.
+license: MIT
 repository-code: "https://github.com/Pongpisit-Thanasutives/Weak-Pareto"
 url: "https://github.com/Pongpisit-Thanasutives/Weak-Pareto"

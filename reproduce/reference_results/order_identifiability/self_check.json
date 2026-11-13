@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "benchmark": "FADE",
+      "sensitivity_step": 0.5016611078264885,
+      "sensitivity_half_step": 0.5016611129321679,
+      "relative_step_difference": 1.0177546539190326e-08,
+      "projection_identity_ratio": 1.0000846497523566
+    },
+    {
+      "benchmark": "Frac. RD (space)",
+      "sensitivity_step": 0.11810773795685695,
+      "sensitivity_half_step": 0.11810773803763663,
+      "relative_step_difference": 6.839491623157389e-10,
+      "projection_identity_ratio": 1.0000332400160612
+    },
+    {
+      "benchmark": "Frac. RD (time-space)",
+      "sensitivity_step": 0.09644800798957541,
+      "sensitivity_half_step": 0.09644800810391418,
+      "relative_step_difference": 1.1854964846580744e-09,
+      "projection_identity_ratio": 1.0000209800322948
+    },
+    {
+      "benchmark": "Fractional Burgers",
+      "sensitivity_step": 1.6099278491055653,
+      "sensitivity_half_step": 1.609927851690151,
+      "relative_step_difference": 1.6054046483468732e-09,
+      "projection_identity_ratio": 1.000042284497583
+    }
+  ]
+}

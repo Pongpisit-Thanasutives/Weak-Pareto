@@ -1,0 +1,13 @@
+benchmark,margin,n,n_support,n_complete,n_fitted_sensitivity,sensitivity_median,sensitivity_min,sensitivity_max
+FADE,0.1,5,5,5,,,,
+FADE,0.15,5,5,5,5,0.4198418971738249,0.419222132060039,0.5334534581166444
+FADE,0.2,5,5,5,,,,
+Fractional Burgers,0.1,5,5,5,,,,
+Fractional Burgers,0.15,5,5,5,5,1.6103054915783568,1.609653169860297,1.6125326325252096
+Fractional Burgers,0.2,5,5,5,,,,
+Frac. RD (space),0.1,5,5,0,,,,
+Frac. RD (space),0.15,5,3,0,5,0.16126476141270515,0.054033249989722046,0.3509942666857103
+Frac. RD (space),0.2,5,1,0,,,,
+Frac. RD (time-space),0.1,5,5,0,,,,
+Frac. RD (time-space),0.15,5,5,0,5,0.05782367664593659,0.042814669680264344,0.10688456674811109
+Frac. RD (time-space),0.2,5,5,0,,,,

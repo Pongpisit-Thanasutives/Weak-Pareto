@@ -1,0 +1,6 @@
+# Preserve reproducibility checksums on all platforms. Archived CSV files use mixed line endings.
+* text=auto eol=lf
+*.csv -text
+*.npz binary
+*.pdf binary
+*.png binary

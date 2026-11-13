@@ -15,10 +15,12 @@ The files are not redistributed in this package because the upstream source
 does not provide a clear data-redistribution licence. Download the files from the authors' public repository:
 
 ```text
-https://github.com/yxn1019/FDE_discovery/tree/main/dataset
+https://github.com/yxn1019/FDE_discovery/tree/61179b6836ba5483177d3735c4cccc3a8ebb036b/dataset
 ```
 
-Copy the two files into this directory and run:
+The revision retrieved both files from this commit, matched both SHA-256 hashes listed below, and reproduced the published table to its displayed precision. The silt file contains 43 measurements at 42 unique observation times. The fit appends the assumed zero initial strain for both materials.
+
+From the project root, obtain and verify both files with `python scripts/fetch_benchmark_data.py --with-frozen-soil`. For offline use, copy the two original files into this directory and verify them and the ADE/FADE fields with `python scripts/fetch_benchmark_data.py --with-frozen-soil --check-only`. Then run:
 
 ```bash
 PYTHONPATH=. python real_data/frozen_soil_creep_weak.py \

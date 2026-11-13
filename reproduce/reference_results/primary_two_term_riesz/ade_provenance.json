@@ -1,0 +1,44 @@
+{
+  "ade_source": "branch_aware_campaign/main/table_appendix.csv",
+  "ade_source_sha256": "a3e089283cd9d38f21ad8cfc24763cb3bd00b9216c8c71daf35458eaf06f51b2",
+  "ade_rows_unchanged": [
+    {
+      "benchmark": "ADE",
+      "regime": "default",
+      "setting": "default",
+      "noise_percent": "10.0",
+      "n_seeds": "5",
+      "support_power_recovery": "0",
+      "operator_structure_recovery": "0",
+      "e_alpha": "nan",
+      "e_alpha_sd": "nan",
+      "e_beta_max": "nan",
+      "e_beta_max_sd": "nan",
+      "e_xi_max": "nan",
+      "e_xi_max_sd": "nan",
+      "e_xi_l2": "nan",
+      "e_xi_l2_sd": "nan",
+      "full_data_rel_l2": "0.03056361475776761",
+      "full_data_rel_l2_sd": "0.007599601784247379"
+    },
+    {
+      "benchmark": "ADE",
+      "regime": "adjusted",
+      "setting": "$p\\in\\{0\\}$",
+      "noise_percent": "10.0",
+      "n_seeds": "5",
+      "support_power_recovery": "4",
+      "operator_structure_recovery": "0",
+      "e_alpha": "0.016238885152174337",
+      "e_alpha_sd": "0.002956180649498279",
+      "e_beta_max": "0.16660825158448922",
+      "e_beta_max_sd": "0.21005203607247372",
+      "e_xi_max": "0.45631592493124806",
+      "e_xi_max_sd": "0.1857887142230775",
+      "e_xi_l2": "0.15082864408165136",
+      "e_xi_l2_sd": "0.019740690826643325",
+      "full_data_rel_l2": "0.03712420726318341",
+      "full_data_rel_l2_sd": "0.00354941409560442"
+    }
+  ]
+}

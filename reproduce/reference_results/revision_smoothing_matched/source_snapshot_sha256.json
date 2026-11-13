@@ -1,0 +1,22 @@
+{
+  "fpde_derivatives.py": "f9ca5ce750158f08186c70e4be2c3386f5e6dde877b407c47e49c294e8fd4872",
+  "conftest.py": "aa6b72a6b2da71b239b527d93cb49d612b65c06f96b8bf65b14dd3bc73af8b75",
+  "supplementary_selectors.py": "e57030edb172582e658f5008a3d4b28e75d9bc9d3e46fa09b48a430c8f12771a",
+  "regfracdiff.py": "ad2723e80434805b802abaa21ba42e8d1f86d3230dadf3634a3c4845e930436a",
+  "fpde_datasets.py": "1400525ffc02935c13c91e9e4939773b6b9674533981bef415b5443764087100",
+  "identity_ambiguity.py": "1f6f333739325b3c9121f200c01bed8ac81d3d2eb6744e723df6cf5d7c728614",
+  "weak_pareto_fde_discovery.py": "aad291006008986e4adbea1cda8d44695cb04322c9b39613b2a2dfe40f139858",
+  "branch_validation.py": "abe81aca68a6454486e72ebfefe39aeb9101a880a8a999214e8cd783778587d1",
+  "selected_fde_io.py": "2d315d1faf898482c1dcd12e645ded6eb34d3b8ad270d6e16341f6dc8ea8487f",
+  "fractional_weak_form.py": "89e88d8ee71e1c2a21dd3eb5ca4c7610265044aebbc01194794e88abdf0ef389",
+  "pareto_fde_discovery.py": "ec5e47af14714ac93a7f2d166cc27d1f7565b0d436745fa24cd172e1ca26d1db",
+  "baselines.py": "d98bbcc4d1629295376b48267c350b5e2feb300424bdce5a5a31d63a8c27aa78",
+  "denoising.py": "0f0446ab4f1b1b4430fcfeb625fb7b08a66cc0c4e3b9d343895fd3a35b7f27c8",
+  "dataset_configs.py": "01b7555441f2e019d123be6625e5c5947827cfcfed020cd158ed40a62be37473",
+  "temporal_modes.py": "bc2fc3c7c10a21d6fde8baf50b4ebd5f5cafa7c424a7b75a65337b6b2914c0b4",
+  "reproduce/_repro_common.py": "e8a0154fa91459310b26f26eaf0701f30d7454711133eb0920b4a107273fae38",
+  "reproduce/_revision_io.py": "709451e466e8d3074f6564fb944d882c492af1739978cb19e4cea90a3cf50135",
+  "reproduce/revision_smoothing.py": "0acada4e94997b75bf5c981a96fe36426a7d4c9e6318510934993d31c7c585f7",
+  "requirements.txt": "347fcd8df9df7121db2b91f71e0c4f181ac2e61dc92d0223598423b8fdbf29c7",
+  "requirements-denoising.txt": "07234fc5113e761524b4e2d6a1aa3e8ba844ef4d3cde0d39b5b4d98a5f5433dd"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Complete resumable branch-aware publication campaign.
+# Original one-dimensional campaign, additive-noise check and Weak-Pareto rows of the Yu comparison.
 #
 # Usage:
 #   bash run_branch_aware_campaign.sh [RESULT_ROOT] [JOBS]
@@ -35,7 +35,7 @@ fi
 printf '\n[1/4] Running the complete test suite...\n'
 python3 -u -m pytest -q | tee "$RESULT_ROOT/pytest.log"
 
-printf '\n[2/4] Regenerating all internal manuscript experiments...\n'
+printf '\n[2/4] Regenerating the original one-dimensional benchmarks...\n'
 bash reproduce/run_all.sh \
   --jobs "$JOBS" \
   --outdir "$RESULT_ROOT/main" \
@@ -53,7 +53,7 @@ python3 -u scripts/run_alternative_robustness.py \
   --outdir "$RESULT_ROOT/additive_gaussian" \
   2>&1 | tee "$RESULT_ROOT/additive_gaussian/run.log"
 
-printf '\n[4/4] Regenerating only the affected Weak-Pareto rows of the Yu comparison...\n'
+printf '\n[4/4] Regenerating the Weak-Pareto rows of the adapted Yu comparison...\n'
 python3 -u scripts/run_yu2025_comparison.py \
   --output-dir "$RESULT_ROOT/yu_weak" \
   --datasets paper_FADE_tsfade_fft \
@@ -69,9 +69,9 @@ python3 -u scripts/run_yu2025_comparison.py \
   --quiet \
   2>&1 | tee "$RESULT_ROOT/yu_weak/run.log"
 
-find "$RESULT_ROOT" -type f | sort > "$RESULT_ROOT/file_manifest.txt"
 python3 -m pip freeze > "$RESULT_ROOT/pip_freeze.txt"
 python3 --version > "$RESULT_ROOT/python_version.txt" 2>&1
+find "$RESULT_ROOT" -type f | sort > "$RESULT_ROOT/file_manifest.txt"
 
 printf '\nComplete. Results are under: %s\n' "$RESULT_ROOT"
 printf 'Create the upload archive with:\n  zip -r normalized_metric_final_results.zip "%s"\n' "$RESULT_ROOT"

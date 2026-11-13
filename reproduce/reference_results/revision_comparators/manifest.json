@@ -1,0 +1,34 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "rows": 110,
+  "FADE_grid": [
+    150,
+    120
+  ],
+  "DE": {
+    "maxiter": 24,
+    "popsize": 7
+  },
+  "noise": "independent multiplicative uniform with amplitude percent/100",
+  "smooth_scales_in_grid_units": [
+    0,
+    1,
+    2
+  ],
+  "primary_scale": 1,
+  "boundary": [
+    "nearest in time",
+    "periodic in space"
+  ],
+  "confidence": "95% Wilson score, seed as unit",
+  "fade10": "exact-order polishing disabled; weak coefficients refit on all rows, strong fit scored on all rows",
+  "fade20": "full published weak/strong methods (weak exact-order polishing enabled)",
+  "superunit": "run_superunit_experiment._run_one, publication settings",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

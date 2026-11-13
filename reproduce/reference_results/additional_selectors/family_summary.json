@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "family",
+    "group": "10.0",
+    "arm": "selected",
+    "n": 20,
+    "support": 13,
+    "complete": 0,
+    "errors_n": 9,
+    "e_alpha": 0.19999999999999996,
+    "e_beta_max": 0.5592132450020332,
+    "e_xi_l2": 0.954989643170167,
+    "full_data_rel_l2": 0.6441175080663424,
+    "family_correct": 15,
+    "numerical_ties": 0
+  },
+  {
+    "stage": "family",
+    "group": "5.0",
+    "arm": "selected",
+    "n": 20,
+    "support": 20,
+    "complete": 0,
+    "errors_n": 18,
+    "e_alpha": 0.19999999999999998,
+    "e_beta_max": 0.3048878021782888,
+    "e_xi_l2": 0.37310034743952747,
+    "full_data_rel_l2": 0.367989522114904,
+    "family_correct": 18,
+    "numerical_ties": 0
+  }
+]

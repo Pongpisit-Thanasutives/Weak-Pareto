@@ -1,0 +1,5 @@
+benchmark,dataset,operator,beta_true,term_index,n_weak_rows,finite_difference_step,sensitivity,sensitivity_squared,normalized_design_condition_number,single_term_spectral_variance,single_term_operator_phase_constant,single_term_spectral_sensitivity
+FADE,paper_FADE_tsfade_fft,directional,1.7,1,2640,0.0001,0.501661107826501,0.25166386710571226,1.5921453830853813,0.2939290203593647,2.4674011002723395,1.6617250436313777
+Frac. RD (space),synthetic_space_fractional_RD,Riesz,1.65,1,1440,0.0001,0.11810773795687599,0.013949437765290085,2.8912836839460203,0.33612131170764203,0.0,0.5797597016934188
+Frac. RD (time-space),synthetic_time_space_fractional_RD,Riesz,1.55,1,1040,0.0001,0.09644800798957756,0.009302218245157617,3.1844485532990228,0.2123630946250366,0.0,0.4608287042112683
+Fractional Burgers,synthetic_fractional_burgers,directional,1.7,1,2640,0.0001,1.609927849105537,2.591867679325581,1.4663907642057505,0.48268175780453787,2.4674011002723395,1.717580524481131

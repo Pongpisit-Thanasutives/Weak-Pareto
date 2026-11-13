@@ -1,0 +1,26 @@
+{
+  "stability_fits": 60,
+  "stability_frozen_field_checks": 10,
+  "family_fits": 80,
+  "family_paired_field_checks": 40,
+  "family_seeds_per_noise": 20,
+  "family_numerical_ties": 0,
+  "cached_prediction_agreement": "All80 candidates re-evaluated by final solver during final driver run; rtol1e-9 atol1e-10",
+  "independent_primary_baseline_matches": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "wilson95_18of20": [
+    0.6989663547715128,
+    0.9721335187862319
+  ],
+  "wilson95_15of20": [
+    0.531299122381256,
+    0.8881382985923343
+  ],
+  "tests": "14 passed; tests/test_supplementary_selectors.py",
+  "additional_selectors_leave_default_method_unchanged": true
+}

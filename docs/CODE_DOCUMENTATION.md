@@ -17,6 +17,10 @@ The repository separates reusable library code from experiment drivers.
 - `fractional_weak_form`: lower-level fractional operators, test functions,
   discrete adjoints, and least-squares helpers.
 
+The temporal grid may fix a single fractional order. Intervals spanning multiple temporal modes require the default `branch_aware_time=True`. The exact integer mode remains a separate candidate.
+
+For a finite-domain problem, `regularized_space_kind` specifies the spatial family unless `weak_space_kind` or the explicit `space_kind` argument overrides it for the weak library. The bounded ADE benchmark specifies left Riemann–Liouville columns for its weak fits and regularised left Caputo columns for its pointwise fits. In a selected weak model's `selected_fde.json`, the `operator` object records the family, side, temporal form and time discretisation used to construct the features. A periodic directional derivative is labelled `spectral_directional`.
+
 The reusable modules use NumPy-style docstrings and type annotations. Experiment
 and reproduction scripts provide a module-level description and command-line
 help (`python SCRIPT.py --help`). Internal helpers beginning with `_` are not

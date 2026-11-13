@@ -3,8 +3,8 @@
 
 This script is the fast, deterministic route for rebuilding the exact graphical
 assets shipped with the submission.  It reads the archived CSV summaries under
-``reproduce/reference_results/branch_aware_campaign/main`` and the bundled
-benchmark data, then writes both vector PDF and high-resolution PNG files.
+``reproduce/reference_results/branch_aware_campaign/main`` and the
+synthetic Burgers generator, then writes both vector PDF and high-resolution PNG files.
 
 Use ``reproduce/make_figures.py`` to recompute the underlying results from the
 full discovery pipeline before rendering them again.
@@ -34,12 +34,12 @@ PURPLE = "#6A51A3"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 11,
-    "axes.labelsize": 12,
-    "axes.titlesize": 12,
-    "xtick.labelsize": 10,
-    "ytick.labelsize": 10,
-    "legend.fontsize": 9.5,
+    "font.size": 15,
+    "axes.labelsize": 16,
+    "axes.titlesize": 16,
+    "xtick.labelsize": 14.5,
+    "ytick.labelsize": 14.5,
+    "legend.fontsize": 14.5,
     "lines.linewidth": 2.0,
     "lines.markersize": 6,
     "pdf.fonttype": 42,
@@ -49,16 +49,17 @@ plt.rcParams.update({
 
 def save(fig: plt.Figure, outdir: Path, stem: str) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
+    padding = 0.18 if stem == "Fig3" else 0.12
     fig.savefig(outdir / f"{stem}.pdf", format="pdf", dpi=600, bbox_inches="tight",
-                pad_inches=0.04, metadata={"Creator": "Matplotlib from archived publication outputs"})
+                pad_inches=padding, metadata={"Creator": "Matplotlib from archived publication outputs"})
     fig.savefig(outdir / f"{stem}.png", format="png", dpi=600,
-                bbox_inches="tight", pad_inches=0.04)
+                bbox_inches="tight", pad_inches=padding)
     plt.close(fig)
 
 
 def robustness(outdir: Path) -> None:
     df = pd.read_csv(ARCHIVE / "table_robustness.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.65))
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 4.15))
     for ax, benchmark, title in zip(
         axes,
         ["FADE", "Fractional Burgers"],
@@ -67,24 +68,23 @@ def robustness(outdir: Path) -> None:
         d = df[df["benchmark"] == benchmark].sort_values("noise_percent")
         ax.plot(d["noise_percent"], d["weak_e_xi_max"], "o-", color=BLUE)
         strong = d[np.isfinite(d["strong_e_xi_max"])]
-        for _, row in strong.iterrows():
-            colour = ORANGE if benchmark == "FADE" and np.isclose(row["noise_percent"], 5.0) else RED
-            ax.axhline(float(row["strong_e_xi_max"]), color=colour, linestyle=":", linewidth=2.3)
+        ax.plot(strong["noise_percent"], strong["strong_e_xi_max"], linestyle="none",
+                marker="D", markersize=9, color=RED, markerfacecolor="none", markeredgewidth=1.5)
         ax.set_xlabel("noise level (%)")
         ax.set_ylabel(r"rel. coefficient error $e_{\xi}^{\max}$")
         ax.set_title(title)
         ax.grid(alpha=0.25, linewidth=0.6)
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].text(-0.14, 1.08, "(a)", transform=axes[0].transAxes,
-                 fontsize=12, fontweight="bold")
+                 fontsize=16, fontweight="bold")
     axes[1].text(-0.14, 1.08, "(b)", transform=axes[1].transAxes,
-                 fontsize=12, fontweight="bold")
+                 fontsize=16, fontweight="bold")
     handles = [
         Line2D([0], [0], color=BLUE, marker="o", label="weak (proposed)"),
-        Line2D([0], [0], color=RED, linestyle=":", label="strong-form (0% noise)"),
-        Line2D([0], [0], color=ORANGE, linestyle=":", label="strong-form (FADE, 5% noise)"),
+        Line2D([0], [0], color=RED, linestyle="none", marker="D", markersize=9,
+               markerfacecolor="none", markeredgewidth=1.5, label="unregularised strong"),
     ]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout(rect=(0, 0, 1, 0.90))
     save(fig, outdir, "Fig2")
@@ -113,7 +113,7 @@ def pareto(outdir: Path) -> None:
 def burgers(outdir: Path) -> None:
     df = pd.read_csv(ARCHIVE / "figure_burgers_curve.csv").sort_values("noise_percent")
     data, _, _ = load_benchmark("synthetic_fractional_burgers", profile="paper", seed=0)
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.65))
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.15))
     im = axes[0].pcolormesh(data.x, data.t, data.U, shading="auto", cmap="RdBu_r", rasterized=True)
     axes[0].set_xlabel("x")
     axes[0].set_ylabel("t")
@@ -128,18 +128,19 @@ def burgers(outdir: Path) -> None:
     axes[1].set_title("recovery margin")
     axes[1].grid(alpha=0.25, linewidth=0.6)
     axes[1].spines[["top", "right"]].set_visible(False)
-    axes[1].legend(frameon=False)
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="lower center",
+               ncol=2, frameon=False)
     axes[0].text(-0.15, 1.08, "(a)", transform=axes[0].transAxes,
-                 fontsize=12, fontweight="bold")
+                 fontsize=16, fontweight="bold")
     axes[1].text(-0.15, 1.08, "(b)", transform=axes[1].transAxes,
-                 fontsize=12, fontweight="bold")
-    fig.tight_layout()
+                 fontsize=16, fontweight="bold")
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     save(fig, outdir, "Fig4")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--figdir", default=str(ROOT.parent / "Manuscript" / "figures"))
+    parser.add_argument("--figdir", default=str(ROOT / "results" / "figures"))
     parser.add_argument("--only", choices=["robustness", "pareto", "burgers"])
     args = parser.parse_args()
     outdir = Path(args.figdir).resolve()

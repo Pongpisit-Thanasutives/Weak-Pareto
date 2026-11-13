@@ -32,6 +32,8 @@ class DenoiseConfig:
         ``"bm3d"`` uses the optional TUNI/PyPI BM3D wrapper when available.
         ``"bm3d_or_nlm"`` tries BM3D and falls back to non-local means;
         ``"bm3d_or_wavelet"`` falls back to a faster wavelet/Gaussian path.
+        Explicit ``"nlm"`` and ``"wavelet"`` require their backends and raise
+        if unavailable; only hybrid method names permit a fallback.
     sigma:
         Absolute noise standard deviation in the original data units.  If ``None``
         it is estimated from ``noise_percent`` and the field scale, or by a robust
@@ -76,14 +78,18 @@ def robust_scale(U: NDArray[np.float64]) -> float:
 def estimate_noise_sigma(U: NDArray[np.float64], noise_percent: float | None = None) -> float:
     """Estimate additive noise sigma in data units.
 
-    The packaged benchmarks inject multiplicative uniform noise.  For small to
-    moderate noise, the induced additive standard deviation is approximately
-    ``noise_percent/100 * std(U) / sqrt(3)``.  Without a declared noise level,
-    use a high-pass MAD estimate.
+    For the packaged law ``U_obs = U_clean * (1 + rho * Z)``, with independent
+    ``Z ~ Uniform[-1, 1]``, the spatially averaged noise variance is
+    ``rho**2 * mean(U_clean**2) / 3``.  Estimate the clean second moment from
+    ``mean(U_obs**2)/(1 + rho**2/3)``.  This observed-data plug-in estimate uses
+    RMS, not the centered field standard deviation: nonzero means also carry
+    multiplicative noise.  Without a declared noise level, use high-pass MAD.
     """
     U = np.asarray(U, dtype=float)
     if noise_percent is not None and float(noise_percent) > 0:
-        return max(float(noise_percent) / 100.0 * float(np.nanstd(U)) / np.sqrt(3.0), EPS)
+        rho = float(noise_percent) / 100.0
+        clean_second_moment = float(np.nanmean(U**2)) / (1.0 + rho**2 / 3.0)
+        return max(rho * np.sqrt(clean_second_moment / 3.0), EPS)
     try:
         from scipy.ndimage import gaussian_filter
 
@@ -153,10 +159,10 @@ def _denoise_nlm(Z: NDArray[np.float64], sigma_scaled: float) -> NDArray[np.floa
 
 
 def _denoise_wavelet(Z: NDArray[np.float64], sigma_scaled: float) -> NDArray[np.float64]:
-    try:
-        from skimage.restoration import denoise_wavelet
-    except Exception:
-        return _denoise_gaussian(Z, sigma_scaled)
+    # Let missing dependencies propagate. Otherwise an explicit wavelet request
+    # could silently run Gaussian smoothing while metadata still said wavelet.
+    # Hybrid methods handle failures centrally and record the actual backend.
+    from skimage.restoration import denoise_wavelet
 
     kwargs = dict(
         sigma=max(float(sigma_scaled), EPS),
@@ -169,12 +175,7 @@ def _denoise_wavelet(Z: NDArray[np.float64], sigma_scaled: float) -> NDArray[np.
         try:
             return denoise_wavelet(Z, multichannel=False, **kwargs).astype(float)
         except TypeError:
-            try:
-                return denoise_wavelet(Z, **kwargs).astype(float)
-            except ImportError:
-                return _denoise_gaussian(Z, sigma_scaled)
-    except ImportError:
-        return _denoise_gaussian(Z, sigma_scaled)
+            return denoise_wavelet(Z, **kwargs).astype(float)
 
 
 def _denoise_bm3d(Z: NDArray[np.float64], sigma_scaled: float) -> NDArray[np.float64]:
@@ -242,10 +243,11 @@ def denoise_spacetime_field(
                     effective = "nlm_fallback_for_bm3d"
         else:
             raise ValueError(f"unknown denoise method: {method}")
-    except Exception:
+    except Exception as exc:
         if method in {"bm3d_or_nlm", "bm3d_or_wavelet"}:
             Zd = _denoise_gaussian(Zc, sigma_scaled)
             effective = f"gaussian_fallback_for_{method}"
+            fallback_reason = "; ".join(filter(None, [fallback_reason, repr(exc)]))
         else:
             raise
 

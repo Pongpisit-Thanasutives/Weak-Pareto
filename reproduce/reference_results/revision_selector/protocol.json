@@ -1,0 +1,14 @@
+{
+  "noise_percent": 10.0,
+  "margins": [
+    0.1,
+    0.15,
+    0.2
+  ],
+  "sensitivity_margin": 0.15,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "python": "3.12.14",
+  "selection": "publication-budget, complete selector including stopping, pruning and polish",
+  "plugin": "highest strictly positive-order linear term on selected noisy full-data design"
+}

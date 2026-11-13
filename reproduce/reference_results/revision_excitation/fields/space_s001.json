@@ -1,0 +1,40 @@
+{
+ "system": "space",
+ "seed": 1,
+ "grid": [
+  90,
+  96
+ ],
+ "horizon": 1.0,
+ "tests": [
+  30,
+  48
+ ],
+ "widths": [
+  0.0707865168539326,
+  0.5555555555555556
+ ],
+ "clean_sha256": "9d5d29a5d9da7e585be9caee17e9a30072f24f6ffe2a76982887175b116aede4",
+ "original_sha256": "b05ba7e88e2a0c3a41f9ffbb9d4ed1e7dc53c8a8572bc60f18e2317631bf8546",
+ "reference_sha256": "0a4378aa29908822895ac2056cad38e1adf169add429e3700f1614c3c2662465",
+ "reference_relative_l2": 2.3253674464636216e-16,
+ "reference_quadrature_relative_l2": 0.0,
+ "geometry": {
+  "s_beta": 0.22943510660828959,
+  "relative_endpoint_field_change": 0.2119172428824008,
+  "mode1_ratio": 1.0134474319564535,
+  "mode2_ratio": 0.9573252030560286,
+  "mode3_ratio": 0.8840536979882778
+ },
+ "baseline_geometry": {
+  "s_beta": 0.11138715063183101,
+  "relative_endpoint_field_change": 0.03948276246542481,
+  "mode1_ratio": 1.0134474319564533,
+  "mode2_ratio": 0.9573252030560291,
+  "mode3_ratio": 0.8840536979882782
+ },
+ "original_initial_mean": -0.003209907061695459,
+ "rich_initial_mean": -0.003209907061695442,
+ "original_initial_centered_norm": 6.546499812107842,
+ "rich_initial_centered_norm": 6.546499812107841
+}

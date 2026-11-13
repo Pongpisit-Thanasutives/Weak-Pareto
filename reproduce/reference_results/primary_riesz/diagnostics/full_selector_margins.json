@@ -1,0 +1,1563 @@
+[
+  {
+    "system": "space",
+    "seed": 0,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 9753420196975030472,
+    "clean_sha256": "f23de54e9bc23bbad5b9369e7a384eeaa3b9730aec7af2aca9cc035042537d51",
+    "noisy_sha256": "3e32e9529a2e0500d52fe5d906cd9761756f3b341c513ca95513a3813952e0d0",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.6030959468434698,
+        1.4775067028089082
+      ],
+      "coefficients": [
+        -0.13491980424369301,
+        0.2862785418787061
+      ],
+      "train_mse": 2.729832570621863e-07,
+      "val_mse": 2.6205236084527597e-07,
+      "train_rel_mse": 0.28253040817659325,
+      "val_rel_mse": 0.28425704491761117,
+      "aic": -5445.6997409353835,
+      "bic": -5426.269220778133,
+      "objective": -0.5462887631189256,
+      "full_data_rel_l2": 0.5294916942951426,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.13492)*D_x^0.60310 u + (0.28628)*D_x^1.47751 u",
+      "terms": [
+        [
+          0,
+          0.6030959468434698
+        ],
+        [
+          0,
+          1.4775067028089082
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 0,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 9753420196975030472,
+    "clean_sha256": "f23de54e9bc23bbad5b9369e7a384eeaa3b9730aec7af2aca9cc035042537d51",
+    "noisy_sha256": "3e32e9529a2e0500d52fe5d906cd9761756f3b341c513ca95513a3813952e0d0",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.6030959468434698,
+        1.4775067028089082
+      ],
+      "coefficients": [
+        -0.13491980424369301,
+        0.2862785418787061
+      ],
+      "train_mse": 2.729832570621863e-07,
+      "val_mse": 2.6205236084527597e-07,
+      "train_rel_mse": 0.28253040817659325,
+      "val_rel_mse": 0.28425704491761117,
+      "aic": -5445.6997409353835,
+      "bic": -5426.269220778133,
+      "objective": -0.5462887631189256,
+      "full_data_rel_l2": 0.5294916942951426,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.13492)*D_x^0.60310 u + (0.28628)*D_x^1.47751 u",
+      "terms": [
+        [
+          0,
+          0.6030959468434698
+        ],
+        [
+          0,
+          1.4775067028089082
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 1,
+      "selected_beta": 1.4775067028089082,
+      "sensitivity": 0.06854756166027458,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "space",
+    "seed": 0,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 9753420196975030472,
+    "clean_sha256": "f23de54e9bc23bbad5b9369e7a384eeaa3b9730aec7af2aca9cc035042537d51",
+    "noisy_sha256": "3e32e9529a2e0500d52fe5d906cd9761756f3b341c513ca95513a3813952e0d0",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.6030959468434698,
+        1.4775067028089082
+      ],
+      "coefficients": [
+        -0.13491980424369301,
+        0.2862785418787061
+      ],
+      "train_mse": 2.729832570621863e-07,
+      "val_mse": 2.6205236084527597e-07,
+      "train_rel_mse": 0.28253040817659325,
+      "val_rel_mse": 0.28425704491761117,
+      "aic": -5445.6997409353835,
+      "bic": -5426.269220778133,
+      "objective": -0.5462887631189256,
+      "full_data_rel_l2": 0.5294916942951426,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.13492)*D_x^0.60310 u + (0.28628)*D_x^1.47751 u",
+      "terms": [
+        [
+          0,
+          0.6030959468434698
+        ],
+        [
+          0,
+          1.4775067028089082
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 1,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 7266418016849248198,
+    "clean_sha256": "b05ba7e88e2a0c3a41f9ffbb9d4ed1e7dc53c8a8572bc60f18e2317631bf8546",
+    "noisy_sha256": "ec8bef76165a7480284835eca3c66e09a412b8dc28e5a2a52847ce7e9a2af3a3",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.10439936931541918,
+        1.6147378154773961
+      ],
+      "coefficients": [
+        -0.044895691415353704,
+        0.1807744567267134
+      ],
+      "train_mse": 2.743874870337226e-07,
+      "val_mse": 2.550557219978294e-07,
+      "train_rel_mse": 0.3298586489573004,
+      "val_rel_mse": 0.30420995106311344,
+      "aic": -5455.442167287538,
+      "bic": -5436.011647130287,
+      "objective": -0.5168265837704804,
+      "full_data_rel_l2": 0.5665058693143947,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.044896)*D_x^0.10440 u + (0.18077)*D_x^1.61474 u",
+      "terms": [
+        [
+          0,
+          0.10439936931541918
+        ],
+        [
+          0,
+          1.6147378154773961
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 1,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 7266418016849248198,
+    "clean_sha256": "b05ba7e88e2a0c3a41f9ffbb9d4ed1e7dc53c8a8572bc60f18e2317631bf8546",
+    "noisy_sha256": "ec8bef76165a7480284835eca3c66e09a412b8dc28e5a2a52847ce7e9a2af3a3",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        2
+      ],
+      "beta_tuple": [
+        0.0
+      ],
+      "coefficients": [
+        3.640070335243482
+      ],
+      "train_mse": 0.0023979520606012485,
+      "val_mse": 0.0021959823010365967,
+      "train_rel_mse": 0.44223218530788044,
+      "val_rel_mse": 0.4093465660116424,
+      "aic": -2197.6052934016498,
+      "bic": -2185.946981307299,
+      "objective": -0.3879088485343467,
+      "full_data_rel_l2": 0.6132405920498657,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (3.6401)*u^2 D_x^0.00000 u",
+      "terms": [
+        [
+          2,
+          0.0
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": null,
+      "selected_beta": null,
+      "sensitivity": null,
+      "derivative_scheme": "term absent"
+    }
+  },
+  {
+    "system": "space",
+    "seed": 1,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 7266418016849248198,
+    "clean_sha256": "b05ba7e88e2a0c3a41f9ffbb9d4ed1e7dc53c8a8572bc60f18e2317631bf8546",
+    "noisy_sha256": "ec8bef76165a7480284835eca3c66e09a412b8dc28e5a2a52847ce7e9a2af3a3",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        2
+      ],
+      "beta_tuple": [
+        0.0
+      ],
+      "coefficients": [
+        3.640070335243482
+      ],
+      "train_mse": 0.0023979520606012485,
+      "val_mse": 0.0021959823010365967,
+      "train_rel_mse": 0.44223218530788044,
+      "val_rel_mse": 0.4093465660116424,
+      "aic": -2197.6052934016498,
+      "bic": -2185.946981307299,
+      "objective": -0.3879088485343467,
+      "full_data_rel_l2": 0.6132405920498657,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (3.6401)*u^2 D_x^0.00000 u",
+      "terms": [
+        [
+          2,
+          0.0
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 2,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 9938759694362151644,
+    "clean_sha256": "264f32234530905ae1d88eeb1668716f8a126692a7bc323c5d024de671d9086a",
+    "noisy_sha256": "eb0b5c0baf0a6fb3da89307d70a6948263e8f98862ae5dbee2f77a305f430d53",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        0.21790368966876789
+      ],
+      "coefficients": [
+        1.7557445300182009
+      ],
+      "train_mse": 0.0019304487781753026,
+      "val_mse": 0.0018273052887105032,
+      "train_rel_mse": 0.6591521519427133,
+      "val_rel_mse": 0.6484141867499351,
+      "aic": -2263.768650185495,
+      "bic": -2252.1103380911445,
+      "objective": -0.18814749172634304,
+      "full_data_rel_l2": 0.8091111509881173,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (1.7557)*D_x^0.21790 u",
+      "terms": [
+        [
+          0,
+          0.21790368966876789
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 2,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 9938759694362151644,
+    "clean_sha256": "264f32234530905ae1d88eeb1668716f8a126692a7bc323c5d024de671d9086a",
+    "noisy_sha256": "eb0b5c0baf0a6fb3da89307d70a6948263e8f98862ae5dbee2f77a305f430d53",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        0.21790368966876789
+      ],
+      "coefficients": [
+        1.7557445300182009
+      ],
+      "train_mse": 0.0019304487781753026,
+      "val_mse": 0.0018273052887105032,
+      "train_rel_mse": 0.6591521519427133,
+      "val_rel_mse": 0.6484141867499351,
+      "aic": -2263.768650185495,
+      "bic": -2252.1103380911445,
+      "objective": -0.18814749172634304,
+      "full_data_rel_l2": 0.8091111509881173,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (1.7557)*D_x^0.21790 u",
+      "terms": [
+        [
+          0,
+          0.21790368966876789
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 0,
+      "selected_beta": 0.21790368966876789,
+      "sensitivity": 0.3734999295398934,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "space",
+    "seed": 2,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 9938759694362151644,
+    "clean_sha256": "264f32234530905ae1d88eeb1668716f8a126692a7bc323c5d024de671d9086a",
+    "noisy_sha256": "eb0b5c0baf0a6fb3da89307d70a6948263e8f98862ae5dbee2f77a305f430d53",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        0.21790368966876789
+      ],
+      "coefficients": [
+        1.7557445300182009
+      ],
+      "train_mse": 0.0019304487781753026,
+      "val_mse": 0.0018273052887105032,
+      "train_rel_mse": 0.6591521519427133,
+      "val_rel_mse": 0.6484141867499351,
+      "aic": -2263.768650185495,
+      "bic": -2252.1103380911445,
+      "objective": -0.18814749172634304,
+      "full_data_rel_l2": 0.8091111509881173,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (1.7557)*D_x^0.21790 u",
+      "terms": [
+        [
+          0,
+          0.21790368966876789
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 3,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 1535161220940734532,
+    "clean_sha256": "e1c02297b2be8114661db3fc44e8ceca33b813a07ed9fffcc128e3eb29b6935e",
+    "noisy_sha256": "e733ec6bb0abad95313e9cbdf01cfc31a4add1c7e024d55e0214d38fe1961623",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        0,
+        2
+      ],
+      "beta_tuple": [
+        0.6287250831438038,
+        1.500137032787487
+      ],
+      "coefficients": [
+        7.661654372787308,
+        -19.423031141549828
+      ],
+      "train_mse": 0.0018899829115722575,
+      "val_mse": 0.0019205426024839363,
+      "train_rel_mse": 0.39868591901705386,
+      "val_rel_mse": 0.43328912434556593,
+      "aic": -2241.853109866687,
+      "bic": -2222.4225897094366,
+      "objective": -0.3632222117179549,
+      "full_data_rel_l2": 0.6354745108237857,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (7.6617)*D_x^0.62873 u + (-19.423)*u^2 D_x^1.50014 u",
+      "terms": [
+        [
+          0,
+          0.6287250831438038
+        ],
+        [
+          2,
+          1.500137032787487
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 3,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 1535161220940734532,
+    "clean_sha256": "e1c02297b2be8114661db3fc44e8ceca33b813a07ed9fffcc128e3eb29b6935e",
+    "noisy_sha256": "e733ec6bb0abad95313e9cbdf01cfc31a4add1c7e024d55e0214d38fe1961623",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.10065837259605738
+      ],
+      "train_mse": 5.402035322565064e-07,
+      "val_mse": 5.109210926512924e-07,
+      "train_rel_mse": 0.632596775217692,
+      "val_rel_mse": 0.5749963419415726,
+      "aic": -5209.338243424248,
+      "bic": -5197.679931329897,
+      "objective": -0.24033491823148775,
+      "full_data_rel_l2": 0.7858179049949442,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.10066)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 0,
+      "selected_beta": 2.1,
+      "sensitivity": 0.344834914775035,
+      "derivative_scheme": "boundary"
+    }
+  },
+  {
+    "system": "space",
+    "seed": 3,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 1535161220940734532,
+    "clean_sha256": "e1c02297b2be8114661db3fc44e8ceca33b813a07ed9fffcc128e3eb29b6935e",
+    "noisy_sha256": "e733ec6bb0abad95313e9cbdf01cfc31a4add1c7e024d55e0214d38fe1961623",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=1 for 1 consecutive step(s)",
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.10065837259605738
+      ],
+      "train_mse": 5.402035322565064e-07,
+      "val_mse": 5.109210926512924e-07,
+      "train_rel_mse": 0.632596775217692,
+      "val_rel_mse": 0.5749963419415726,
+      "aic": -5209.338243424248,
+      "bic": -5197.679931329897,
+      "objective": -0.24033491823148775,
+      "full_data_rel_l2": 0.7858179049949442,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.10066)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 4,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 13772533230364130501,
+    "clean_sha256": "6e3bf1485d50e277edb82c5c3745f05e3d61e169bdf8a168e9a44f31b522ebe2",
+    "noisy_sha256": "154ea32f0cc3f37ec2f2feae5dcf7c04be77e846dc1565e04999e6dd0fea136b",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        1,
+        1
+      ],
+      "beta_tuple": [
+        0.3939810275286493,
+        1.2652282719164627
+      ],
+      "coefficients": [
+        11.597097136924322,
+        -15.767082413673538
+      ],
+      "train_mse": 0.0007080525825922892,
+      "val_mse": 0.0006241579601793504,
+      "train_rel_mse": 0.37498392826124227,
+      "val_rel_mse": 0.2758193145092649,
+      "aic": -2646.478548913991,
+      "bic": -2627.04802875674,
+      "objective": -0.5593753252120464,
+      "full_data_rel_l2": 0.4981732012617211,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (11.597)*u D_x^0.39398 u + (-15.767)*u D_x^1.26523 u",
+      "terms": [
+        [
+          1,
+          0.3939810275286493
+        ],
+        [
+          1,
+          1.2652282719164627
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "space",
+    "seed": 4,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 13772533230364130501,
+    "clean_sha256": "6e3bf1485d50e277edb82c5c3745f05e3d61e169bdf8a168e9a44f31b522ebe2",
+    "noisy_sha256": "154ea32f0cc3f37ec2f2feae5dcf7c04be77e846dc1565e04999e6dd0fea136b",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        1,
+        1
+      ],
+      "beta_tuple": [
+        0.3939810275286493,
+        1.2652282719164627
+      ],
+      "coefficients": [
+        11.597097136924322,
+        -15.767082413673538
+      ],
+      "train_mse": 0.0007080525825922892,
+      "val_mse": 0.0006241579601793504,
+      "train_rel_mse": 0.37498392826124227,
+      "val_rel_mse": 0.2758193145092649,
+      "aic": -2646.478548913991,
+      "bic": -2627.04802875674,
+      "objective": -0.5593753252120464,
+      "full_data_rel_l2": 0.4981732012617211,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (11.597)*u D_x^0.39398 u + (-15.767)*u D_x^1.26523 u",
+      "terms": [
+        [
+          1,
+          0.3939810275286493
+        ],
+        [
+          1,
+          1.2652282719164627
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": null,
+      "selected_beta": null,
+      "sensitivity": null,
+      "derivative_scheme": "term absent"
+    }
+  },
+  {
+    "system": "space",
+    "seed": 4,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 13772533230364130501,
+    "clean_sha256": "6e3bf1485d50e277edb82c5c3745f05e3d61e169bdf8a168e9a44f31b522ebe2",
+    "noisy_sha256": "154ea32f0cc3f37ec2f2feae5dcf7c04be77e846dc1565e04999e6dd0fea136b",
+    "support_recovery": false,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        1,
+        1
+      ],
+      "beta_tuple": [
+        0.3939810275286493,
+        1.2652282719164627
+      ],
+      "coefficients": [
+        11.597097136924322,
+        -15.767082413673538
+      ],
+      "train_mse": 0.0007080525825922892,
+      "val_mse": 0.0006241579601793504,
+      "train_rel_mse": 0.37498392826124227,
+      "val_rel_mse": 0.2758193145092649,
+      "aic": -2646.478548913991,
+      "bic": -2627.04802875674,
+      "objective": -0.5593753252120464,
+      "full_data_rel_l2": 0.4981732012617211,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (11.597)*u D_x^0.39398 u + (-15.767)*u D_x^1.26523 u",
+      "terms": [
+        [
+          1,
+          0.3939810275286493
+        ],
+        [
+          1,
+          1.2652282719164627
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 0,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 9753420196975030472,
+    "clean_sha256": "941cf93846fd8474f57d3aebb0b1dbe2b909fe966092e775632f6c563ac28a37",
+    "noisy_sha256": "50e523bd9d3bc1e58be7de540a929a9dd261610ddf2d0e844d0ea433104ee3d9",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        0.8879840350443323
+      ],
+      "coefficients": [
+        0.06469028416467609,
+        0.1476464977680766
+      ],
+      "train_mse": 7.702443119423692e-07,
+      "val_mse": 7.582127083369459e-07,
+      "train_rel_mse": 0.17302762714413578,
+      "val_rel_mse": 0.18393950814087875,
+      "aic": -3653.9984869308855,
+      "bic": -3636.195078775808,
+      "objective": -0.7353249791645811,
+      "full_data_rel_l2": 0.41717651131243416,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (0.06469)*D_x^0.00000 u + (0.14765)*D_x^0.88798 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.8879840350443323
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 0,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 9753420196975030472,
+    "clean_sha256": "941cf93846fd8474f57d3aebb0b1dbe2b909fe966092e775632f6c563ac28a37",
+    "noisy_sha256": "50e523bd9d3bc1e58be7de540a929a9dd261610ddf2d0e844d0ea433104ee3d9",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        0.8879840350443323
+      ],
+      "coefficients": [
+        0.06469028416467609,
+        0.1476464977680766
+      ],
+      "train_mse": 7.702443119423692e-07,
+      "val_mse": 7.582127083369459e-07,
+      "train_rel_mse": 0.17302762714413578,
+      "val_rel_mse": 0.18393950814087875,
+      "aic": -3653.9984869308855,
+      "bic": -3636.195078775808,
+      "objective": -0.7353249791645811,
+      "full_data_rel_l2": 0.41717651131243416,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (0.06469)*D_x^0.00000 u + (0.14765)*D_x^0.88798 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.8879840350443323
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 1,
+      "selected_beta": 0.8879840350443323,
+      "sensitivity": 0.04893446669384247,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "time_space",
+    "seed": 0,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 9753420196975030472,
+    "clean_sha256": "941cf93846fd8474f57d3aebb0b1dbe2b909fe966092e775632f6c563ac28a37",
+    "noisy_sha256": "50e523bd9d3bc1e58be7de540a929a9dd261610ddf2d0e844d0ea433104ee3d9",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        0.8879840350443323
+      ],
+      "coefficients": [
+        0.06469028416467609,
+        0.1476464977680766
+      ],
+      "train_mse": 7.702443119423692e-07,
+      "val_mse": 7.582127083369459e-07,
+      "train_rel_mse": 0.17302762714413578,
+      "val_rel_mse": 0.18393950814087875,
+      "aic": -3653.9984869308855,
+      "bic": -3636.195078775808,
+      "objective": -0.7353249791645811,
+      "full_data_rel_l2": 0.41717651131243416,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (0.06469)*D_x^0.00000 u + (0.14765)*D_x^0.88798 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.8879840350443323
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 1,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 7266418016849248198,
+    "clean_sha256": "f3630a857fa9f4a8e4272a3dc98b4f92b4b42ab27003933a59ee7b160779edde",
+    "noisy_sha256": "c70a99cac8ceed8cc34141e569c8fc8d1684208383188029b9f24ec6f9af8908",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.6840151714183171,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.9006459707604803,
+        1.6871781667703742
+      ],
+      "coefficients": [
+        -0.13013306895598484,
+        0.24821361758032975
+      ],
+      "train_mse": 7.245199865288473e-07,
+      "val_mse": 8.67336812853807e-07,
+      "train_rel_mse": 0.1481152830278563,
+      "val_rel_mse": 0.15257600313367203,
+      "aic": -3619.0379982492377,
+      "bic": -3601.23459009416,
+      "objective": -0.8165137660281858,
+      "full_data_rel_l2": 0.3843267998108793,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.68402 u = (-0.13013)*D_x^0.90065 u + (0.24821)*D_x^1.68718 u",
+      "terms": [
+        [
+          0,
+          0.9006459707604803
+        ],
+        [
+          0,
+          1.6871781667703742
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 1,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 7266418016849248198,
+    "clean_sha256": "f3630a857fa9f4a8e4272a3dc98b4f92b4b42ab27003933a59ee7b160779edde",
+    "noisy_sha256": "c70a99cac8ceed8cc34141e569c8fc8d1684208383188029b9f24ec6f9af8908",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.6840151714183171,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.9006459707604803,
+        1.6871781667703742
+      ],
+      "coefficients": [
+        -0.13013306895598484,
+        0.24821361758032975
+      ],
+      "train_mse": 7.245199865288473e-07,
+      "val_mse": 8.67336812853807e-07,
+      "train_rel_mse": 0.1481152830278563,
+      "val_rel_mse": 0.15257600313367203,
+      "aic": -3619.0379982492377,
+      "bic": -3601.23459009416,
+      "objective": -0.8165137660281858,
+      "full_data_rel_l2": 0.3843267998108793,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.68402 u = (-0.13013)*D_x^0.90065 u + (0.24821)*D_x^1.68718 u",
+      "terms": [
+        [
+          0,
+          0.9006459707604803
+        ],
+        [
+          0,
+          1.6871781667703742
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 1,
+      "selected_beta": 1.6871781667703742,
+      "sensitivity": 0.056058040355630466,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "time_space",
+    "seed": 1,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 7266418016849248198,
+    "clean_sha256": "f3630a857fa9f4a8e4272a3dc98b4f92b4b42ab27003933a59ee7b160779edde",
+    "noisy_sha256": "c70a99cac8ceed8cc34141e569c8fc8d1684208383188029b9f24ec6f9af8908",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.6840151714183171,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.9006459707604803,
+        1.6871781667703742
+      ],
+      "coefficients": [
+        -0.13013306895598484,
+        0.24821361758032975
+      ],
+      "train_mse": 7.245199865288473e-07,
+      "val_mse": 8.67336812853807e-07,
+      "train_rel_mse": 0.1481152830278563,
+      "val_rel_mse": 0.15257600313367203,
+      "aic": -3619.0379982492377,
+      "bic": -3601.23459009416,
+      "objective": -0.8165137660281858,
+      "full_data_rel_l2": 0.3843267998108793,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.68402 u = (-0.13013)*D_x^0.90065 u + (0.24821)*D_x^1.68718 u",
+      "terms": [
+        [
+          0,
+          0.9006459707604803
+        ],
+        [
+          0,
+          1.6871781667703742
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 2,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 9938759694362151644,
+    "clean_sha256": "4502343730eb213169f96554db1b54ba6796152d3241c473864bf482ae303984",
+    "noisy_sha256": "3929a3026a115a3445b5fdbc8e4953d67a7e3f1ac1ea581647dd0b4a39259c12",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5290183169548852
+      ],
+      "coefficients": [
+        0.03735910812377197,
+        0.13979454743032516
+      ],
+      "train_mse": 7.546310089498213e-07,
+      "val_mse": 6.805060472881018e-07,
+      "train_rel_mse": 0.14448239760946693,
+      "val_rel_mse": 0.14280118427732222,
+      "aic": -3682.1115733730426,
+      "bic": -3664.308165217965,
+      "objective": -0.8452681908583501,
+      "full_data_rel_l2": 0.37813008514846774,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (0.037359)*D_x^0.00000 u + (0.13979)*D_x^1.52902 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.5290183169548852
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 2,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 9938759694362151644,
+    "clean_sha256": "4502343730eb213169f96554db1b54ba6796152d3241c473864bf482ae303984",
+    "noisy_sha256": "3929a3026a115a3445b5fdbc8e4953d67a7e3f1ac1ea581647dd0b4a39259c12",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5290183169548852
+      ],
+      "coefficients": [
+        0.03735910812377197,
+        0.13979454743032516
+      ],
+      "train_mse": 7.546310089498213e-07,
+      "val_mse": 6.805060472881018e-07,
+      "train_rel_mse": 0.14448239760946693,
+      "val_rel_mse": 0.14280118427732222,
+      "aic": -3682.1115733730426,
+      "bic": -3664.308165217965,
+      "objective": -0.8452681908583501,
+      "full_data_rel_l2": 0.37813008514846774,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (0.037359)*D_x^0.00000 u + (0.13979)*D_x^1.52902 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.5290183169548852
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 1,
+      "selected_beta": 1.5290183169548852,
+      "sensitivity": 0.09594028797147465,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "time_space",
+    "seed": 2,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 9938759694362151644,
+    "clean_sha256": "4502343730eb213169f96554db1b54ba6796152d3241c473864bf482ae303984",
+    "noisy_sha256": "3929a3026a115a3445b5fdbc8e4953d67a7e3f1ac1ea581647dd0b4a39259c12",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5290183169548852
+      ],
+      "coefficients": [
+        0.03735910812377197,
+        0.13979454743032516
+      ],
+      "train_mse": 7.546310089498213e-07,
+      "val_mse": 6.805060472881018e-07,
+      "train_rel_mse": 0.14448239760946693,
+      "val_rel_mse": 0.14280118427732222,
+      "aic": -3682.1115733730426,
+      "bic": -3664.308165217965,
+      "objective": -0.8452681908583501,
+      "full_data_rel_l2": 0.37813008514846774,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (0.037359)*D_x^0.00000 u + (0.13979)*D_x^1.52902 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.5290183169548852
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 3,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 1535161220940734532,
+    "clean_sha256": "5beaa3eb402eb309b3c7ade0eeda9ee6bc4a0abc53859e56279a5ae56a69f28c",
+    "noisy_sha256": "0792fa7cffd58c0281db1ca355b874348c7c26ed52ae50341438481dcd290f5a",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.7267091544100128,
+        1.592488483580114
+      ],
+      "coefficients": [
+        -0.10878699053533541,
+        0.22519041528237363
+      ],
+      "train_mse": 7.760314578954378e-07,
+      "val_mse": 7.629023464962824e-07,
+      "train_rel_mse": 0.15137937806674806,
+      "val_rel_mse": 0.1525424484023346,
+      "aic": -3652.395308025037,
+      "bic": -3634.5918998699594,
+      "objective": -0.8166092871915043,
+      "full_data_rel_l2": 0.38840853503515,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (-0.10879)*D_x^0.72671 u + (0.22519)*D_x^1.59249 u",
+      "terms": [
+        [
+          0,
+          0.7267091544100128
+        ],
+        [
+          0,
+          1.592488483580114
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 3,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 1535161220940734532,
+    "clean_sha256": "5beaa3eb402eb309b3c7ade0eeda9ee6bc4a0abc53859e56279a5ae56a69f28c",
+    "noisy_sha256": "0792fa7cffd58c0281db1ca355b874348c7c26ed52ae50341438481dcd290f5a",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.7267091544100128,
+        1.592488483580114
+      ],
+      "coefficients": [
+        -0.10878699053533541,
+        0.22519041528237363
+      ],
+      "train_mse": 7.760314578954378e-07,
+      "val_mse": 7.629023464962824e-07,
+      "train_rel_mse": 0.15137937806674806,
+      "val_rel_mse": 0.1525424484023346,
+      "aic": -3652.395308025037,
+      "bic": -3634.5918998699594,
+      "objective": -0.8166092871915043,
+      "full_data_rel_l2": 0.38840853503515,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (-0.10879)*D_x^0.72671 u + (0.22519)*D_x^1.59249 u",
+      "terms": [
+        [
+          0,
+          0.7267091544100128
+        ],
+        [
+          0,
+          1.592488483580114
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 1,
+      "selected_beta": 1.592488483580114,
+      "sensitivity": 0.06042940323061946,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "time_space",
+    "seed": 3,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 1535161220940734532,
+    "clean_sha256": "5beaa3eb402eb309b3c7ade0eeda9ee6bc4a0abc53859e56279a5ae56a69f28c",
+    "noisy_sha256": "0792fa7cffd58c0281db1ca355b874348c7c26ed52ae50341438481dcd290f5a",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.7267091544100128,
+        1.592488483580114
+      ],
+      "coefficients": [
+        -0.10878699053533541,
+        0.22519041528237363
+      ],
+      "train_mse": 7.760314578954378e-07,
+      "val_mse": 7.629023464962824e-07,
+      "train_rel_mse": 0.15137937806674806,
+      "val_rel_mse": 0.1525424484023346,
+      "aic": -3652.395308025037,
+      "bic": -3634.5918998699594,
+      "objective": -0.8166092871915043,
+      "full_data_rel_l2": 0.38840853503515,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (-0.10879)*D_x^0.72671 u + (0.22519)*D_x^1.59249 u",
+      "terms": [
+        [
+          0,
+          0.7267091544100128
+        ],
+        [
+          0,
+          1.592488483580114
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 4,
+    "noise": 10,
+    "margin": 0.1,
+    "measurement_seed": 13772533230364130501,
+    "clean_sha256": "1590f144dc39bc4c1bfd6f04f7f2792cdd3066dcfc6a8a98fde7b332db4896a2",
+    "noisy_sha256": "3928ef4cdc5d3bdf1cf2c7499725c83789259673ca2e65e53fe0dbd21b534ff3",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.878364147730551,
+        1.6485812264518735
+      ],
+      "coefficients": [
+        -0.11717184914341047,
+        0.22759744505186152
+      ],
+      "train_mse": 6.467248375732942e-07,
+      "val_mse": 7.411361895285524e-07,
+      "train_rel_mse": 0.1468877053442278,
+      "val_rel_mse": 0.16109299521541867,
+      "aic": -3659.921173620367,
+      "bic": -3642.1177654652893,
+      "objective": -0.7929233435375175,
+      "full_data_rel_l2": 0.38714203214979237,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (-0.11717)*D_x^0.87836 u + (0.2276)*D_x^1.64858 u",
+      "terms": [
+        [
+          0,
+          0.878364147730551
+        ],
+        [
+          0,
+          1.6485812264518735
+        ]
+      ]
+    },
+    "sensitivity": null
+  },
+  {
+    "system": "time_space",
+    "seed": 4,
+    "noise": 10,
+    "margin": 0.15,
+    "measurement_seed": 13772533230364130501,
+    "clean_sha256": "1590f144dc39bc4c1bfd6f04f7f2792cdd3066dcfc6a8a98fde7b332db4896a2",
+    "noisy_sha256": "3928ef4cdc5d3bdf1cf2c7499725c83789259673ca2e65e53fe0dbd21b534ff3",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.878364147730551,
+        1.6485812264518735
+      ],
+      "coefficients": [
+        -0.11717184914341047,
+        0.22759744505186152
+      ],
+      "train_mse": 6.467248375732942e-07,
+      "val_mse": 7.411361895285524e-07,
+      "train_rel_mse": 0.1468877053442278,
+      "val_rel_mse": 0.16109299521541867,
+      "aic": -3659.921173620367,
+      "bic": -3642.1177654652893,
+      "objective": -0.7929233435375175,
+      "full_data_rel_l2": 0.38714203214979237,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (-0.11717)*D_x^0.87836 u + (0.2276)*D_x^1.64858 u",
+      "terms": [
+        [
+          0,
+          0.878364147730551
+        ],
+        [
+          0,
+          1.6485812264518735
+        ]
+      ]
+    },
+    "sensitivity": {
+      "term_index": 1,
+      "selected_beta": 1.6485812264518735,
+      "sensitivity": 0.05716596588058538,
+      "derivative_scheme": "central"
+    }
+  },
+  {
+    "system": "time_space",
+    "seed": 4,
+    "noise": 10,
+    "margin": 0.2,
+    "measurement_seed": 13772533230364130501,
+    "clean_sha256": "1590f144dc39bc4c1bfd6f04f7f2792cdd3066dcfc6a8a98fde7b332db4896a2",
+    "noisy_sha256": "3928ef4cdc5d3bdf1cf2c7499725c83789259673ca2e65e53fe0dbd21b534ff3",
+    "support_recovery": true,
+    "complete_recovery": false,
+    "stop_reason": "model-selection stability: adding larger support did not move the selected Pareto model beyond c=2 for 1 consecutive step(s)",
+    "selected": {
+      "c": 2,
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.878364147730551,
+        1.6485812264518735
+      ],
+      "coefficients": [
+        -0.11717184914341047,
+        0.22759744505186152
+      ],
+      "train_mse": 6.467248375732942e-07,
+      "val_mse": 7.411361895285524e-07,
+      "train_rel_mse": 0.1468877053442278,
+      "val_rel_mse": 0.16109299521541867,
+      "aic": -3659.921173620367,
+      "bic": -3642.1177654652893,
+      "objective": -0.7929233435375175,
+      "full_data_rel_l2": 0.38714203214979237,
+      "n_train": 780,
+      "n_val": 260,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.65000 u = (-0.11717)*D_x^0.87836 u + (0.2276)*D_x^1.64858 u",
+      "terms": [
+        [
+          0,
+          0.878364147730551
+        ],
+        [
+          0,
+          1.6485812264518735
+        ]
+      ]
+    },
+    "sensitivity": null
+  }
+]

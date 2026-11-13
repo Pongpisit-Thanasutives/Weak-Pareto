@@ -103,12 +103,16 @@ def one_run(U, t, x, y, truth, rho, seed, cmax, width, maxiter=24, popsize=7):
         "weak_test_grid": [Kt, Kx, Ky],
         "weak_rows": int(Kt * Kx * Ky),
         "alpha": float(best["alpha"]),
+        "alpha_mode": best["alpha_mode"],
+        "temporal_search": "separate_branches_with_exact_integer",
+        "support_size_alpha_modes": [model["alpha_mode"] for model in models],
         "terms": [[d, int(p), float(beta)] for d, p, beta in best["terms"]],
         "xi": [float(value) for value in best["xi"]],
         "validation_curve": [float(value) for value in errors],
         "support_recovered": score is not None,
         "operator_recovered": bool(
             score is not None
+            and best["alpha_mode"] == wp2.infer_alpha_mode(float(truth["alpha"]))
             and score["e_alpha"] <= ORDER_TOLERANCE
             and score["e_beta_max"] <= ORDER_TOLERANCE
         ),
@@ -259,6 +263,7 @@ def main() -> None:
                         "popsize": args.popsize,
                     })
                     handle.write(json.dumps(record, sort_keys=True) + "\n")
+                    handle.flush()
                     written += 1
                     score = record["errors"]
                     label = "paper-rule" if width is None else f"width={width:.2f}"
@@ -287,6 +292,12 @@ def main() -> None:
         "widths": list(widths),
         "maxiter": args.maxiter,
         "popsize": args.popsize,
+        "temporal_search": "separate_branches_with_exact_integer",
+        "alpha_bounds": [0.55, 1.25],
+        "alpha_branch_epsilon": 0.001,
+        "base_alpha_nodes": 47,
+        "alpha_branches": {mode: wp2.branch_grid(np.linspace(.55, 1.25, 47), mode).tolist()
+                           for mode in wp2.available_alpha_modes(np.array([.55, 1.25]))},
         "data_shape": list(U.shape),
         "data_sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),
     }

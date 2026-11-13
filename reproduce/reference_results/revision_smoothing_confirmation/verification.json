@@ -1,0 +1,9 @@
+{
+  "n_fits": 40,
+  "n_pairs": 20,
+  "source_files_verified": 16,
+  "input_array_hashes_verified": 120,
+  "primary_qualifying_pairs": 20,
+  "sources_unchanged": true,
+  "all_required_seeds_present": true
+}

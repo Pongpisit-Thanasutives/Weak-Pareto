@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "training_measurement_namespace": 20261103,
+  "calibration_test_namespace": 20261104,
+  "all_modes_required": true,
+  "final_test_used_for_selection": false,
+  "controls": false,
+  "linear_only": true,
+  "branch_protocol": "separate full support sweep, elbow, pruning, exact polish and refit",
+  "selection": "relative L2 field error on independently noised calibration trajectory"
+}

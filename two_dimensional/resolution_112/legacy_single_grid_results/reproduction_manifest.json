@@ -1,0 +1,39 @@
+{
+  "status": "independently reproduced spatial-resolution diagnostic",
+  "generated_utc": "2026-07-31T04:19:24.810385+00:00",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41"
+  },
+  "benchmark": "A",
+  "data_shape": [
+    90,
+    112,
+    112
+  ],
+  "data_sha256": "6a6cc1bd78d8e0fd95ce7326e896877d9df13bb7f20cc0f52edf99fd55adce26",
+  "runs": 25,
+  "noise_fractions": [
+    0,
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "weak_test_grid": [
+    30,
+    56,
+    56
+  ],
+  "weak_rows": 94080,
+  "interpretation": "grid-stability check, not a monotone convergence claim"
+}

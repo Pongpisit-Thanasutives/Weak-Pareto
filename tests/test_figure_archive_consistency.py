@@ -68,9 +68,11 @@ def test_robustness_renderer_reads_the_archived_table(monkeypatch, tmp_path) -> 
         rows = archive[archive["benchmark"] == benchmark].sort_values("noise_percent")
         np.testing.assert_allclose(ax.lines[0].get_xdata(), rows["noise_percent"])
         np.testing.assert_allclose(ax.lines[0].get_ydata(), rows["weak_e_xi_max"])
-        expected_strong = sorted(float(v) for v in rows["strong_e_xi_max"] if np.isfinite(v))
-        plotted_strong = sorted(float(line.get_ydata()[0]) for line in ax.lines[1:])
-        np.testing.assert_allclose(plotted_strong, expected_strong)
+        strong = rows[np.isfinite(rows["strong_e_xi_max"])]
+        markers = ax.lines[1]
+        assert markers.get_linestyle() == "None"
+        np.testing.assert_allclose(markers.get_xdata(), strong["noise_percent"])
+        np.testing.assert_allclose(markers.get_ydata(), strong["strong_e_xi_max"])
 
 
 def test_pareto_renderer_reads_the_archived_table(monkeypatch, tmp_path) -> None:
@@ -91,7 +93,7 @@ def test_pareto_renderer_reads_the_archived_table(monkeypatch, tmp_path) -> None
     assert selected.tolist() == [2]
 
 
-def test_graphical_overview_inputs_are_archived_results() -> None:
+def test_historical_graphical_overview_inputs_are_archived_results() -> None:
     from reproduce.graphical_overview_inputs import load_graphical_overview_inputs
 
     values = load_graphical_overview_inputs(twod_seed=1)

@@ -1,0 +1,64 @@
+% Concise insertion-ready findings; section/table numbering is left to the editor.
+\paragraph{Temporal-score diagnostic.}
+With independent measurement noise, exact true-support profiles locate the
+clean minima at $\alpha=1$ and $0.82$ for the space- and time--space-Riesz
+systems. At $2\%$ noise, the fully noisy minima are $0.8199$ and $0.8398$
+(space, seeds 0 and 1), and $0.77215$ and $0.780875$ (time--space). At $5\%$
+noise they become $0.8$ for both space runs, and $0.693625$ and $0.728525$
+for time--space. Target-only noise reproduces these shifts closely; with
+library-only noise the minima remain at $1$ and near $0.82$. The profiles
+therefore support an observed tendency toward lower orders in these noisy
+benchmarks, but not a universally monotone score or a universal minimum at the
+search boundary. The figure separately reports the mean squared validation
+residual, centered target variance, and their ratio, together with the exact
+target-noise variance for independent multiplicative errors.
+
+\paragraph{Optional comparison on an independently observed field.}
+The implemented extension retains one complete selected model from each
+admitted temporal branch, with a separate support sweep, stopping decision,
+elbow, pruning, and exact polish/refit within each branch. All finalists are
+compared on a second independently noised trajectory; a third trajectory is
+reserved for final assessment. The initial field and zero initial rate are
+prescribed separately. No true coefficient, order, or support is used for
+selection. The public solver currently supports periodic linear Riesz and
+directional Fourier models. If any finalist is nonlinear or cannot be
+propagated accurately, comparison is unavailable rather than restricted to a
+convenient subset of finalists.
+
+At $5\%$ noise the unrestricted space-Riesz experiment produces nonlinear
+finalists in 18 of 20 trials. Thus only 2 trials admit this linear forward
+comparison; both select the integer branch. With the declared linear library
+$p=0$ (support size and continuous orders still selected), comparison is
+available in all 20 trials and selects the correct integer branch in 17,
+compared with none under the internal branchwise criterion. The mean relative
+error on the separate clean final field decreases from $0.03441$ to $0.02038$
+(the corresponding observed-field errors are $0.04568$ and $0.03642$).
+These are conditional multi-trajectory results, not a replacement for the
+single-trajectory benchmark tables.
+
+The one-term controls additionally show that calibration cannot compensate
+reliably for poor within-branch estimates. With independent $5\%$ noise and
+20 trials per true order, correct-branch counts change from $20$ to $20$ for
+$\alpha=0.82$, from $4$ to $20$ for $\alpha=1$, and from $0$ to $9$ for
+$\alpha=1.65$. The corresponding mean clean final-field errors change from
+$0.01204$ to $0.01204$, from $0.01498$ to $0.00404$, and from $0.44534$ to
+$0.33756$. All final-field errors are computed only after calibration selects
+its branch. The superunit failure remains explicitly reported.
+
+% Suggested one-line Algorithm 1 extension (only after preserving branchwise finalists):
+% If an independent calibration trajectory and a suitable forward solver are
+% supplied, retain one fully selected/refitted model per temporal branch and
+% rank all finalists by their common-field prediction error; reserve a separate
+% trajectory for final testing.
+
+The completed zero- and one-percent controls use the same operational
+protocol. At zero noise all three true branches achieve complete recovery in
+20/20 trials. At one-percent noise the correct-branch counts under internal,
+ten-percent near-tie, and all-branch calibration are respectively $20/20/20$
+for $\alpha=0.82$, $12/20/20$ for $\alpha=1$, and $20/20/17$ for
+$\alpha=1.65$. In the last case, complete recovery is only $4/20$ for all
+three rules; calibration slightly increases mean final clean-field error from
+$0.19912$ to $0.20005$. Thus calibration is an optional external criterion,
+not a uniformly superior selector. At five-percent noise, the declared-linear
+Riesz result of 17/20 correct branches corresponds to only 7/20 complete
+operator recoveries; both eligible unrestricted trials remain incomplete.

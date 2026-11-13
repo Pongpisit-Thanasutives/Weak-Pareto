@@ -1,0 +1,38 @@
+{
+  "n_fits": 20,
+  "completed_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "n_archived_inputs_matching_both_parent_arms": 20,
+  "n_configurations_identical_to_gaussian4_pointwise": 20,
+  "n_with_equal_selection_and_refit_row_counts": 20,
+  "parent_files_verified_against_parent_sha256sums": 47,
+  "frozen_source_files": 16,
+  "run_driver_sha256": "f45491bb785a1d5627c3f2e5757f4f9eb4e5b35b5faa485669fbc59d18b00060",
+  "workers_used": 6,
+  "threads_per_worker": 1,
+  "recorded_fitting_seconds_range": [
+    12.15676096000061,
+    15.42321496400018
+  ],
+  "independent_reconstruction": "All 20 selected train/validation scores and coefficient vectors and final exact all-row ridge refits independently reproduced to within 2.3e-16 maximum absolute discrepancy."
+}

@@ -1,0 +1,2993 @@
+[
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 0,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.026376995994124804,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.45353725015703206,
+        1.5347770332351898
+      ],
+      "coefficients": [
+        -0.08972042806950006,
+        0.23207931543616447
+      ],
+      "train_mse": 7.009343671318569e-08,
+      "val_mse": 6.590503313636216e-08,
+      "train_rel_mse": 0.10221978059361775,
+      "val_rel_mse": 0.09884640681594614,
+      "aic": -5942.618368277229,
+      "bic": -5923.187848119978,
+      "objective": -1.005039113182577,
+      "full_data_rel_l2": 0.31740533914547153,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.08972)*D_x^0.45354 u + (0.23208)*D_x^1.53478 u",
+      "terms": [
+        [
+          0,
+          0.45353725015703206
+        ],
+        [
+          0,
+          1.5347770332351898
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.45353725015703206,
+      "e_xi_max": 3.2430107016564267,
+      "e_xi_l2": 0.7580866890251505,
+      "e_xi_abs_max": 0.12972042806950007,
+      "val_rel_mse": 0.09884640681594614,
+      "full_data_rel_l2": 0.31740533914547153
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.0431313958560993,
+        "clean_error": 0.032479105381636314
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0695083918502241,
+        "clean_error": 0.0636005707621785
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 1,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.03251602104773424,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.6671017132470065
+      ],
+      "coefficients": [
+        0.036918974610925054,
+        0.17062515958865046
+      ],
+      "train_mse": 7.128147311308729e-08,
+      "val_mse": 6.720948546056656e-08,
+      "train_rel_mse": 0.11495237496765211,
+      "val_rel_mse": 0.10893633803175608,
+      "aic": -5935.562520808907,
+      "bic": -5916.132000651656,
+      "objective": -0.9628272279185106,
+      "full_data_rel_l2": 0.33602158165139107,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.036919)*D_x^0.00000 u + (0.17063)*D_x^1.66710 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.6671017132470065
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.0171017132470066,
+      "e_xi_max": 0.07702563472494804,
+      "e_xi_l2": 0.053517548025181993,
+      "e_xi_abs_max": 0.009374840411349533,
+      "val_rel_mse": 0.10893633803175608,
+      "full_data_rel_l2": 0.33602158165139107
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03399634695608783,
+        "clean_error": 0.019174197899226596
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06651236800382207,
+        "clean_error": 0.06064382051008641
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 2,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.024741701403321936,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        2.010373724917777
+      ],
+      "coefficients": [
+        0.026372742910256954,
+        0.155881022218458
+      ],
+      "train_mse": 9.857390046046556e-08,
+      "val_mse": 1.1160754933192505e-07,
+      "train_rel_mse": 0.1829265556636168,
+      "val_rel_mse": 0.1947240395135393,
+      "aic": -5752.979771459731,
+      "bic": -5733.54925130248,
+      "objective": -0.7105804296632972,
+      "full_data_rel_l2": 0.4301654262074843,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.026373)*D_x^0.00000 u + (0.15588)*D_x^2.01037 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          2.010373724917777
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.36037372491777697,
+      "e_xi_max": 0.3406814272350591,
+      "e_xi_l2": 0.1502377747799393,
+      "e_xi_abs_max": 0.024118977781541984,
+      "val_rel_mse": 0.1947240395135393,
+      "full_data_rel_l2": 0.4301654262074843
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.07853154430342764,
+        "clean_error": 0.07250380832421793
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0537898429001057,
+        "clean_error": 0.04574883681350796
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 3,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.033088306861576336,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.478289763402075
+      ],
+      "coefficients": [
+        0.04115128138797219,
+        0.1669956567510205
+      ],
+      "train_mse": 1.0121653334623065e-07,
+      "val_mse": 1.0357770244512691e-07,
+      "train_rel_mse": 0.1746606176847087,
+      "val_rel_mse": 0.17348230574741716,
+      "aic": -5779.859752753784,
+      "bic": -5760.429232596533,
+      "objective": -0.7607448142917488,
+      "full_data_rel_l2": 0.4171929755883338,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.041151)*D_x^0.00000 u + (0.167)*D_x^1.47829 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.478289763402075
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.17171023659792484,
+      "e_xi_max": 0.07224635138281811,
+      "e_xi_l2": 0.07080179296701988,
+      "e_xi_abs_max": 0.013004343248979505,
+      "val_rel_mse": 0.17348230574741716,
+      "full_data_rel_l2": 0.4171929755883338
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03624097452303252,
+        "clean_error": 0.022868585829354637
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06932928138460887,
+        "clean_error": 0.06292121933112824
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 4,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.015890197318425822,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3927901728551142
+      ],
+      "coefficients": [
+        0.04232124030686942,
+        0.16834759411985847
+      ],
+      "train_mse": 7.469983537105383e-08,
+      "val_mse": 1.0043905157513086e-07,
+      "train_rel_mse": 0.12446923389762031,
+      "val_rel_mse": 0.14925828081961318,
+      "aic": -5790.937308344871,
+      "bic": -5771.50678818762,
+      "objective": -0.8260615649590597,
+      "full_data_rel_l2": 0.3615244901075878,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.042321)*D_x^0.00000 u + (0.16835)*D_x^1.39279 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.3927901728551142
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.2572098271448857,
+      "e_xi_max": 0.0647355882226488,
+      "e_xi_l2": 0.06443572249930676,
+      "e_xi_abs_max": 0.01165240588014152,
+      "val_rel_mse": 0.14925828081961318,
+      "full_data_rel_l2": 0.3615244901075878
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.04147658850504678,
+        "clean_error": 0.030245791422834806
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.05736678582347259,
+        "clean_error": 0.0498420480705462
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 5,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.02498953753935118,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4900375711901541
+      ],
+      "coefficients": [
+        0.0412277428640729,
+        0.16929293200811
+      ],
+      "train_mse": 7.0041749966731e-08,
+      "val_mse": 6.604366293652608e-08,
+      "train_rel_mse": 0.11714165122195139,
+      "val_rel_mse": 0.11342429127791046,
+      "aic": -5941.861911443516,
+      "bic": -5922.431391286265,
+      "objective": -0.9452939257058012,
+      "full_data_rel_l2": 0.33960611960001186,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.041228)*D_x^0.00000 u + (0.16929)*D_x^1.49004 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.4900375711901541
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.1599624288098458,
+      "e_xi_max": 0.0594837110657251,
+      "e_xi_l2": 0.05844772866365737,
+      "e_xi_abs_max": 0.010707067991890001,
+      "val_rel_mse": 0.11342429127791046,
+      "full_data_rel_l2": 0.33960611960001186
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03560730259377784,
+        "clean_error": 0.02074357538090448
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06059684013312902,
+        "clean_error": 0.05325674033812794
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 6,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.01825512701554445,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.2825996739757447,
+        1.415275870101162
+      ],
+      "coefficients": [
+        -0.06937073055000878,
+        0.19145527417896271
+      ],
+      "train_mse": 7.802066423488735e-08,
+      "val_mse": 8.139338409385301e-08,
+      "train_rel_mse": 0.13760297219699172,
+      "val_rel_mse": 0.140253483359918,
+      "aic": -5866.629863742555,
+      "bic": -5847.199343585305,
+      "objective": -0.8530863437245313,
+      "full_data_rel_l2": 0.37122763508795187,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.069371)*D_x^0.28260 u + (0.19146)*D_x^1.41528 u",
+      "terms": [
+        [
+          0,
+          0.2825996739757447
+        ],
+        [
+          0,
+          1.415275870101162
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.2825996739757447,
+      "e_xi_max": 2.734268263681863,
+      "e_xi_l2": 0.5963906143831522,
+      "e_xi_abs_max": 0.10937073055000879,
+      "val_rel_mse": 0.140253483359918,
+      "full_data_rel_l2": 0.37122763508795187
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03972501224516836,
+        "clean_error": 0.02733432775158285
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.05798013926071281,
+        "clean_error": 0.05036378657368606
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 7,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.018968907932298162,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.6770911010492824,
+        1.5439608012795887
+      ],
+      "coefficients": [
+        -0.12625596027295674,
+        0.2750165708884383
+      ],
+      "train_mse": 5.678993550213994e-08,
+      "val_mse": 5.857395271974094e-08,
+      "train_rel_mse": 0.084416429661452,
+      "val_rel_mse": 0.08365788789719994,
+      "aic": -5985.071263526067,
+      "bic": -5965.640743368816,
+      "objective": -1.0774931042087754,
+      "full_data_rel_l2": 0.28862171393576785,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.12626)*D_x^0.67709 u + (0.27502)*D_x^1.54396 u",
+      "terms": [
+        [
+          0,
+          0.6770911010492824
+        ],
+        [
+          0,
+          1.5439608012795887
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.6770911010492824,
+      "e_xi_max": 4.156399006720009,
+      "e_xi_l2": 1.038511279913858,
+      "e_xi_abs_max": 0.16625596027295675,
+      "val_rel_mse": 0.08365788789719994,
+      "full_data_rel_l2": 0.28862171393576785
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.05261329357727067,
+        "clean_error": 0.04387020239187213
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.07158220150956883,
+        "clean_error": 0.06533438148394452
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 8,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.011614095864090193,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3315299617956278
+      ],
+      "coefficients": [
+        0.048074145776054934,
+        0.16995793290882316
+      ],
+      "train_mse": 8.079681273309967e-08,
+      "val_mse": 8.14320725881187e-08,
+      "train_rel_mse": 0.14609641382463442,
+      "val_rel_mse": 0.13131505600950671,
+      "aic": -5866.458786584456,
+      "bic": -5847.028266427205,
+      "objective": -0.881685476751479,
+      "full_data_rel_l2": 0.37615203408050873,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.048074)*D_x^0.00000 u + (0.16996)*D_x^1.33153 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.3315299617956278
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.31847003820437214,
+      "e_xi_max": 0.201853644396327,
+      "e_xi_l2": 0.06988118939753503,
+      "e_xi_abs_max": 0.010042067091176832,
+      "val_rel_mse": 0.13131505600950671,
+      "full_data_rel_l2": 0.37615203408050873
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.04697299562962851,
+        "clean_error": 0.03689198508918067
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.058587091493718706,
+        "clean_error": 0.051056212984857394
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 9,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.021770023416604334,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.803947541597295
+      ],
+      "coefficients": [
+        0.03122477840893487,
+        0.1610431101042839
+      ],
+      "train_mse": 9.515109505573374e-08,
+      "val_mse": 1.0121050395124746e-07,
+      "train_rel_mse": 0.16379318789766403,
+      "val_rel_mse": 0.1871061013689661,
+      "aic": -5788.18278493806,
+      "bic": -5768.752264780809,
+      "objective": -0.7279120502997236,
+      "full_data_rel_l2": 0.4110229597811849,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.031225)*D_x^0.00000 u + (0.16104)*D_x^1.80395 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.803947541597295
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.15394754159729507,
+      "e_xi_max": 0.21938053977114375,
+      "e_xi_l2": 0.11328882771429137,
+      "e_xi_abs_max": 0.01895688989571609,
+      "val_rel_mse": 0.1871061013689661,
+      "full_data_rel_l2": 0.4110229597811849
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.038740047826386216,
+        "clean_error": 0.025614021421846055
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06051007124299055,
+        "clean_error": 0.052950848011687444
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 10,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.0067855024568730105,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.9321040195198718
+      ],
+      "coefficients": [
+        0.034162876675253334,
+        0.17563166228034124
+      ],
+      "train_mse": 1.1319633981178243e-07,
+      "val_mse": 1.1876575558062116e-07,
+      "train_rel_mse": 0.15792724168383615,
+      "val_rel_mse": 0.18652698388947017,
+      "aic": -5730.600580733252,
+      "bic": -5711.170060576002,
+      "objective": -0.7292583321845365,
+      "full_data_rel_l2": 0.40287519552545903,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.034163)*D_x^0.00000 u + (0.17563)*D_x^1.93210 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.9321040195198718
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.28210401951987185,
+      "e_xi_max": 0.14592808311501845,
+      "e_xi_l2": 0.03953940072916041,
+      "e_xi_abs_max": 0.005837123324746667,
+      "val_rel_mse": 0.18652698388947017,
+      "full_data_rel_l2": 0.40287519552545903
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.05996689817159953,
+        "clean_error": 0.05256001079053077
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06675240062847254,
+        "clean_error": 0.06018870323599943
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 11,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.023421686317837573,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.43479338104598786,
+        1.6723674868889342
+      ],
+      "coefficients": [
+        -0.06369759423686555,
+        0.2024621961685194
+      ],
+      "train_mse": 8.292786142021123e-08,
+      "val_mse": 9.118322541433699e-08,
+      "train_rel_mse": 0.12623238113926977,
+      "val_rel_mse": 0.14346648861183425,
+      "aic": -5825.742159911842,
+      "bic": -5806.311639754591,
+      "objective": -0.8432495310595581,
+      "full_data_rel_l2": 0.3601697882298352,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.063698)*D_x^0.43479 u + (0.20246)*D_x^1.67237 u",
+      "terms": [
+        [
+          0,
+          0.43479338104598786
+        ],
+        [
+          0,
+          1.6723674868889342
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.43479338104598786,
+      "e_xi_max": 2.592439855856828,
+      "e_xi_l2": 0.5754216179848056,
+      "e_xi_abs_max": 0.10369759423686556,
+      "val_rel_mse": 0.14346648861183425,
+      "full_data_rel_l2": 0.3601697882298352
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.0454926064049376,
+        "clean_error": 0.035192573059424366
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06891429272277518,
+        "clean_error": 0.06258242302886927
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 12,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.033485370317145456,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5998843277228894
+      ],
+      "coefficients": [
+        0.03808394345506684,
+        0.17787316667882627
+      ],
+      "train_mse": 1.1259572322801526e-07,
+      "val_mse": 1.156291103646316e-07,
+      "train_rel_mse": 0.16252570417032858,
+      "val_rel_mse": 0.15660692252991204,
+      "aic": -5740.236113352617,
+      "bic": -5720.805593195367,
+      "objective": -0.8051890446401828,
+      "full_data_rel_l2": 0.4003250430768063,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.038084)*D_x^0.00000 u + (0.17787)*D_x^1.59988 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.5998843277228894
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.05011567227711056,
+      "e_xi_max": 0.047901413622131475,
+      "e_xi_l2": 0.015524830831082826,
+      "e_xi_abs_max": 0.002126833321173721,
+      "val_rel_mse": 0.15660692252991204,
+      "full_data_rel_l2": 0.4003250430768063
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.034369895692943804,
+        "clean_error": 0.01885704504242046
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06785526601008926,
+        "clean_error": 0.061423800919485606
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 13,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.024846447064729126,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.339140637778348,
+        1.5170799955509673
+      ],
+      "coefficients": [
+        -0.07337889936576447,
+        0.20682677987098977
+      ],
+      "train_mse": 7.867589110108881e-08,
+      "val_mse": 7.052847001650211e-08,
+      "train_rel_mse": 0.13053668522574052,
+      "val_rel_mse": 0.11986700813468495,
+      "aic": -5918.209776304741,
+      "bic": -5898.779256147491,
+      "objective": -0.9213003344716121,
+      "full_data_rel_l2": 0.3569657047196792,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.073379)*D_x^0.33914 u + (0.20683)*D_x^1.51708 u",
+      "terms": [
+        [
+          0,
+          0.339140637778348
+        ],
+        [
+          0,
+          1.5170799955509673
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.339140637778348,
+      "e_xi_max": 2.8344724840732503,
+      "e_xi_l2": 0.6318611849479807,
+      "e_xi_abs_max": 0.11337889936576448,
+      "val_rel_mse": 0.11986700813468495,
+      "full_data_rel_l2": 0.3569657047196792
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03749990248614421,
+        "clean_error": 0.024049347812186202
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.062346349550873335,
+        "clean_error": 0.05554958028473653
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 14,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.03037199992026965,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.5168916414735575,
+        1.2888096215618252
+      ],
+      "coefficients": [
+        -0.14121178628274525,
+        0.2752478731154576
+      ],
+      "train_mse": 9.322616297780484e-08,
+      "val_mse": 8.166875550382344e-08,
+      "train_rel_mse": 0.13436671283317855,
+      "val_rel_mse": 0.1272475961917862,
+      "aic": -5865.413961607661,
+      "bic": -5845.98344145041,
+      "objective": -0.8953504130816035,
+      "full_data_rel_l2": 0.36074641331457485,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.14121)*D_x^0.51689 u + (0.27525)*D_x^1.28881 u",
+      "terms": [
+        [
+          0,
+          0.5168916414735575
+        ],
+        [
+          0,
+          1.2888096215618252
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.5168916414735575,
+      "e_xi_max": 4.530294656955374,
+      "e_xi_l2": 1.1102446579914014,
+      "e_xi_abs_max": 0.18121178628274526,
+      "val_rel_mse": 0.1272475961917862,
+      "full_data_rel_l2": 0.36074641331457485
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03758648730277615,
+        "clean_error": 0.0236492248342345
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0679584872230458,
+        "clean_error": 0.060993306691034185
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 15,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.006677803427764133,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.2459831248017892
+      ],
+      "coefficients": [
+        0.04904919099052135,
+        0.17349370835077355
+      ],
+      "train_mse": 7.551370282048731e-08,
+      "val_mse": 7.87033640687029e-08,
+      "train_rel_mse": 0.1280706027005836,
+      "val_rel_mse": 0.12559074204681364,
+      "aic": -5878.728777307003,
+      "bic": -5859.298257149752,
+      "objective": -0.9010423735460484,
+      "full_data_rel_l2": 0.35536438809517373,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.049049)*D_x^0.00000 u + (0.17349)*D_x^1.24598 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.2459831248017892
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.4040168751982107,
+      "e_xi_max": 0.22622977475737804,
+      "e_xi_l2": 0.060444356668996,
+      "e_xi_abs_max": 0.009049190990521351,
+      "val_rel_mse": 0.12559074204681364,
+      "full_data_rel_l2": 0.35536438809517373
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.05242289244419485,
+        "clean_error": 0.04347254310426917
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.059100695871958986,
+        "clean_error": 0.05168234394589253
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 16,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.0206730849923909,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.5385085452660424,
+        1.4120374146505212
+      ],
+      "coefficients": [
+        -0.1087199456135496,
+        0.23869197372501824
+      ],
+      "train_mse": 9.512079991411233e-08,
+      "val_mse": 9.971071921735494e-08,
+      "train_rel_mse": 0.15366802348287148,
+      "val_rel_mse": 0.1531877645987695,
+      "aic": -5793.557354374475,
+      "bic": -5774.126834217224,
+      "objective": -0.8147759212533041,
+      "full_data_rel_l2": 0.3907272578601824,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.10872)*D_x^0.53851 u + (0.23869)*D_x^1.41204 u",
+      "terms": [
+        [
+          0,
+          0.5385085452660424
+        ],
+        [
+          0,
+          1.4120374146505212
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.5385085452660424,
+      "e_xi_max": 3.71799864024579,
+      "e_xi_l2": 0.8670838551407972,
+      "e_xi_abs_max": 0.1487199456135496,
+      "val_rel_mse": 0.1531877645987695,
+      "full_data_rel_l2": 0.3907272578601824
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.03672069061092325,
+        "clean_error": 0.022697525561720725
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.05739377560331415,
+        "clean_error": 0.04996220906705712
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 17,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.01296783537137701,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        2.00360812239888
+      ],
+      "coefficients": [
+        0.02767866542459953,
+        0.16144489836723414
+      ],
+      "train_mse": 9.955393056307824e-08,
+      "val_mse": 1.0680193832594255e-07,
+      "train_rel_mse": 0.17265875298075156,
+      "val_rel_mse": 0.1985332690443828,
+      "aic": -5768.824314127651,
+      "bic": -5749.3937939704,
+      "objective": -0.7021667062725376,
+      "full_data_rel_l2": 0.4225104223963107,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.027679)*D_x^0.00000 u + (0.16144)*D_x^2.00361 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          2.00360812239888
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.3536081223988803,
+      "e_xi_max": 0.30803336437731094,
+      "e_xi_l2": 0.12079480441639673,
+      "e_xi_abs_max": 0.018555101632765858,
+      "val_rel_mse": 0.1985332690443828,
+      "full_data_rel_l2": 0.4225104223963107
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.07038385467522035,
+        "clean_error": 0.06392515564840337
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.05741601930384334,
+        "clean_error": 0.04981262597692396
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 18,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.010452013810508753,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.8958870677942117
+      ],
+      "coefficients": [
+        0.02990989635688532,
+        0.1632617171609579
+      ],
+      "train_mse": 6.51944757767368e-08,
+      "val_mse": 5.7352999158322674e-08,
+      "train_rel_mse": 0.11131337606727179,
+      "val_rel_mse": 0.09701914589078488,
+      "aic": -5992.654651654279,
+      "bic": -5973.224131497029,
+      "objective": -1.0131425530098093,
+      "full_data_rel_l2": 0.32693661127640666,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.02991)*D_x^0.00000 u + (0.16326)*D_x^1.89589 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.8958870677942117
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.24588706779421177,
+      "e_xi_max": 0.2522525910715607,
+      "e_xi_l2": 0.10599393766299373,
+      "e_xi_abs_max": 0.016738282839042107,
+      "val_rel_mse": 0.09701914589078488,
+      "full_data_rel_l2": 0.32693661127640666
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.04747772385396058,
+        "clean_error": 0.0379438997123359
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.057929737664469336,
+        "clean_error": 0.05042509826044397
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 5.0,
+    "seed": 19,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.02232097223128765,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.18489278807246848,
+        1.6858810019024968
+      ],
+      "coefficients": [
+        -0.049143369482834896,
+        0.18975022721901696
+      ],
+      "train_mse": 7.562455682759994e-08,
+      "val_mse": 7.232303890532784e-08,
+      "train_rel_mse": 0.11576231921813916,
+      "val_rel_mse": 0.10505943525467135,
+      "aic": -5909.164316534093,
+      "bic": -5889.733796376842,
+      "objective": -0.978564938069738,
+      "full_data_rel_l2": 0.33422934261795767,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.049143)*D_x^0.18489 u + (0.18975)*D_x^1.68588 u",
+      "terms": [
+        [
+          0,
+          0.18489278807246848
+        ],
+        [
+          0,
+          1.6858810019024968
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.18489278807246848,
+      "e_xi_max": 2.228584237015158,
+      "e_xi_l2": 0.4863310193651226,
+      "e_xi_abs_max": 0.0891433694828349,
+      "val_rel_mse": 0.10505943525467135,
+      "full_data_rel_l2": 0.33422934261795767
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.04466481720920765,
+        "clean_error": 0.034146104572757394
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0669857894404953,
+        "clean_error": 0.060559261428717495
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 0,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.02170807374943018,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.6030959468434698,
+        1.4775067028089082
+      ],
+      "coefficients": [
+        -0.13491980424369301,
+        0.2862785418787061
+      ],
+      "train_mse": 2.729832570621863e-07,
+      "val_mse": 2.6205236084527597e-07,
+      "train_rel_mse": 0.28253040817659325,
+      "val_rel_mse": 0.28425704491761117,
+      "aic": -5445.6997409353835,
+      "bic": -5426.269220778133,
+      "objective": -0.5462887631189256,
+      "full_data_rel_l2": 0.5294916942951426,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.13492)*D_x^0.60310 u + (0.28628)*D_x^1.47751 u",
+      "terms": [
+        [
+          0,
+          0.6030959468434698
+        ],
+        [
+          0,
+          1.4775067028089082
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.6030959468434698,
+      "e_xi_max": 4.372995105983001,
+      "e_xi_l2": 1.110008828529562,
+      "e_xi_abs_max": 0.17491980424369302,
+      "val_rel_mse": 0.28425704491761117,
+      "full_data_rel_l2": 0.5294916942951426
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.07091356100600832,
+        "clean_error": 0.04172973381581822
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0926216347554385,
+        "clean_error": 0.07298644695862308
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 1,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.022829135260513514,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.10439936931541918,
+        1.6147378154773961
+      ],
+      "coefficients": [
+        -0.044895691415353704,
+        0.1807744567267134
+      ],
+      "train_mse": 2.743874870337226e-07,
+      "val_mse": 2.550557219978294e-07,
+      "train_rel_mse": 0.3298586489573004,
+      "val_rel_mse": 0.30420995106311344,
+      "aic": -5455.442167287538,
+      "bic": -5436.011647130287,
+      "objective": -0.5168265837704804,
+      "full_data_rel_l2": 0.5665058693143947,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.044896)*D_x^0.10440 u + (0.18077)*D_x^1.61474 u",
+      "terms": [
+        [
+          0,
+          0.10439936931541918
+        ],
+        [
+          0,
+          1.6147378154773961
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.10439936931541918,
+      "e_xi_max": 2.122392285330783,
+      "e_xi_l2": 0.46043068725457004,
+      "e_xi_abs_max": 0.0848956914153537,
+      "val_rel_mse": 0.30420995106311344,
+      "full_data_rel_l2": 0.5665058693143947
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06169359886894301,
+        "clean_error": 0.02497080914958549
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.08452273412945653,
+        "clean_error": 0.06357823197036411
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 2,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.10463901162592854,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 1,
+      "alpha": 1.001,
+      "alpha_mode": "fractional_superunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        0.21790368966876789
+      ],
+      "coefficients": [
+        1.7557445300182009
+      ],
+      "train_mse": 0.0019304487781753026,
+      "val_mse": 0.0018273052887105032,
+      "train_rel_mse": 0.6591521519427133,
+      "val_rel_mse": 0.6484141867499351,
+      "aic": -2263.768650185495,
+      "bic": -2252.1103380911445,
+      "objective": -0.18814749172634304,
+      "full_data_rel_l2": 0.8091111509881173,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^1.00100 u = (1.7557)*D_x^0.21790 u",
+      "terms": [
+        [
+          0,
+          0.21790368966876789
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.0009999999999998899,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_superunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.21790368966876789,
+      "e_xi_max": 42.89361324938268,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 1.7157445300182008,
+      "val_rel_mse": 0.6484141867499351,
+      "full_data_rel_l2": 0.8091111509881173
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.3701229121794103,
+        "clean_error": 0.36645082210685986
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.4747619238053388,
+        "clean_error": 0.47227127504406824
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 3,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.003350592175998965,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.10065837259605738
+      ],
+      "train_mse": 5.402035322565064e-07,
+      "val_mse": 5.109210926512924e-07,
+      "train_rel_mse": 0.632596775217692,
+      "val_rel_mse": 0.5749963419415726,
+      "aic": -5209.338243424248,
+      "bic": -5197.679931329897,
+      "objective": -0.24033491823148775,
+      "full_data_rel_l2": 0.7858179049949442,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.10066)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 2.1,
+      "e_xi_max": 1.516459314863523,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 0.06065837259605738,
+      "val_rel_mse": 0.5749963419415726,
+      "full_data_rel_l2": 0.7858179049949442
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.062015127433564916,
+        "clean_error": 0.025767408374884598
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06536571960956387,
+        "clean_error": 0.03364160999728066
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 4,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.0008651784776011751,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.11245063501036447
+      ],
+      "train_mse": 3.7919535892047134e-07,
+      "val_mse": 4.764534093715907e-07,
+      "train_rel_mse": 0.46646629919554294,
+      "val_rel_mse": 0.48638199485132255,
+      "aic": -5234.482522343055,
+      "bic": -5222.824210248705,
+      "objective": -0.31302251038303647,
+      "full_data_rel_l2": 0.6865828627661708,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.11245)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 2.1,
+      "e_xi_max": 1.8112658752138302,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 0.07245063501036447,
+      "val_rel_mse": 0.48638199485132255,
+      "full_data_rel_l2": 0.6865828627661708
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06281181202723499,
+        "clean_error": 0.026483756085646185
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06367699050483616,
+        "clean_error": 0.027823389143182428
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 5,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.011426727762537822,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.997558674888279
+      ],
+      "coefficients": [
+        0.024868385903048948,
+        0.16376865887453018
+      ],
+      "train_mse": 2.82957009428609e-07,
+      "val_mse": 2.784641434492618e-07,
+      "train_rel_mse": 0.35137293625971233,
+      "val_rel_mse": 0.3663410898923509,
+      "aic": -5423.831552493296,
+      "bic": -5404.401032336045,
+      "objective": -0.43611436685909033,
+      "full_data_rel_l2": 0.5906192261638636,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.024868)*D_x^0.00000 u + (0.16377)*D_x^1.99756 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.997558674888279
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.3475586748882791,
+      "e_xi_max": 0.3782903524143191,
+      "e_xi_l2": 0.12034535841205392,
+      "e_xi_abs_max": 0.01623134112546981,
+      "val_rel_mse": 0.3663410898923509,
+      "full_data_rel_l2": 0.5906192261638636
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.08925184997973436,
+        "clean_error": 0.06792071135475333
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.07782512221719654,
+        "clean_error": 0.052004498484135436
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 6,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.0015758010125454247,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.060379028376548655,
+        2.011430507460892
+      ],
+      "coefficients": [
+        0.02938797611817506,
+        0.15182020180988623
+      ],
+      "train_mse": 2.9625846694768627e-07,
+      "val_mse": 3.1551219536532385e-07,
+      "train_rel_mse": 0.4056136540201427,
+      "val_rel_mse": 0.4252510446004187,
+      "aic": -5378.86466058407,
+      "bic": -5359.43414042682,
+      "objective": -0.37135461089907257,
+      "full_data_rel_l2": 0.6395663527524427,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.029388)*D_x^0.06038 u + (0.15182)*D_x^2.01143 u",
+      "terms": [
+        [
+          0,
+          0.060379028376548655
+        ],
+        [
+          0,
+          2.011430507460892
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.3614305074608919,
+      "e_xi_max": 0.265300597038991,
+      "e_xi_l2": 0.1633037657515919,
+      "e_xi_abs_max": 0.028179798190113764,
+      "val_rel_mse": 0.4252510446004187,
+      "full_data_rel_l2": 0.6395663527524427
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.07398574216477188,
+        "clean_error": 0.046476156481372745
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.07240994115222646,
+        "clean_error": 0.0440241360413737
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 7,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.015171019822409884,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.849631685376823,
+        1.5472726979766431
+      ],
+      "coefficients": [
+        -0.18469376382929326,
+        0.3472091379453853
+      ],
+      "train_mse": 2.2002621744370067e-07,
+      "val_mse": 2.2682502244745553e-07,
+      "train_rel_mse": 0.2405896762805123,
+      "val_rel_mse": 0.23380266336809502,
+      "aic": -5497.671299453706,
+      "bic": -5478.240779296455,
+      "objective": -0.6311505458710192,
+      "full_data_rel_l2": 0.4825259614540228,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.18469)*D_x^0.84963 u + (0.34721)*D_x^1.54727 u",
+      "terms": [
+        [
+          0,
+          0.849631685376823
+        ],
+        [
+          0,
+          1.5472726979766431
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.849631685376823,
+      "e_xi_max": 5.617344095591898,
+      "e_xi_l2": 1.518960396371791,
+      "e_xi_abs_max": 0.22469376382929326,
+      "val_rel_mse": 0.23380266336809502,
+      "full_data_rel_l2": 0.4825259614540228
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.08572105960261393,
+        "clean_error": 0.06322435905784739
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.10089207942502382,
+        "clean_error": 0.08254566423703366
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 8,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.026584879686961577,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        2.0280363585645564
+      ],
+      "coefficients": [
+        0.024303017479474835,
+        0.15620259327262856
+      ],
+      "train_mse": 3.180002011771949e-07,
+      "val_mse": 3.3216025723395406e-07,
+      "train_rel_mse": 0.4243856005977303,
+      "val_rel_mse": 0.39264710755154875,
+      "aic": -5360.353381513302,
+      "bic": -5340.922861356052,
+      "objective": -0.4059975974451448,
+      "full_data_rel_l2": 0.6415507568699348,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.024303)*D_x^0.00000 u + (0.1562)*D_x^2.02804 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          2.0280363585645564
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.37803635856455653,
+      "e_xi_max": 0.39242456300331857,
+      "e_xi_l2": 0.15460688547074716,
+      "e_xi_abs_max": 0.023797406727371434,
+      "val_rel_mse": 0.39264710755154875,
+      "full_data_rel_l2": 0.6415507568699348
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.10226249951016211,
+        "clean_error": 0.08418043327123748
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.07567761982320054,
+        "clean_error": 0.049164288036691775
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 9,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.011644268946238448,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.09340651372838563
+      ],
+      "train_mse": 5.150502238346324e-07,
+      "val_mse": 5.757618287371921e-07,
+      "train_rel_mse": 0.6185227708431368,
+      "val_rel_mse": 0.7185433787658206,
+      "aic": -5166.325831273509,
+      "bic": -5154.667519179158,
+      "objective": -0.1435470081978804,
+      "full_data_rel_l2": 0.8009567441836802,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.093407)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 2.1,
+      "e_xi_max": 1.3351628431762617,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 0.053406513728385625,
+      "val_rel_mse": 0.7185433787658206,
+      "full_data_rel_l2": 0.8009567441836802
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06491377166033226,
+        "clean_error": 0.02993699334926661
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0765580406065707,
+        "clean_error": 0.04987949787122504
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 10,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.007211439065557351,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.9820059936237913
+      ],
+      "coefficients": [
+        0.037347809311810455,
+        0.1843234413313287
+      ],
+      "train_mse": 4.5209505415333343e-07,
+      "val_mse": 4.781100572747134e-07,
+      "train_rel_mse": 0.41169995388412267,
+      "val_rel_mse": 0.4675937568241565,
+      "aic": -5229.232958820593,
+      "bic": -5209.802438663342,
+      "objective": -0.3301312960450971,
+      "full_data_rel_l2": 0.6432993903504477,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.037348)*D_x^0.00000 u + (0.18432)*D_x^1.98201 u",
+      "terms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          1.9820059936237913
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.33200599362379135,
+      "e_xi_max": 0.06630476720308102,
+      "e_xi_l2": 0.027507357513988848,
+      "e_xi_abs_max": 0.004323441331328698,
+      "val_rel_mse": 0.4675937568241565,
+      "full_data_rel_l2": 0.6432993903504477
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.09507015314127179,
+        "clean_error": 0.07546795661721271
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.08785871407571444,
+        "clean_error": 0.06628525439303062
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 11,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.0036255456883638876,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.11443971295032107
+      ],
+      "train_mse": 4.334010584332345e-07,
+      "val_mse": 4.6019435072953423e-07,
+      "train_rel_mse": 0.47729984521173213,
+      "val_rel_mse": 0.5164602861305603,
+      "aic": -5246.982096638156,
+      "bic": -5235.323784543805,
+      "objective": -0.28696306848602654,
+      "full_data_rel_l2": 0.692951994856853,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.11444)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 2.1,
+      "e_xi_max": 1.8609928237115019,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 0.07443971295032106,
+      "val_rel_mse": 0.5164602861305603,
+      "full_data_rel_l2": 0.692951994856853
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06370634661313163,
+        "clean_error": 0.027449408516536586
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06733189230149551,
+        "clean_error": 0.03502986579388141
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 12,
+    "family": "spectral_directional",
+    "numerical_tie": false,
+    "score_gap": 0.002957329687199417,
+    "score_tolerance": 1e-08,
+    "family_correct": false,
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.039692793888813
+      ],
+      "coefficients": [
+        0.12090193278064348
+      ],
+      "train_mse": 6.117142365477429e-07,
+      "val_mse": 6.048439849379536e-07,
+      "train_rel_mse": 0.5531342472819113,
+      "val_rel_mse": 0.5112630741569129,
+      "aic": -5148.586303790503,
+      "bic": -5136.927991696152,
+      "objective": -0.2913555729472383,
+      "full_data_rel_l2": 0.7335415218714619,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.1209)*D_x^2.03969 u",
+      "terms": [
+        [
+          0,
+          2.039692793888813
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 2.039692793888813,
+      "e_xi_max": 2.0225483194655234,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 0.08090193278064348,
+      "val_rel_mse": 0.5112630741569129,
+      "full_data_rel_l2": 0.7335415218714619
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06724351238226038,
+        "clean_error": 0.034665948240587816
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06428618269506096,
+        "clean_error": 0.028560377926436377
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 13,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.02184030719045916,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.47620338879027213,
+        1.378731040971757
+      ],
+      "coefficients": [
+        -0.11332234180013993,
+        0.24632913680583568
+      ],
+      "train_mse": 3.1096033879047654e-07,
+      "val_mse": 2.801990739591226e-07,
+      "train_rel_mse": 0.36520244837856114,
+      "val_rel_mse": 0.34756925036479036,
+      "aic": -5421.595582871774,
+      "bic": -5402.165062714524,
+      "objective": -0.4589586527861155,
+      "full_data_rel_l2": 0.5997869585214571,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.11332)*D_x^0.47620 u + (0.24633)*D_x^1.37873 u",
+      "terms": [
+        [
+          0,
+          0.47620338879027213
+        ],
+        [
+          0,
+          1.378731040971757
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.47620338879027213,
+      "e_xi_max": 3.8330585449076717,
+      "e_xi_l2": 0.9059816723925929,
+      "e_xi_abs_max": 0.15332234180013993,
+      "val_rel_mse": 0.34756925036479036,
+      "full_data_rel_l2": 0.5997869585214571
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06227037497587045,
+        "clean_error": 0.023149222303949814
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.08411068216632961,
+        "clean_error": 0.0617367773562618
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 14,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.025819189502199177,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.47689967211519724,
+        1.150353817115843
+      ],
+      "coefficients": [
+        -0.1762140542617168,
+        0.3106643457588387
+      ],
+      "train_mse": 3.5575275195892665e-07,
+      "val_mse": 3.112951864549202e-07,
+      "train_rel_mse": 0.3532951862872782,
+      "val_rel_mse": 0.35165946027393585,
+      "aic": -5383.708720042221,
+      "bic": -5364.2781998849705,
+      "objective": -0.45387769478831563,
+      "full_data_rel_l2": 0.5816839860991133,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.17621)*D_x^0.47690 u + (0.31066)*D_x^1.15035 u",
+      "terms": [
+        [
+          0,
+          0.47689967211519724
+        ],
+        [
+          0,
+          1.150353817115843
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.49964618288415696,
+      "e_xi_max": 5.405351356407786,
+      "e_xi_l2": 1.3700760875412736,
+      "e_xi_abs_max": 0.2162140542617168,
+      "val_rel_mse": 0.35165946027393585,
+      "full_data_rel_l2": 0.5816839860991133
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.063632830667821,
+        "clean_error": 0.027210152036956925
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.08945202017002017,
+        "clean_error": 0.06768275491277095
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 15,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.0006461367847521715,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 1,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0
+      ],
+      "beta_tuple": [
+        2.1
+      ],
+      "coefficients": [
+        0.11737931595267545
+      ],
+      "train_mse": 3.7131234254917406e-07,
+      "val_mse": 4.206015279475345e-07,
+      "train_rel_mse": 0.4417400687190172,
+      "val_rel_mse": 0.47549864968631894,
+      "aic": -5279.36877872536,
+      "bic": -5267.71046663101,
+      "objective": -0.3228507120275414,
+      "full_data_rel_l2": 0.6705280428443394,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (0.11738)*D_x^2.10000 u",
+      "terms": [
+        [
+          0,
+          2.1
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": false,
+      "support_power_ok": false,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 2.1,
+      "e_xi_max": 1.934482898768524,
+      "e_xi_l2": null,
+      "e_xi_abs_max": 0.07737931595267544,
+      "val_rel_mse": 0.47549864968631894,
+      "full_data_rel_l2": 0.6705280428443394
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06468156196684552,
+        "clean_error": 0.029202035557481035
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.06532769875159769,
+        "clean_error": 0.03032445028680894
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 16,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.011143831642286453,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.6194086904691568,
+        1.336389637343558
+      ],
+      "coefficients": [
+        -0.13908351458776777,
+        0.26573305461696245
+      ],
+      "train_mse": 3.686925882635478e-07,
+      "val_mse": 3.8557523407531193e-07,
+      "train_rel_mse": 0.42375798588792035,
+      "val_rel_mse": 0.42230125189148937,
+      "aic": -5306.670621172078,
+      "bic": -5287.240101014828,
+      "objective": -0.37437763112834854,
+      "full_data_rel_l2": 0.6481404176637168,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.13908)*D_x^0.61941 u + (0.26573)*D_x^1.33639 u",
+      "terms": [
+        [
+          0,
+          0.6194086904691568
+        ],
+        [
+          0,
+          1.336389637343558
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.6194086904691568,
+      "e_xi_max": 4.477087864582267,
+      "e_xi_l2": 1.0767743475802642,
+      "e_xi_abs_max": 0.17908351458776778,
+      "val_rel_mse": 0.42230125189148937,
+      "full_data_rel_l2": 0.6481404176637168
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.06229685801160949,
+        "clean_error": 0.02337213061686259
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.07344068965389594,
+        "clean_error": 0.04621366473501546
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 17,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.5317537284406918,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.03620689655172414,
+        0.648160860998573
+      ],
+      "coefficients": [
+        -0.12527819089551834,
+        0.2266329005283988
+      ],
+      "train_mse": 3.436091483306104e-07,
+      "val_mse": 3.4377588429494304e-07,
+      "train_rel_mse": 0.4216602141982031,
+      "val_rel_mse": 0.44861448639411017,
+      "aic": -5347.979320772027,
+      "bic": -5328.548800614776,
+      "objective": -0.3481267065456387,
+      "full_data_rel_l2": 0.6534851372495897,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.12528)*D_x^0.03621 u + (0.22663)*D_x^0.64816 u",
+      "terms": [
+        [
+          0,
+          0.03620689655172414
+        ],
+        [
+          0,
+          0.648160860998573
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 1.001839139001427,
+      "e_xi_max": 4.13195477228466,
+      "e_xi_l2": 0.9313416602670748,
+      "e_xi_abs_max": 0.16527819089551835,
+      "val_rel_mse": 0.44861448639411017,
+      "full_data_rel_l2": 0.6534851372495897
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.11260377643847481,
+        "clean_error": 0.09627317518920377
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.6443575048791667,
+        "clean_error": 0.6426586332373095
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 18,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.0012905037175389572,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4925258775505339,
+        1.8004400638087206
+      ],
+      "coefficients": [
+        -0.06279997308375539,
+        0.19647097086320348
+      ],
+      "train_mse": 2.4659896852092776e-07,
+      "val_mse": 2.2076942873825107e-07,
+      "train_rel_mse": 0.3381291476732555,
+      "val_rel_mse": 0.2891790134108688,
+      "aic": -5507.412916015123,
+      "bic": -5487.982395857873,
+      "objective": -0.5388332282882048,
+      "full_data_rel_l2": 0.5682123780780068,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.0628)*D_x^0.49253 u + (0.19647)*D_x^1.80044 u",
+      "terms": [
+        [
+          0,
+          0.4925258775505339
+        ],
+        [
+          0,
+          1.8004400638087206
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.4925258775505339,
+      "e_xi_max": 2.5699993270296346,
+      "e_xi_l2": 0.5646218762582661,
+      "e_xi_abs_max": 0.10279997308375538,
+      "val_rel_mse": 0.2891790134108688,
+      "full_data_rel_l2": 0.5682123780780068
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.07245642599306458,
+        "clean_error": 0.044745691301000895
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.07374692971060354,
+        "clean_error": 0.04684729181299834
+      }
+    ]
+  },
+  {
+    "stage": "family_choice",
+    "noise": 10.0,
+    "seed": 19,
+    "family": "riesz",
+    "numerical_tie": false,
+    "score_gap": 0.02150125174185974,
+    "score_tolerance": 1e-08,
+    "family_correct": true,
+    "selected": {
+      "c": 2,
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.3861689247870399,
+        1.6213742166470322
+      ],
+      "coefficients": [
+        -0.07362660749115967,
+        0.2218588332518588
+      ],
+      "train_mse": 2.967826822138793e-07,
+      "val_mse": 2.875082877946723e-07,
+      "train_rel_mse": 0.32525490171731314,
+      "val_rel_mse": 0.29794521633273663,
+      "aic": -5412.325094004535,
+      "bic": -5392.894573847284,
+      "objective": -0.5258635830097046,
+      "full_data_rel_l2": 0.5579918100091494,
+      "n_train": 1080,
+      "n_val": 360,
+      "backend": "weak-pareto-de",
+      "equation": "D_t^0.80000 u = (-0.073627)*D_x^0.38617 u + (0.22186)*D_x^1.62137 u",
+      "terms": [
+        [
+          0,
+          0.3861689247870399
+        ],
+        [
+          0,
+          1.6213742166470322
+        ]
+      ]
+    },
+    "metrics": {
+      "symbolic_form_ok": true,
+      "support_power_ok": true,
+      "operator_structure_ok": false,
+      "e_alpha": 0.19999999999999996,
+      "alpha_mode_ok": false,
+      "selected_alpha_mode": "fractional_subunit",
+      "truth_alpha_mode": "integer",
+      "e_beta_max": 0.3861689247870399,
+      "e_xi_max": 2.840665187207975,
+      "e_xi_l2": 0.6567112323361082,
+      "e_xi_abs_max": 0.11362660749115966,
+      "val_rel_mse": 0.29794521633273663,
+      "full_data_rel_l2": 0.5579918100091494
+    },
+    "candidates": [
+      {
+        "family": "riesz",
+        "observed_error": 0.07050858370602087,
+        "clean_error": 0.040930280864005804
+      },
+      {
+        "family": "spectral_directional",
+        "observed_error": 0.0920098354478806,
+        "clean_error": 0.07205502602883501
+      }
+    ]
+  }
+]

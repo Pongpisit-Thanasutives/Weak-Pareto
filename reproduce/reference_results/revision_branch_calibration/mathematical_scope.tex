@@ -1,0 +1,46 @@
+For a fixed linear candidate, write the observed grid values as
+$v=u+\varepsilon$, with $\mathbb E\varepsilon=0$ and
+$\operatorname{Cov}(\varepsilon)=\Sigma$.  Let $T_\alpha$ map the grid to the
+weak target and $A_\xi=\sum_j\xi_j A_j$ map it to the fitted right-hand side.
+On the validation rows, $R_\alpha=T_\alpha-A_\xi$ gives
+\[
+ \mathbb E\{m^{-1}\|R_\alpha v\|^2\}
+ =m^{-1}\|R_\alpha u\|^2+
+ m^{-1}\operatorname{tr}(R_\alpha\Sigma R_\alpha^\top).
+\]
+The second term includes the cross-covariance
+$-2m^{-1}\operatorname{tr}(T_\alpha\Sigma A_\xi^\top)$; target noise alone
+therefore does not determine the residual floor.  For
+$H=I-\mathbf1\mathbf1^\top/m$, the centered denominator satisfies
+\[
+ \mathbb E\{m^{-1}\|HT_\alpha v\|^2\}
+ =m^{-1}\|HT_\alpha u\|^2+
+ m^{-1}\operatorname{tr}(HT_\alpha\Sigma T_\alpha^\top H).
+\]
+These identities hold for fixed coefficients and orders, independently of the
+noise. Substituting coefficients fitted to the same noisy field yields a
+plug-in diagnostic, not an expectation conditional on that fit. Nor does the
+ratio of these expectations equal the expected normalized score. Overlapping
+weak tests induce correlated rows even when grid-level errors are independent.
+For the independent multiplicative uniform noise used here,
+$\Sigma_{kk}=(\eta/100)^2u_k^2/3$.
+
+The profiles diagnose the observed preference for lower branches in particular
+benchmarks. They do not establish a universal monotone downward bias with
+order, a theorem restricted to slowly evolving fields, or the scaling
+$\|w(\alpha)\|\sim h^{-\alpha}$ for the endpoint-dominated adjoint weights.
+The control includes pronounced lower-branch selection under five-percent
+noise even when the observed field changes appreciably. Conversely, the
+superunit within-branch order error can be positive. Branch selection and
+within-branch order estimation should therefore be discussed separately.
+
+The optional common-field comparison requires a second independently observed
+trajectory and separately supplied initial data (including an initial rate
+for superunit candidates). It retains one complete, selected, and exactly
+refitted candidate from each admitted temporal branch, compares all candidates
+on the same observed calibration field, and reserves a third trajectory for
+final assessment. The present forward implementation supports declared linear
+periodic Riesz and directional Fourier families. If any branch finalist is
+nonlinear or cannot be propagated accurately, comparison is explicitly
+unavailable; candidates are not silently excluded. This conditional extension
+does not modify any one-trajectory results.

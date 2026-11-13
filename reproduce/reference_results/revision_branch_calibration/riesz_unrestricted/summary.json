@@ -1,0 +1,24 @@
+[
+  {
+    "reference_alpha": 1.0,
+    "runs": 20,
+    "calibration_available": 2,
+    "internal_correct_branch": 0,
+    "calibration_correct_branch": 2,
+    "internal_complete_operator": 0,
+    "calibration_complete_operator": 0,
+    "internal_support_power": 20,
+    "calibration_support_power": 2,
+    "near_tie_correct_branch": 0,
+    "near_tie_complete_operator": 0,
+    "truth_in_near_tie": 0,
+    "internal_eligible_test_clean_error_mean": 0.04139110034541191,
+    "internal_eligible_test_clean_error_std": 0.03186796662475588,
+    "internal_eligible_test_observed_error_mean": 0.05211651440263572,
+    "internal_eligible_test_observed_error_std": 0.025735906143574155,
+    "calibrated_test_clean_error_mean": 0.0386334706289445,
+    "calibrated_test_clean_error_std": 0.02608068630769381,
+    "calibrated_test_observed_error_mean": 0.04960039383996723,
+    "calibrated_test_observed_error_std": 0.0205036788739279
+  }
+]

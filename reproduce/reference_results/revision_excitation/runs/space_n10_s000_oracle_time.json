@@ -1,0 +1,291 @@
+{
+ "system": "space",
+ "seed": 0,
+ "noise": 10.0,
+ "method": "oracle_time",
+ "measurement_seed": 9753420196975030472,
+ "config": {
+  "backend": "spectral_l1",
+  "alpha_grid": [
+   1.0
+  ],
+  "beta_grid": [
+   0.0,
+   0.03620689655172414,
+   0.07241379310344828,
+   0.10862068965517242,
+   0.14482758620689656,
+   0.18103448275862072,
+   0.21724137931034485,
+   0.253448275862069,
+   0.2896551724137931,
+   0.3258620689655173,
+   0.36206896551724144,
+   0.39827586206896554,
+   0.4344827586206897,
+   0.47068965517241385,
+   0.506896551724138,
+   0.5431034482758621,
+   0.5793103448275863,
+   0.6155172413793104,
+   0.6517241379310346,
+   0.6879310344827587,
+   0.7241379310344829,
+   0.7603448275862069,
+   0.7965517241379311,
+   0.8327586206896552,
+   0.8689655172413794,
+   0.9051724137931035,
+   0.9413793103448277,
+   0.9775862068965518,
+   1.013793103448276,
+   1.05,
+   1.0862068965517242,
+   1.1224137931034484,
+   1.1586206896551725,
+   1.1948275862068967,
+   1.2310344827586208,
+   1.267241379310345,
+   1.3034482758620691,
+   1.3396551724137933,
+   1.3758620689655174,
+   1.4120689655172416,
+   1.4482758620689657,
+   1.4844827586206897,
+   1.5206896551724138,
+   1.556896551724138,
+   1.5931034482758621,
+   1.6293103448275863,
+   1.6655172413793105,
+   1.7017241379310346,
+   1.7379310344827588,
+   1.774137931034483,
+   1.810344827586207,
+   1.8465517241379312,
+   1.8827586206896554,
+   1.9189655172413795,
+   1.9551724137931037,
+   1.9913793103448278,
+   2.027586206896552,
+   2.063793103448276,
+   2.1
+  ],
+  "cmax": 4,
+  "p_values": [
+   0,
+   1,
+   2
+  ],
+  "max_patterns_per_c": null,
+  "maxiter": 24,
+  "popsize": 7,
+  "polish": false,
+  "seed": 0,
+  "val_fraction": 0.25,
+  "trim_t": 3,
+  "trim_x": 0,
+  "noise_percent": 10.0,
+  "smooth_sigma_t": 0.0,
+  "smooth_sigma_x": 0.0,
+  "lam_t": 1e-08,
+  "lam_x": 1e-06,
+  "regularized_time_kind": "caputo",
+  "regularized_space_kind": "caputo",
+  "regularized_space_side": "left",
+  "power_mode": "raw",
+  "spectral_riesz": true,
+  "selection": "elbow",
+  "sparse_relaxed_tol": 0.08,
+  "two_point_elbow_margin": 0.15,
+  "selected_contribution_prune_tol": 0.0001,
+  "selected_coef_prune_abs_tol": 1e-10,
+  "selected_coef_prune_rel_tol": 0.001,
+  "exact_order_refit": true,
+  "exact_order_polish": true,
+  "alpha_branch_epsilon": 0.001,
+  "branch_aware_time": true,
+  "duplicate_beta_gap": 0.04,
+  "duplicate_penalty": 0.02,
+  "ridge": 0.001,
+  "beta_min_positive": 0.0,
+  "auto_stop": true,
+  "auto_stop_min_c": 2,
+  "auto_stop_patience": 1,
+  "auto_stop_rel_improvement": 0.03,
+  "auto_stop_log10_improvement": 0.02,
+  "auto_stop_use_selection_stability": true,
+  "auto_stop_selection_patience": 1,
+  "progress": false,
+  "progress_de": false,
+  "progress_leave": false,
+  "weak_space_kind": null
+ },
+ "clean_sha256": "ece80a254d708dbd2f645968db1afd4f1a8afb0e558dd46523280f7dbf3a6f0a",
+ "noisy_sha256": "c7b38db17966f7de9b5274ec9eb814508d02f78c41f2da8b17ef38931d07784d",
+ "metadata": {
+  "system": "space",
+  "seed": 0,
+  "grid": [
+   90,
+   96
+  ],
+  "horizon": 1.0,
+  "tests": [
+   30,
+   48
+  ],
+  "widths": [
+   0.0707865168539326,
+   0.5555555555555556
+  ],
+  "clean_sha256": "ece80a254d708dbd2f645968db1afd4f1a8afb0e558dd46523280f7dbf3a6f0a",
+  "original_sha256": "f23de54e9bc23bbad5b9369e7a384eeaa3b9730aec7af2aca9cc035042537d51",
+  "reference_sha256": "18fde72b94a87d39cb60bc1dfe65e7b57f04434f8107a615e53e06d86c1c62a5",
+  "reference_relative_l2": 2.9820270285870403e-16,
+  "reference_quadrature_relative_l2": 0.0,
+  "geometry": {
+   "s_beta": 0.22804378312012558,
+   "relative_endpoint_field_change": 0.2124355820767319,
+   "mode1_ratio": 1.013447431956453,
+   "mode2_ratio": 0.9573252030560286,
+   "mode3_ratio": 0.884053697988278
+  },
+  "baseline_geometry": {
+   "s_beta": 0.11810773795685695,
+   "relative_endpoint_field_change": 0.040852722205807136,
+   "mode1_ratio": 1.0134474319564535,
+   "mode2_ratio": 0.9573252030560286,
+   "mode3_ratio": 0.884053697988278
+  },
+  "original_initial_mean": 0.005873400273684174,
+  "rich_initial_mean": 0.005873400273684173,
+  "original_initial_centered_norm": 6.5344934934873695,
+  "rich_initial_centered_norm": 6.534493493487369
+ },
+ "selected": {
+  "c": 1,
+  "alpha": 1.0,
+  "alpha_mode": "integer",
+  "p_tuple": [
+   0
+  ],
+  "beta_tuple": [
+   2.0352345031722567
+  ],
+  "coefficients": [
+   0.12085843573466461
+  ],
+  "train_mse": 7.149287089939949e-07,
+  "val_mse": 7.997115500239397e-07,
+  "train_rel_mse": 0.10626919830219392,
+  "val_rel_mse": 0.10576791971149783,
+  "aic": -5050.045305236061,
+  "bic": -5042.273097173161,
+  "objective": -0.9756460374515963,
+  "full_data_rel_l2": 0.325423059858199,
+  "n_train": 1080,
+  "n_val": 360,
+  "backend": "weak-pareto-de",
+  "equation": "partial_t u = (0.12086)*D_x^2.03523 u",
+  "terms": [
+   [
+    0,
+    2.0352345031722567
+   ]
+  ]
+ },
+ "metrics": {
+  "symbolic_form_ok": false,
+  "support_power_ok": false,
+  "operator_structure_ok": false,
+  "e_alpha": 0.0,
+  "alpha_mode_ok": true,
+  "selected_alpha_mode": "integer",
+  "truth_alpha_mode": "integer",
+  "e_beta_max": 2.0352345031722567,
+  "e_xi_max": 2.0214608933160787,
+  "e_xi_l2": null,
+  "e_xi_abs_max": 0.08085843573466461,
+  "val_rel_mse": 0.10576791971149783,
+  "full_data_rel_l2": 0.325423059858199
+ },
+ "elapsed_seconds": 1.9120537849994435,
+ "relative_noise_rms": 0.05832191670538329,
+ "best_by_c": {
+  "1": {
+   "c": 1,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0
+   ],
+   "beta_tuple": [
+    2.045095498311822
+   ],
+   "coefficients": [
+    0.11900657891193564
+   ],
+   "train_mse": 7.149287089939949e-07,
+   "val_mse": 7.997115500239397e-07,
+   "train_rel_mse": 0.10626919830219392,
+   "val_rel_mse": 0.10576791971149783,
+   "aic": -5050.045305236061,
+   "bic": -5042.273097173161,
+   "objective": -0.9756460374515963,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "weak-pareto-de",
+   "equation": "partial_t u = (0.11901)*D_x^2.04510 u",
+   "terms": [
+    [
+     0,
+     2.045095498311822
+    ]
+   ]
+  },
+  "2": {
+   "c": 2,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0,
+    0
+   ],
+   "beta_tuple": [
+    0.03631345680914677,
+    1.6334023221591354
+   ],
+   "coefficients": [
+    -0.04017047275474187,
+    0.17028762934135847
+   ],
+   "train_mse": 5.543495041662116e-07,
+   "val_mse": 6.784188687674134e-07,
+   "train_rel_mse": 0.0824002122811057,
+   "val_rel_mse": 0.08972604239667284,
+   "aic": -5105.260338120747,
+   "bic": -5089.715921994946,
+   "objective": -1.0470814875280936,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "scipy-de:integer",
+   "equation": "partial_t u = (-0.04017)*D_x^0.03631 u + (0.17029)*D_x^1.63340 u",
+   "terms": [
+    [
+     0,
+     0.03631345680914677
+    ],
+    [
+     0,
+     1.6334023221591354
+    ]
+   ]
+  }
+ },
+ "pareto_sizes": [
+  1,
+  2
+ ]
+}

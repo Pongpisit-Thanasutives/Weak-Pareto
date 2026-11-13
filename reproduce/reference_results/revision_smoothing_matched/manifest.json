@@ -1,0 +1,51 @@
+{
+  "schema": "matched-smoothing-v1",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "scikit_image": "0.25.2",
+  "source_sha256": {
+    "denoising.py": "0f0446ab4f1b1b4430fcfeb625fb7b08a66cc0c4e3b9d343895fd3a35b7f27c8",
+    "fpde_derivatives.py": "f9ca5ce750158f08186c70e4be2c3386f5e6dde877b407c47e49c294e8fd4872",
+    "fpde_datasets.py": "1400525ffc02935c13c91e9e4939773b6b9674533981bef415b5443764087100",
+    "dataset_configs.py": "01b7555441f2e019d123be6625e5c5947827cfcfed020cd158ed40a62be37473",
+    "temporal_modes.py": "bc2fc3c7c10a21d6fde8baf50b4ebd5f5cafa7c424a7b75a65337b6b2914c0b4",
+    "pareto_fde_discovery.py": "ec5e47af14714ac93a7f2d166cc27d1f7565b0d436745fa24cd172e1ca26d1db",
+    "weak_pareto_fde_discovery.py": "aad291006008986e4adbea1cda8d44695cb04322c9b39613b2a2dfe40f139858",
+    "reproduce/_repro_common.py": "e8a0154fa91459310b26f26eaf0701f30d7454711133eb0920b4a107273fae38",
+    "reproduce/revision_smoothing.py": "0acada4e94997b75bf5c981a96fe36426a7d4c9e6318510934993d31c7c585f7"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "workers": 1,
+  "benchmark": "paper_FADE_tsfade_fft",
+  "noise_percent": 10.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "arms": [
+    "gaussian0",
+    "gaussian1",
+    "gaussian2",
+    "gaussian3",
+    "gaussian4",
+    "gaussian6",
+    "nlm"
+  ],
+  "test_budget": "paper",
+  "maxiter": 24,
+  "popsize": 7,
+  "order_polish": false,
+  "final_refit": "exact operators, all finite rows, normalized ridge=0.001, both libraries",
+  "selection_metrics": "training fit and interpolated operators; retained separately; never used after refit",
+  "smoother_selection": "all arms predeclared; no selection using truth or recovery",
+  "error_conditioning": "order/coefficient errors require recovered support; full recovery also requires temporal branch and order tolerances 0.15",
+  "residual_warning": "weak and pointwise residuals use different rows and are not directly comparable"
+}

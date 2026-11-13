@@ -32,6 +32,9 @@ _SUPPLEMENT_ROOT = Path(__file__).resolve().parents[1]
 if str(_SUPPLEMENT_ROOT) not in sys.path:
     sys.path.insert(0, str(_SUPPLEMENT_ROOT))
 from fractional_weak_form import caputo_l1_adjoint_tests, gaussian_test_matrix  # noqa: E402
+from temporal_modes import (  # noqa: E402
+    alpha_bounds_for_mode, available_alpha_modes, branch_grid, infer_alpha_mode,
+)
 
 EPS = 1e-14
 
@@ -96,7 +99,20 @@ class Library2D:
         )
         self.kx = 2 * np.pi * np.fft.fftfreq(x.size, d=hx)
         self.ky = 2 * np.pi * np.fft.fftfreq(y.size, d=hy)
-        self.alpha_grid, self.beta_grid = np.asarray(alpha_grid), np.asarray(beta_grid)
+        # Retain the declared base grid, inserting the branch endpoints and the
+        # exact integer node. No temporal interpolation may cross alpha=1.
+        self.base_alpha_grid = np.asarray(alpha_grid, dtype=float)
+        self.alpha_modes = available_alpha_modes(self.base_alpha_grid)
+        self.alpha_grids = {
+            mode: branch_grid(self.base_alpha_grid, mode) for mode in self.alpha_modes
+        }
+        self.alpha_grid = np.concatenate(list(self.alpha_grids.values()))
+        self._alpha_indices = {}
+        offset = 0
+        for mode, grid in self.alpha_grids.items():
+            self._alpha_indices[mode] = np.arange(offset, offset + grid.size)
+            offset += grid.size
+        self.beta_grid = np.asarray(beta_grid, dtype=float)
 
         # Hoist the factors that do not vary with the searched order.  TU is shared by
         # every spatial column; USxy is shared by every temporal target.
@@ -148,19 +164,36 @@ class Library2D:
         return (a0 * (b0 * tab[i, j] + b1 * tab[i, j + 1])
                 + a1 * (b0 * tab[i + 1, j] + b1 * tab[i + 1, j + 1]))
 
+    def _alpha_wts(self, alpha):
+        """Return two bank indices and weights confined to one temporal branch."""
+        mode = infer_alpha_mode(alpha)
+        if mode not in self.alpha_grids:
+            raise ValueError(f"temporal mode {mode!r} is outside the library bounds")
+        grid, indices = self.alpha_grids[mode], self._alpha_indices[mode]
+        if alpha < grid[0] - 1e-11 or alpha > grid[-1] + 1e-11:
+            raise ValueError(f"alpha={alpha} is outside the admissible {mode} interval")
+        if grid.size == 1:
+            return indices[0], indices[0], 1.0, 0.0
+        i, w0, w1 = self._wts(grid, alpha)
+        return indices[i], indices[i + 1], w0, w1
+
     def gram(self, which, alpha, terms):
         """Return (A, b, tt, ts, n) for the normal equations on one row subset."""
-        S, g, a = self._split[which], self.beta_grid, self.alpha_grid
+        S, g = self._split[which], self.beta_grid
         c = len(terms)
         A = np.empty((c, c))
         for k, (dk, _pk, bk) in enumerate(terms):
             for l, (dl, _pl, bl) in enumerate(terms):
                 A[k, l] = self._bilin(S["ff"][(dk, dl)], g, bk, g, bl)
-        bvec = np.array([self._bilin(S["fb"][d], g, bb, a, alpha)
-                         for d, _p, bb in terms])
-        tt = self._bilin(S["bb"], a, alpha, a, alpha)
-        i, w0, w1 = self._wts(a, alpha)
-        ts = w0 * S["bs"][i] + w1 * S["bs"][i + 1]
+        i, j, w0, w1 = self._alpha_wts(alpha)
+        bvec = np.array([
+            w0 * self._lerp(g, S["fb"][d][:, i], beta)
+            + w1 * self._lerp(g, S["fb"][d][:, j], beta)
+            for d, _p, beta in terms
+        ])
+        tt = (w0**2 * S["bb"][i, i] + 2 * w0 * w1 * S["bb"][i, j]
+              + w1**2 * S["bb"][j, j])
+        ts = w0 * S["bs"][i] + w1 * S["bs"][j]
         return A, bvec, tt, ts, S["n"]
 
     @staticmethod
@@ -170,7 +203,8 @@ class Library2D:
         return (1.0 - w) * table[i] + w * table[i + 1]
 
     def target(self, alpha):
-        return self._lerp(self.alpha_grid, self.B, float(alpha))
+        i, j, w0, w1 = self._alpha_wts(float(alpha))
+        return w0 * self.B[i] + w1 * self.B[j]
 
     def exact_target(self, alpha):
         Wt = caputo_l1_adjoint_tests(self.Th, self.t, float(alpha))
@@ -232,27 +266,37 @@ def objective(lib, alpha, terms, tr, va, lam=1e-3, exact=False):
 
 # --------------------------------------------------------------------- the search
 def best_model_of_size(lib, c, tr, va, alpha_bounds, beta_bounds, seed=0, maxiter=24, popsize=7):
-    """Search all direction patterns and orders for one support size."""
+    """Search each direction pattern separately on every admissible time branch."""
     best = (np.inf, None)
     # Candidate terms are unordered, so one sorted direction multiset represents
     # every distinct assignment pattern at a fixed support size.
     for dirs in itertools.combinations_with_replacement(("x", "y"), c):
-        def f(v, _dirs=dirs):
-            a, bs = v[0], v[1:]
-            terms = [(_dirs[j], 0, bs[j]) for j in range(c)]
-            return objective(lib, a, terms, tr, va)[0]
+        for mode in lib.alpha_modes:
+            mode_bounds = alpha_bounds_for_mode(np.asarray(alpha_bounds), mode)
+            fixed_alpha = mode_bounds[0] == mode_bounds[1]
 
-        res = differential_evolution(
-            f, [alpha_bounds] + [beta_bounds] * c, seed=seed,
-            maxiter=maxiter, popsize=popsize, polish=True, tol=1e-8, init="sobol"
-        )
-        if res.fun < best[0]:
-            terms = [(dirs[j], 0, float(res.x[1 + j])) for j in range(c)]
-            _, xi, Ev = objective(lib, float(res.x[0]), terms, tr, va)
-            best = (
-                float(res.fun),
-                dict(alpha=float(res.x[0]), terms=terms, xi=xi, Eval=float(Ev), J=float(res.fun)),
+            def unpack(v):
+                return (mode_bounds[0], v) if fixed_alpha else (v[0], v[1:])
+
+            def f(v):
+                a, bs = unpack(v)
+                terms = [(dirs[j], 0, bs[j]) for j in range(c)]
+                return objective(lib, a, terms, tr, va)[0]
+
+            bounds = ([] if fixed_alpha else [mode_bounds]) + [beta_bounds] * c
+            res = differential_evolution(
+                f, bounds, seed=seed,
+                maxiter=maxiter, popsize=popsize, polish=True, tol=1e-8, init="sobol"
             )
+            if res.fun < best[0]:
+                alpha, bs = unpack(res.x)
+                terms = [(dirs[j], 0, float(bs[j])) for j in range(c)]
+                _, xi, Ev = objective(lib, float(alpha), terms, tr, va)
+                best = (
+                    float(res.fun),
+                    dict(alpha=float(alpha), alpha_mode=mode, terms=terms,
+                         xi=xi, Eval=float(Ev), J=float(res.fun)),
+                )
     return best[1]
 
 
@@ -266,26 +310,35 @@ def polish_and_refit(lib, model, tr, va, alpha_bounds, beta_bounds, lam=1e-3, ma
     from scipy.optimize import minimize
 
     dirs = [d for d, _p, _b in model["terms"]]
-    x0 = np.array([model["alpha"]] + [b for _d, _p, b in model["terms"]], dtype=float)
-    lo = np.array([alpha_bounds[0]] + [beta_bounds[0]] * len(dirs))
-    hi = np.array([alpha_bounds[1]] + [beta_bounds[1]] * len(dirs))
+    mode = infer_alpha_mode(model["alpha"])
+    mode_bounds = alpha_bounds_for_mode(np.asarray(alpha_bounds), mode)
+    fixed_alpha = mode_bounds[0] == mode_bounds[1]
+    x0 = np.array(([] if fixed_alpha else [model["alpha"]])
+                  + [b for _d, _p, b in model["terms"]], dtype=float)
+    lo = np.array(([] if fixed_alpha else [mode_bounds[0]]) + [beta_bounds[0]] * len(dirs))
+    hi = np.array(([] if fixed_alpha else [mode_bounds[1]]) + [beta_bounds[1]] * len(dirs))
+
+    def unpack(v):
+        return (mode_bounds[0], v) if fixed_alpha else (v[0], v[1:])
 
     def f(v):
         v = np.clip(v, lo, hi)
-        terms = [(dirs[j], 0, v[1 + j]) for j in range(len(dirs))]
-        return objective(lib, v[0], terms, tr, va, lam, exact=True)[0]
+        alpha, bs = unpack(v)
+        terms = [(dirs[j], 0, bs[j]) for j in range(len(dirs))]
+        return objective(lib, alpha, terms, tr, va, lam, exact=True)[0]
 
     res = minimize(f, x0, method="Nelder-Mead",
                    options=dict(maxiter=maxiter, xatol=1e-5, fatol=1e-10))
     v = np.clip(res.x, lo, hi)
-    terms = [(dirs[j], 0, float(v[1 + j])) for j in range(len(dirs))]
+    alpha, bs = unpack(v)
+    terms = [(dirs[j], 0, float(bs[j])) for j in range(len(dirs))]
 
     cols = np.stack([lib.exact_column(d, b) for d, _p, b in terms], axis=1)
-    tgt = lib.exact_target(v[0])
+    tgt = lib.exact_target(alpha)
     xi = ridge_fit(cols, tgt, lam)
     r = tgt - cols @ xi
     out = dict(model)
-    out.update(alpha=float(v[0]), terms=terms, xi=xi,
+    out.update(alpha=float(alpha), alpha_mode=mode, terms=terms, xi=xi,
                E_fit=float(np.mean(r ** 2) / (np.var(tgt) + EPS)),
                polished=True)
     return out
@@ -309,7 +362,8 @@ def discover(U, t, x, y, cmax=4, seed=0, alpha_bounds=(0.55, 1.25),
              Kt=None, Kx=None, Ky=None, maxiter=24, popsize=7,
              n_alpha_nodes=47, n_beta_nodes=59, polish=True, temporal_width=None):
     """Defaults reproduce the manuscript's declared configuration:
-    DE 7x24, ridge 1e-3, 47/59 order nodes, validation fraction 0.25, the package's
+    DE 7x24 per branch, ridge 1e-3, 47 base temporal nodes plus branch endpoints
+    and the exact integer node / 59 spatial nodes, validation fraction 0.25, the package's
     paper test-count and absolute-width rules applied per axis, exact-order polishing
     and a full-row coefficient refit. ``spatial_width`` is a fraction of each periodic
     domain length; ``temporal_width`` is an optional absolute width.

@@ -30,6 +30,39 @@ truth = spec["truth_spec"]
 
 This replaces the older pattern of calling `benchmark_specs(...)` and filtering a list by hand.
 
+## Independent measurement noise
+
+Historical convenience defaults reuse `config.seed` for the synthetic initial field and measurement noise. They are retained for replay of historical results. For a new experiment, generate observations once from a separate measurement stream, disable further noise injection, and retain the configuration seed for splitting and optimisation. This gives weak and pointwise methods exactly the same measurements:
+
+```python
+import dataclasses
+import numpy as np
+from dataset_configs import load_benchmark, with_uniform_order_grids
+from fpde_datasets import add_multiplicative_uniform_noise
+from weak_pareto_fde_discovery import run_weak_pareto_discovery
+from pareto_fde_discovery import run_pareto_discovery
+
+seed = 3
+noise_percent = 10.0
+clean, config, truth = load_benchmark(
+    "synthetic_two_fractional_rhs", profile="paper",
+    noise_percent=noise_percent, seed=seed,
+)
+config = with_uniform_order_grids(config)
+noise_seed = int(np.random.SeedSequence([seed, 20261103]).generate_state(
+    1, dtype=np.uint64)[0])
+observed = dataclasses.replace(clean, U=add_multiplicative_uniform_noise(
+    clean.U, noise_percent, noise_seed))
+fitting_config = dataclasses.replace(config, noise_percent=0.0)
+weak_result = run_weak_pareto_discovery(
+    observed, fitting_config, test_budget="paper", verbose=False)
+strong_result = run_pareto_discovery(observed, fitting_config, verbose=False)
+```
+
+`noise_percent=10.0` means 10%, not 0.1. Namespace `20261103` reproduces the revision's independent-noise protocol; choose a different declared namespace for a new independent campaign. With real measured data, supply the observed field directly and set `noise_percent=0.0`. Do not first call `load_dataset_by_name` with positive noise and then add noise a second time.
+
+The lower-level `WeakFractionalFeatureBank(..., measurement_seed=...)` accepts a separate measurement seed. The convenience wrappers do not forward that option, and the pointwise bank has no equivalent constructor argument. The once-noised-field route above works across both APIs without altering historical defaults.
+
 ## `DiscoveryConfig` in `pareto_fde_discovery.py`
 
 Holds the canonical search space and runtime budget for one discovery run.
@@ -37,12 +70,13 @@ Holds the canonical search space and runtime budget for one discovery run.
 Important fields:
 
 - `alpha_grid`: declared temporal-order grid. With `branch_aware_time=True`, it is partitioned into mode-confined banks and never interpolated across `alpha=1`.
-- `branch_aware_time`: enable separate subunit, exact-integer, and superunit Caputo modes (default `True`).
+- `branch_aware_time`: use separate subunit, exact-integer, and superunit modes (default `True`). The `False` setting requires a single-mode interval.
 - `alpha_branch_epsilon`: numerical gap between a fractional branch and the exact integer candidate (default `1e-3`).
 - `beta_grid`: spatial derivative orders used for interpolation/search.
 - `cmax`: maximum number of RHS terms in the best-subset sweep.
 - `p_values`: allowed powers in `u**p D_x^beta u`. The canonical paper config uses `(0,1,2)`; `p=0` gives a linear derivative term, `p=1` gives `u D_x^beta u`, and `p=2` gives `u^2 D_x^beta u`.
 - `backend`: derivative backend used by the vanilla library.
+- `weak_space_kind`: explicit spatial operator family for the weak library. The bounded ADE configuration uses `riemann_liouville`; periodic Fourier configurations select `riesz` or `spectral_directional`.
 - `maxiter`, `popsize`: differential-evolution budget.
 - `selection`: Pareto-front model-selection rule.
 
@@ -115,7 +149,7 @@ Weak replacement for the vanilla feature bank.
 - `spatial_feature(p, beta)`: weak feature for `u**p D_x^beta u`.
 - `library(p_tuple, beta_tuple)`: weak RHS matrix for a proposed support.
 
-This is the library used by the proposed method.
+This is the library used by the proposed method. Its optional `measurement_seed` separates synthetic measurement noise from `config.seed`; see the independent-noise recipe above. `target_exact(alpha, alpha_mode)` and `library_exact(alpha, powers, orders, alpha_mode)` evaluate final weak features without order interpolation.
 
 ## Proposed method: `weak_pareto`
 
@@ -249,3 +283,50 @@ broad, but `reproduce/run_superunit_experiment.py` deliberately fixes one
 linear RHS term in order to isolate temporal-branch and continuous-order
 recovery.  Use the resulting outputs only as a branch/order diagnostic, not as
 an unrestricted support-discovery benchmark.
+
+
+## Optional temporal-branch calibration
+
+`branch_validation.py` exposes a second-trajectory option; the default single-trajectory selector is unchanged.
+
+- `discover_temporal_branch_candidates(bank, config, verbose=False)` performs the full support sweep, elbow choice, pruning and exact refit separately within every admitted branch. It returns one summary per branch and can require more searches than the default method.
+- `CalibrationTrajectory(t, x, observed, initial_field, initial_rate=None)` holds independently observed calibration data and separately prescribed initial data. Supply an initial rate for superunit candidates, including an explicit zero array when that is the assumed condition. The initial rate is not imposed on integer or subunit candidates.
+- `select_branch_by_calibration(candidates, calibration, expected_modes=..., space_kind="riesz")` returns the selected candidate index and every positive-time observed-field error. Exactly one finalist from each declared branch is required. No final test field or reference parameter enters this API.
+- `predict_periodic_linear(model, t, x, initial_field, initial_rate=None, space_kind="riesz")` supports linear (`p=0`) periodic Riesz and directional Fourier models. It uses analytic integer evolution, negative-axis inversion and a guarded complex Mittag–Leffler evaluator with checked higher-precision fallback.
+
+```python
+from branch_validation import (
+    CalibrationTrajectory, discover_temporal_branch_candidates,
+    select_branch_by_calibration,
+)
+
+# bank/config describe the fitting field; calibration arrays are supplied separately.
+branch_results = discover_temporal_branch_candidates(bank, config)
+candidates = [result["selected"] for result in branch_results]
+calibration = CalibrationTrajectory(
+    calibration_t, calibration_x, calibration_observed,
+    prescribed_initial_field, prescribed_initial_rate,
+)
+selected_index, errors = select_branch_by_calibration(
+    candidates, calibration, expected_modes=bank.available_alpha_modes(),
+    space_kind=bank.space_kind,
+)
+```
+
+If any finalist is nonlinear or cannot be propagated accurately, the comparison raises an explicit exception. Do not silently remove that candidate. In particular, an unrestricted fit is not automatically eligible for the current linear solver. A calibration field used for selection must not be reported as an untouched prediction test. See `reproduce/revision_common_field.py` for separate fitting, calibration and final-test fields.
+
+## Identity ambiguity
+
+`identity_ambiguity.compare_identity_alternative(bank, selected, train_rows, val_rows, ridge, max_low_order=0.5, min_abs_correlation=0.98, max_relative_score_increase=0.05)` examines a two-linear-term Riesz fit whose smaller positive order is at most 0.5. Other support patterns return `None`; an incompatible spatial family raises an error.
+
+It compares the fitted low-order column with an exact-identity replacement. Validation coefficients use only training rows; both exported equations have coefficients refitted on all rows. The default flag requires absolute column correlation at least 0.98 and a validation-score increase no larger than 5%. The result includes both equations, scores, correlation, thresholds and the ambiguity flag. These configurable thresholds are diagnostics, not probabilities. The function does not automatically prefer identity or exclude genuine low positive orders; either change needs an independent physical prior.
+
+## Supplementary selectors
+
+`supplementary_selectors.py` contains three explicitly scoped alternatives, documented in [ADDITIONAL_SELECTORS.md](../ADDITIONAL_SELECTORS.md):
+
+- `ExhaustiveTwoTermGridOptimizer` enumerates distinct one-/two-column grid subsets for derivative-form weak features. It requires a positive ridge and rejects alpha-dependent integral-form RHS features. Spatial nodes obey the same positive-order snapping rule as ordinary evaluation. Penalised enumeration is branchwise; default unpenalised validation then compares branches and power patterns. This is not a continuous global optimum.
+- `stability_consensus(models)` chooses the modal powers/branch/identity structure and returns median orders plus vote diagnostics. The reproduction driver freezes one observed field across all width/split fits and performs the final exact coefficient refit. This differs from `weak_fixed_library_stability_baseline`, which uses a fixed dictionary and STRidge.
+- `select_family_by_calibration(candidates, calibration, score_tolerance=1e-8)` compares fitted Riesz/directional linear models using the same observed field. It returns the ranking, chosen model and score gap. A gap no larger than the tolerance sets `numerical_tie=True`; the deterministic first-ranked family then does not constitute successful identification. Every candidate must be evaluated; unsupported models raise an error.
+
+These APIs do not change the default selector. Their reference experiments separately report support, complete-operator recovery and conditional parameter errors.

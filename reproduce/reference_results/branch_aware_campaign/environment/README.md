@@ -1,3 +1,3 @@
 # Final campaign environment
 
-These files describe the environment used for the regenerated publication campaign. Machine-specific identifiers and absolute local paths were removed during packaging; numerical outputs, hashes, software versions, and scientific metadata were not changed.
+These files describe the original publication run. The pip inventory preserves recorded version pins. For locally built packages listed only by a machine-specific source path, it preserves the package name and marks the installed version as unrecorded. Use the project's requirements files for installation.

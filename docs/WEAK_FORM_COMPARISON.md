@@ -3,8 +3,8 @@
 This note records an independent review of the weak fractional-derivative
 formulation in this package, a direct comparison against a second, independently
 derived weak formulation, and three additive improvements that have been merged
-into `fractional_weak_form.py`. All numerical claims below were reproduced on the
-two bundled benchmarks (`data/tsfade_fft.dat`, `data/Convection_diffusion.dat`)
+into `fractional_weak_form.py`. The ADE and FADE comparisons use the
+two external benchmarks (`data/tsfade_fft.dat`, `data/Convection_diffusion.dat`)
 with `numpy` 2.4 / `scipy` 1.17.
 
 The supporting scripts live in `examples/`:
@@ -39,7 +39,7 @@ The supporting scripts live in `examples/`:
   scoring and metrics are more complete). Adopt the three additions below, of
   which the Riesz–Feller operator is the only one that closes a genuine
   capability gap on these benchmarks; the other two are principled levers for
-  regimes outside the two bundled datasets.
+  regimes outside the two external benchmark datasets.
 
 ---
 
@@ -193,7 +193,7 @@ All three are additive; the existing API and the 16-test suite are unchanged.
 their derivatives vanish *exactly* outside their support, so the omitted boundary
 functional `B_L(f, phi)` for a derivative-form temporal target is exactly zero
 rather than merely small. Verified: the bumps are numerically zero at the record
-endpoints. On the bundled benchmarks this ties the Gaussian tests (§3.2); its
+endpoints. On these benchmarks this ties the Gaussian tests (§3.2); its
 intended use is short time horizons and non-periodic spatial domains, where the
 boundary term does not otherwise vanish.
 
@@ -305,7 +305,7 @@ coefficient refit when a proposed order lies between precomputed nodes.
 
 ### 7.2 A genuinely nonlinear benchmark (item 2) — `synthetic_fractional_burgers`
 
-**Problem.** Every bundled benchmark (paper and synthetic) is *linear*: every true
+**Original benchmark set.** In the original ADE, FADE and linear synthetic generators, every true
 term has power `p = 0`. The headline model class is `u^p D_x^beta u` with
 `p in {0,1,2}`, and the data-weighted advective weak form
 `<u, (D_x^beta)^*(u^p phi)>` is the main generalisation over plain weak-SINDy,

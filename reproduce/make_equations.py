@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import dataclasses
 import os
 import warnings
 
@@ -65,18 +64,22 @@ def _term_latex(name: str, p: int, beta: float, xi: float, *, lead: bool) -> str
     sign = "-" if xi < 0 else "+"
     coeff = f"{mag:.2f}"
     # operator factor
-    if abs(beta) < 5e-3:                      # identity -> reaction u^{p+1}
+    if beta == 0.0:                           # exact identity -> reaction u^{p+1}
         op = "u" if p == 0 else (f"u^{{{p+1}}}")
     else:
         if name not in RIESZ_BENCHMARKS and abs(beta - 1.0) < 1e-10:
-            deriv = "u_x"
+            deriv = r"D_x^{1}u"
         elif abs(beta - 2.0) < 1e-10:
-            deriv = "u_{xx}"
+            deriv = r"\mathcal{R}_{2}u" if name in RIESZ_BENCHMARKS else r"D_x^{2}u"
         else:
+            # Preserve a positive order that would round to zero at table precision.
+            order = f"{beta:.2f}"
+            if order == "0.00":
+                order = np.format_float_positional(beta, precision=3, fractional=False, trim="-")
             if name in RIESZ_BENCHMARKS:
-                deriv = f"\\mathcal{{R}}_{{{beta:.2f}}}u"
+                deriv = f"\\mathcal{{R}}_{{{order}}}u"
             else:
-                deriv = f"D_x^{{{beta:.2f}}}u"
+                deriv = f"D_x^{{{order}}}u"
         if p == 0:
             op = deriv
         elif p == 1:
@@ -91,7 +94,7 @@ def _term_latex(name: str, p: int, beta: float, xi: float, *, lead: bool) -> str
 
 def equation_latex(name: str, alpha: float, terms: list[tuple[int, float, float]], alpha_mode: str | None = None) -> str:
     """Assemble the equation using explicit temporal and spatial operator modes."""
-    if alpha_mode == "integer" or (alpha_mode is None and abs(alpha - 1.0) < 1e-11):
+    if alpha_mode == "integer" or (alpha_mode is None and alpha == 1.0):
         lhs = r"\partial_t u = "
     else:
         lhs = f"D_t^{{{alpha:.4f}}}u = "
@@ -106,12 +109,11 @@ def equation_latex(name: str, alpha: float, terms: list[tuple[int, float, float]
 def true_equation_latex(name: str, truth) -> str:
     terms = [(int(p), float(b), float(x))
              for (p, b), x in zip(truth.expected_terms, coefficient_truth(name))]
-    true_mode = "integer" if abs(float(truth.expected_alpha) - 1.0) < 1e-11 else ("fractional_subunit" if float(truth.expected_alpha) < 1.0 else "fractional_superunit")
-    return equation_latex(name, float(truth.expected_alpha), terms, true_mode)
+    return equation_latex(name, float(truth.expected_alpha), terms)
 
 
-def discovered_equation(name: str, noise: float, seeds: list[int], fast: bool, force_seed: int | None):
-    """Run discovery for the given seeds; return (latex, seed, recovered, pruned, e_beta, e_xi)."""
+def representative_model(name: str, noise: float, seeds: list[int], fast: bool, force_seed: int | None):
+    """Select the same median-error fit for the equation and forward tables."""
     adj = APPENDIX_ADJUSTMENTS.get(name, {})
     runs = []
     use_seeds = [force_seed] if force_seed is not None else seeds
@@ -119,10 +121,17 @@ def discovered_equation(name: str, noise: float, seeds: list[int], fast: bool, f
         s, truth = run_weak(name, noise, seed, fast, overrides=(adj or None))
         m = matched_errors(name, s["selected"], truth)
         runs.append((seed, s["selected"], m, truth))
-    # declared representative rule: median e_beta_max seed (tie -> smaller e_xi_max)
-    runs_sorted = sorted(runs, key=lambda r: (float(np.nan_to_num(r[2]["e_beta_max"], nan=1e9)),
-                                              float(np.nan_to_num(r[2]["e_xi_max"], nan=1e9))))
-    seed, sel, m, truth = runs_sorted[len(runs_sorted) // 2]
+    # Choose the middle ranked spatial error, then the smallest coefficient
+    # error among all runs tied at that rank (including ties below the midpoint).
+    beta_errors = [float(np.nan_to_num(r[2]["e_beta_max"], nan=np.inf)) for r in runs]
+    median_beta_error = sorted(beta_errors)[len(runs) // 2]
+    tied = [r for r, error in zip(runs, beta_errors) if error == median_beta_error]
+    return min(tied, key=lambda r: (float(np.nan_to_num(r[2]["e_xi_max"], nan=np.inf)), r[0]))
+
+
+def discovered_equation(name: str, noise: float, seeds: list[int], fast: bool, force_seed: int | None):
+    """Run discovery for the given seeds; return (latex, seed, recovered, pruned, e_beta, e_xi, truth)."""
+    seed, sel, m, truth = representative_model(name, noise, seeds, fast, force_seed)
     terms = [(int(p), float(b), float(x))
              for p, b, x in zip(sel["p_tuple"], sel["beta_tuple"], sel["coefficients"])]
     latex = equation_latex(name, float(sel["alpha"]), terms, sel.get("alpha_mode"))

@@ -109,7 +109,7 @@ def main_metrics_table(outdir: str, fast: bool, noise: float = 10.0) -> str:
 
 
 def robustness_table(outdir: str, fast: bool) -> str:
-    """Table 3: weak vs strong-form library under the same selector, vs noise."""
+    """FADE and Burgers recovery with weak and unregularised strong-form representations."""
     noises = default_noise(fast)
     seeds = default_seeds(fast)
     rows = []
@@ -149,16 +149,16 @@ def robustness_table(outdir: str, fast: bool) -> str:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    # LaTeX rows for Table 3 (FADE): recovery, e_xi, E_val for weak and strong.
+    # Recovery/error columns for both methods, followed by their within-method fit residuals.
     with open(os.path.join(outdir, "table_robustness_FADE.tex"), "w") as f:
         for r in rows:
             if r["benchmark"] != "FADE":
                 continue
             _x = lambda v: ("--" if not np.isfinite(v) else f"{v:.2f}")
             f.write(f"{r['noise_percent']:.0f} & {r['weak_symbolic_recovery']}/{r['n_seeds']} & "
-                    f"{_x(r['weak_e_xi_max'])} & {_fmt_sci(r['weak_full_data_rel_l2'])} & "
+                    f"{_x(r['weak_e_xi_max'])} & "
                     f"{r['strong_symbolic_recovery']}/{r['n_seeds']} & {_x(r['strong_e_xi_max'])} & "
-                    f"{_fmt_sci(r['strong_full_data_rel_l2'])} \\\\\n")
+                    f"{_fmt_sci(r['weak_full_data_rel_l2'])} & {_fmt_sci(r['strong_full_data_rel_l2'])} \\\\\n")
     return path
 
 

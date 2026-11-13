@@ -2,18 +2,20 @@
 
 A small weak residual does not by itself establish that a discovered equation
 reproduces the observed dynamics.  For each benchmark we therefore integrate the
-discovered fractional PDE from the benchmark initial condition and compare the
+discovered fractional PDE from the seed-0 reference initial condition and compare the
 simulated field with the clean reference solution, reporting
 
     e_field = || u_pred - u_ref ||_2 / (|| u_ref ||_2 + eps).
 
 The integrator is pseudospectral in space (periodic), with the spatial operator
 taken from the benchmark's declared kind (Riesz multiplier -|k|^beta or the
-directional (ik)^beta), and in time uses an adaptively substepped RK4 for alpha = 1 and the
-Caputo L1 scheme mode-by-mode for alpha < 1 (the fractional-time benchmarks are
-linear, so this is exact up to the L1 discretisation).  As a validity check the
+directional (ik)^beta, with a real even-grid Nyquist multiplier). Integer-time
+linear equations use exact modal exponentials and Burgers uses substepped RK4. The
+Caputo L1 scheme propagates linear subunit-time equations mode by mode.  As a validity check the
 same integrator is run with the *true* parameters; the resulting e_field^true is
 the discretisation floor against which the discovered-model error is read.
+The Riesz fits can have a different seed-specific perturbation to the initial
+field. Independent prediction uses the separate revision prediction driver.
 
 Usage (from the package root):
     PYTHONPATH=. python3 reproduce/make_forward.py            # full budget, 5 seeds
@@ -26,43 +28,41 @@ from __future__ import annotations
 
 import argparse
 import csv
-import dataclasses
 import os
-import warnings
 
 import numpy as np
 from scipy import special
 
-from _repro_common import (
-    _config_for, matched_errors, MAIN_BENCHMARKS, APPENDIX_BENCHMARKS,
-    APPENDIX_ADJUSTMENTS, NICE_NAME, coefficient_truth, run_weak,
-)
+if __package__:
+    from ._repro_common import _config_for, MAIN_BENCHMARKS, APPENDIX_BENCHMARKS, NICE_NAME, coefficient_truth
+    from .make_equations import NOISY_LEVEL, representative_model
+else:  # direct script execution
+    from _repro_common import _config_for, MAIN_BENCHMARKS, APPENDIX_BENCHMARKS, NICE_NAME, coefficient_truth
+    from make_equations import NOISY_LEVEL, representative_model
 
-warnings.filterwarnings("ignore")
-
-NOISY_LEVEL = {
-    "paper_FADE_tsfade_fft": 10.0, "synthetic_fractional_burgers": 10.0,
-    "synthetic_space_fractional_RD": 5.0, "synthetic_time_space_fractional_RD": 5.0,
-    "paper_ADE_Convection_diffusion": 10.0, "synthetic_two_fractional_rhs": 5.0,
-}
 EPS = 1e-12
+PERIODIC_KINDS = {"riesz", "spectral_directional"}
 
 
 def _multiplier(k: np.ndarray, beta: float, kind: str) -> np.ndarray:
-    """Fourier multiplier of the spatial operator D_x^beta for one term."""
-    if abs(beta) < 5e-3:                       # identity
+    """Real-field Fourier symbol on the full FFT-frequency grid."""
+    if kind not in PERIODIC_KINDS:
+        raise NotImplementedError(f"Forward simulation has no periodic symbol for {kind!r}.")
+    if not np.isfinite(beta) or beta < 0:
+        raise ValueError("Spatial order must be nonnegative and finite.")
+    if beta == 0.0:
         return np.ones_like(k, dtype=complex)
-    if kind in ("riesz", "riemann_liouville", "integer") or kind is None:
-        m = -(np.abs(k) ** beta)              # periodic Riesz, multiplier -|k|^beta
-        m = m.astype(complex)
-    else:                                     # directional spectral (ik)^beta
-        m = (1j * k) ** beta
-    m[np.isclose(k, 0.0)] = 0.0 if abs(beta) >= 5e-3 else 1.0
-    return m
+    if kind == "riesz":
+        return -(np.abs(k) ** beta).astype(complex)
+    multiplier = (1j * k) ** beta
+    if k.size % 2 == 0:
+        # The unpaired Nyquist mode of a real field carries only its cosine.
+        multiplier[k.size // 2] = multiplier[k.size // 2].real
+    return multiplier
 
 
 def _rhs_factory(k, terms, kind, dealias_mask=None):
-    mults = [( _multiplier(k, b, kind), int(p), float(x)) for (p, b, x) in terms]
+    mults = [(_multiplier(k, b, kind), int(p), float(x)) for (p, b, x) in terms]
     def rhs(u):
         uhat = np.fft.fft(u)
         out = np.zeros_like(u, dtype=float)
@@ -80,11 +80,10 @@ def _simulate(u0, t, x, alpha, terms, kind):
     dt = float(t[1] - t[0])
     Lx = float(x[-1] - x[0]) + float(x[1] - x[0])
     k = 2.0 * np.pi * np.fft.fftfreq(nx, d=Lx / nx)
-    rhs = _rhs_factory(k, terms, kind)
     U = np.empty((nt, nx), dtype=float)
     U[0] = u0
     linear = all(int(p) == 0 for (p, _, _) in terms)
-    if abs(alpha - 1.0) < 1e-6 and linear:
+    if alpha == 1.0 and linear:
         # Exact exponential propagator (unconditionally stable), matching the
         # linear generators: u_t = lam(k) u  =>  uhat(t) = exp(lam t) uhat(0).
         lam = np.zeros(nx, dtype=complex)
@@ -94,7 +93,7 @@ def _simulate(u0, t, x, alpha, terms, kind):
         for i in range(1, nt):
             U[i] = np.fft.ifft(np.exp(lam * (t[i] - t[0])) * u0hat).real
         return U
-    if abs(alpha - 1.0) < 1e-6:
+    if alpha == 1.0:
         # RK4 method of lines with adaptive substepping for stability
         # (nonlinear alpha = 1, e.g. Burgers).  A single output step can violate
         # the explicit CFL limit at higher noise/coefficients, so each output
@@ -132,9 +131,11 @@ def _simulate(u0, t, x, alpha, terms, kind):
                 return U
             U[i] = u
         return U
+    if not 0.0 < alpha < 1.0:
+        raise NotImplementedError("This forward driver supports integer-time and linear subunit equations only.")
     # Caputo L1 (linear terms): mode-by-mode with the linear symbol
     # lam(k) = sum_j xi_j * multiplier_j(k)  (valid when all p_j == 0)
-    if all(int(p) == 0 for (p, _, _) in terms):
+    if linear:
         lam = np.zeros(nx, dtype=complex)
         for (p, b, xi) in terms:
             lam = lam + xi * _multiplier(k, b, kind)
@@ -156,18 +157,6 @@ def _field_error(u_pred, u_ref):
     return float(np.linalg.norm(u_pred - u_ref) / (np.linalg.norm(u_ref) + EPS))
 
 
-def _median_seed_model(name, noise, seeds, fast, force_seed):
-    adj = APPENDIX_ADJUSTMENTS.get(name, {})
-    use = [force_seed] if force_seed is not None else seeds
-    runs = []
-    for seed in use:
-        s, truth = run_weak(name, noise, seed, fast, overrides=(adj or None))
-        m = matched_errors(name, s["selected"], truth)
-        runs.append((seed, s["selected"], m))
-    runs.sort(key=lambda r: float(np.nan_to_num(r[2]["e_beta_max"], nan=1e9)))
-    return runs[len(runs) // 2]
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fast", action="store_true")
@@ -175,6 +164,7 @@ def main() -> None:
     ap.add_argument("--benchmarks", default="main", choices=["main", "all"])
     ap.add_argument("--outdir", default="results")
     args = ap.parse_args()
+    reference_seed = 0
     seeds = [0, 1] if args.fast else [0, 1, 2, 3, 4]
     names = list(MAIN_BENCHMARKS) + (list(APPENDIX_BENCHMARKS) if args.benchmarks == "all" else [])
     os.makedirs(args.outdir, exist_ok=True)
@@ -182,9 +172,12 @@ def main() -> None:
     rows = []
     for name in names:
         # clean reference field and its spatial-operator kind
-        data0, cfg0, truth = _config_for(name, 0.0, seeds[0], args.fast, weak=True)
+        data0, cfg0, truth = _config_for(name, 0.0, reference_seed, args.fast, weak=True)
         from weak_pareto_fde_discovery import weak_operator_kinds_for_config
         _, space_kind = weak_operator_kinds_for_config(cfg0, name)
+        if space_kind not in PERIODIC_KINDS:
+            print(f"[fwd] {NICE_NAME[name]}: skipped; no forward solver for {space_kind!r}.")
+            continue
         u_ref = np.asarray(data0.U, dtype=float)
         u0 = u_ref[0].copy()
         x, t = np.asarray(data0.x, dtype=float), np.asarray(data0.t, dtype=float)
@@ -193,8 +186,8 @@ def main() -> None:
         try:
             u_true = _simulate(u0, t, x, float(truth.expected_alpha), true_terms, space_kind)
             e_floor = _field_error(u_true, u_ref)
-        except Exception as exc:
-            print(f"[fwd] {NICE_NAME[name]}: self-consistency solve failed ({exc}); skipping")
+        except NotImplementedError as exc:
+            print(f"[fwd] {NICE_NAME[name]}: no true-parameter solver ({exc}); skipping")
             continue
         if not np.isfinite(e_floor) or e_floor > 5e-2:
             print(f"[fwd] {NICE_NAME[name]}: excluded (true-param floor {e_floor:.1e} exceeds "
@@ -202,19 +195,22 @@ def main() -> None:
                   f"this benchmark's operator stably)")
             continue
         for noise in (0.0, NOISY_LEVEL[name]):
-            seed, sel, m = _median_seed_model(name, noise, seeds, args.fast, args.seed)
+            seed, sel, m, _ = representative_model(name, noise, seeds, args.fast, args.seed)
             terms = [(int(p), float(b), float(xi))
                      for p, b, xi in zip(sel["p_tuple"], sel["beta_tuple"], sel["coefficients"])]
             try:
                 u_pred = _simulate(u0, t, x, float(sel["alpha"]), terms, space_kind)
                 e_field = _field_error(u_pred, u_ref)
-            except Exception:
+            except NotImplementedError as exc:
+                print(f"[fwd] {NICE_NAME[name]}: fitted equation has no forward solver ({exc}).")
                 e_field = float("nan")
             rows.append(dict(benchmark=NICE_NAME[name], noise=f"{noise:.0f}",
                              e_floor=f"{e_floor:.2e}", e_field=f"{e_field:.2e}",
-                             recovered="yes" if m["symbolic_form_ok"] else "no", seed=seed))
+                             support_power_recovered="yes" if m["support_power_ok"] else "no",
+                             operator_recovered="yes" if m["operator_structure_ok"] else "no",
+                             seed=seed, reference_seed=reference_seed))
             print(f"[fwd] {NICE_NAME[name]:20s} {noise:4.0f}%  e_field={e_field:.2e}  "
-                  f"(true-param floor {e_floor:.2e})  rec={'Y' if m['symbolic_form_ok'] else 'N'}")
+                  f"(true-param floor {e_floor:.2e})  operator recovered={m['operator_structure_ok']}")
 
     if not rows:
         print("[fwd] no benchmarks produced a valid forward solve")

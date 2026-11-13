@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "measurement_namespace": 20261103,
+  "dataset": "synthetic_two_fractional_rhs",
+  "noise_percent": 10.0,
+  "settings": [
+    "default",
+    "adjusted"
+  ],
+  "DE_popsize": 7,
+  "DE_maxiter": 24
+}

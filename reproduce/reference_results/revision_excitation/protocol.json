@@ -1,0 +1,74 @@
+{
+ "schema_version": 1,
+ "modes": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "amplitude": "m**(-1/2)",
+ "phase_radians": [
+  0.0,
+  0.4,
+  0.8,
+  1.2000000000000002,
+  1.6,
+  2.0,
+  2.4000000000000004,
+  2.8000000000000003
+ ],
+ "initial_perturbation": "original smoothed Gaussian perturbation, seed 0..19",
+ "normalization": "match the original initial mean and centered L2 norm per seed",
+ "generator": "original exponential (space) and modal Caputo L1 (time_space)",
+ "reference": "independent exponential / positive Laplace-density Mittag-Leffler solution",
+ "measurement_namespace": 20261103,
+ "noise_percent": [
+  5,
+  10
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "clean_seeds": [
+  0
+ ],
+ "methods": [
+  "unrestricted",
+  "oracle_time"
+ ],
+ "oracle_time": "known true alpha AND branch; otherwise unchanged RHS search",
+ "unchanged": [
+  "equation",
+  "grid",
+  "horizon",
+  "weak test widths and counts",
+  "ridge",
+  "RHS powers and support search",
+  "DE budget",
+  "selector"
+ ],
+ "no_posthoc_selection": true
+}

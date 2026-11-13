@@ -1,0 +1,48 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Expanded matched denoising comparison for FADE at 10\% noise (five paired seeds per arm). Final coefficients use exact selected orders and all valid rows in both formulations. Values are means $\pm$ sample standard deviations. Order and coefficient errors require correct support; dashes denote no support recovery. $E_{\mathrm{sel}}$ is the all-row residual of the training-fitted, interpolated model; $E_{\mathrm{fit}}$ follows the final exact refit. Residuals are comparable only within a formulation.}
+\label{tab:supp-smoothing-matched}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccrrrr}
+\toprule
+Filter & Form & Support & Complete & $e_\beta$ & $e_\xi$ & $E_{\mathrm{sel}}$ & $E_{\mathrm{fit}}$ \\
+\midrule
+$\sigma=0$ & Strong & 0/5 & 0/5 & --- & --- & $0.8424\pm0.0021$ & $0.8424\pm0.0020$ \\
+$\sigma=0$ & Weak & 5/5 & 5/5 & $0.0766\pm0.0312$ & $0.1314\pm0.0654$ & $0.0224\pm0.0011$ & $0.0224\pm0.0011$ \\
+$\sigma=1$ & Strong & 0/5 & 0/5 & --- & --- & $0.3347\pm0.0034$ & $0.3346\pm0.0034$ \\
+$\sigma=1$ & Weak & 5/5 & 5/5 & $0.0758\pm0.0275$ & $0.1823\pm0.0915$ & $0.0206\pm0.0011$ & $0.0206\pm0.0011$ \\
+$\sigma=2$ & Strong & 0/5 & 0/5 & --- & --- & $0.1515\pm0.0035$ & $0.1515\pm0.0035$ \\
+$\sigma=2$ & Weak & 5/5 & 5/5 & $0.0603\pm0.0194$ & $0.1900\pm0.0887$ & $0.0173\pm0.0010$ & $0.0173\pm0.0010$ \\
+$\sigma=3$ & Strong & 5/5 & 1/5 & $0.1813\pm0.0459$ & $0.4365\pm0.1291$ & $0.0677\pm0.0024$ & $0.0677\pm0.0024$ \\
+$\sigma=3$ & Weak & 5/5 & 5/5 & $0.0528\pm0.0200$ & $0.2004\pm0.0891$ & $0.0149\pm0.0013$ & $0.0149\pm0.0013$ \\
+$\sigma=4$ & Strong & 5/5 & 5/5 & $0.0855\pm0.0434$ & $0.1844\pm0.1004$ & $0.0480\pm0.0018$ & $0.0480\pm0.0018$ \\
+$\sigma=4$ & Weak & 5/5 & 5/5 & $0.0476\pm0.0224$ & $0.2116\pm0.0823$ & $0.0136\pm0.0016$ & $0.0137\pm0.0016$ \\
+$\sigma=6$ & Strong & 5/5 & 4/5 & $0.1026\pm0.0465$ & $0.2342\pm0.1287$ & $0.0531\pm0.0009$ & $0.0531\pm0.0009$ \\
+$\sigma=6$ & Weak & 5/5 & 5/5 & $0.0514\pm0.0271$ & $0.2532\pm0.0760$ & $0.0132\pm0.0017$ & $0.0132\pm0.0017$ \\
+NLM & Strong & 3/5 & 0/5 & $0.3122\pm0.0070$ & $1.1316\pm0.0023$ & $0.7685\pm0.0786$ & $0.7685\pm0.0786$ \\
+NLM & Weak & 5/5 & 5/5 & $0.0852\pm0.0488$ & $0.1161\pm0.0708$ & $0.0263\pm0.0014$ & $0.0263\pm0.0014$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Filtering distortion and reconstruction error, normalized by the clean-field norm. The NLM noiseless diagnostic retains the absolute noise estimate obtained from the observed field. No arm is selected or calibrated using these truth-based diagnostics. Values are means $\pm$ sample standard deviations over five seeds.}
+\label{tab:supp-smoothing-distortion}
+\begin{tabular}{lrr}
+\toprule
+Filter & Noiseless filtering distortion & Denoised-field error \\
+\midrule
+$\sigma=0$ & $0.0000\pm0.0000$ & $0.0579\pm0.0002$ \\
+$\sigma=1$ & $0.0036\pm0.0000$ & $0.0169\pm0.0004$ \\
+$\sigma=2$ & $0.0124\pm0.0000$ & $0.0151\pm0.0004$ \\
+$\sigma=3$ & $0.0264\pm0.0000$ & $0.0272\pm0.0004$ \\
+$\sigma=4$ & $0.0447\pm0.0000$ & $0.0450\pm0.0004$ \\
+$\sigma=6$ & $0.0904\pm0.0000$ & $0.0906\pm0.0004$ \\
+NLM & $0.0067\pm0.0000$ & $0.0470\pm0.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}

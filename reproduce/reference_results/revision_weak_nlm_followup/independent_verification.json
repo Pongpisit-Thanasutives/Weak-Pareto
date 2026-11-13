@@ -1,0 +1,34 @@
+{
+  "n_observations": 20,
+  "n_metrics_independently_recomputed": 20,
+  "all_paired_observations_and_grids_match": true,
+  "all_nlm_inputs_reproduced_exactly": true,
+  "all_filter_metadata_match": true,
+  "unchanged_search_configuration": true,
+  "all_recovery_counts_and_Wilson_intervals_match": true,
+  "coefficient_error_and_paired_intervals_match": true,
+  "qualifying_pairs": {
+    "weak_raw": 20,
+    "strong_gaussian4": 20
+  },
+  "independent_exact_refits": [
+    {
+      "seed": 100,
+      "rows": 2640,
+      "exact_ridge_coefficients": [
+        -1.0300141165237802,
+        0.45786087074410853
+      ],
+      "exact_relative_residual": 0.028813102692009453
+    },
+    {
+      "seed": 103,
+      "rows": 2640,
+      "exact_ridge_coefficients": [
+        -1.2594494804883605,
+        0.667768880179321
+      ],
+      "exact_relative_residual": 0.02799601567575416
+    }
+  ]
+}

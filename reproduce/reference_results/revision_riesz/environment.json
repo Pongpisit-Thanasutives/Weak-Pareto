@@ -1,0 +1,13 @@
+{
+ "python": "3.12.14",
+ "numpy": "2.3.5",
+ "scipy": "1.17.0",
+ "engine": "original explicit weak rows",
+ "DE_popsize": 7,
+ "DE_maxiter": 24,
+ "horizon_factors": [
+  1,
+  4
+ ],
+ "schema_version": 1
+}

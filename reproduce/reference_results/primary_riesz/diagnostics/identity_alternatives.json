@@ -1,0 +1,3170 @@
+[
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 6,
+    "measurement_seed": 13794951309712595636,
+    "positive_order": 0.3105885998939615,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.993527208130705,
+    "selected_exact_score": 0.4143656103973668,
+    "identity_substitution_score": 0.41425596265054976,
+    "relative_score_change": -0.0002646159431809352,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.3105885998939615,
+        1.2218769059599193
+      ],
+      "coefficients": [
+        -0.08875007206095364,
+        0.19992015296621385
+      ],
+      "equation": "D_t^0.8 u = (-0.088750072) R_x^0.3105886 u + (0.19992015) R_x^1.2218769 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.2218769059599193
+      ],
+      "coefficients": [
+        0.052636137819329215,
+        0.16015608752601385
+      ],
+      "equation": "D_t^0.8 u = (0.052636138) u + (0.16015609) R_x^1.2218769 u"
+    },
+    "training_coefficients": [
+      [
+        -0.08874047879525718,
+        0.2013427766742604
+      ],
+      [
+        0.052602770872802476,
+        0.16154480639380775
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.47620338879027213,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9844026144128633,
+    "selected_exact_score": 0.3479378208016826,
+    "identity_substitution_score": 0.35382200453836393,
+    "relative_score_change": 0.016911595649830715,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.47620338879027213,
+        1.378731040971757
+      ],
+      "coefficients": [
+        -0.11332234180013993,
+        0.24632913680583568
+      ],
+      "equation": "D_t^0.8 u = (-0.11332234) R_x^0.47620339 u + (0.24632914) R_x^1.378731 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.378731040971757
+      ],
+      "coefficients": [
+        0.051961075264178126,
+        0.17783537539384695
+      ],
+      "equation": "D_t^0.8 u = (0.051961075) u + (0.17783538) R_x^1.378731 u"
+    },
+    "training_coefficients": [
+      [
+        -0.11310351204481793,
+        0.24613656259354938
+      ],
+      [
+        0.051876726814312345,
+        0.1777247240536716
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 14,
+    "measurement_seed": 17137307394472467508,
+    "positive_order": 0.47689967211519724,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9837038235745732,
+    "selected_exact_score": 0.35311443958134386,
+    "identity_substitution_score": 0.35586670025269396,
+    "relative_score_change": 0.007794245612309714,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.47689967211519724,
+        1.150353817115843
+      ],
+      "coefficients": [
+        -0.1762140542617168,
+        0.3106643457588387
+      ],
+      "equation": "D_t^0.8 u = (-0.17621405) R_x^0.47689967 u + (0.31066435) R_x^1.1503538 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.150353817115843
+      ],
+      "coefficients": [
+        0.0734119043678006,
+        0.20109977011147936
+      ],
+      "equation": "D_t^0.8 u = (0.073411904) u + (0.20109977) R_x^1.1503538 u"
+    },
+    "training_coefficients": [
+      [
+        -0.17937043883201473,
+        0.3153405452677437
+      ],
+      [
+        0.07470387179454513,
+        0.2037586111655976
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 17,
+    "measurement_seed": 2678708934229398672,
+    "positive_order": 0.03620689655172414,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9999230412884382,
+    "selected_exact_score": 0.45009786433264093,
+    "identity_substitution_score": 0.45294708719601434,
+    "relative_score_change": 0.0063302296881544845,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.03620689655172414,
+        0.648160860998573
+      ],
+      "coefficients": [
+        -0.12527819089551834,
+        0.2266329005283988
+      ],
+      "equation": "D_t^0.8 u = (-0.12527819) R_x^0.036206897 u + (0.2266329) R_x^0.64816086 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        0.648160860998573
+      ],
+      "coefficients": [
+        0.11548601478515307,
+        0.21660130827353008
+      ],
+      "equation": "D_t^0.8 u = (0.11548601) u + (0.21660131) R_x^0.64816086 u"
+    },
+    "training_coefficients": [
+      [
+        -0.12702970178404868,
+        0.22881840870954057
+      ],
+      [
+        0.11733273992231077,
+        0.21900661893240547
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 18,
+    "measurement_seed": 11413296947480675796,
+    "positive_order": 0.4925258775505339,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.982604099379531,
+    "selected_exact_score": 0.2901937403502153,
+    "identity_substitution_score": 0.29476690704827246,
+    "relative_score_change": 0.015759012212110908,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4925258775505339,
+        1.8004400638087206
+      ],
+      "coefficients": [
+        -0.06279997308375539,
+        0.19647097086320348
+      ],
+      "equation": "D_t^0.8 u = (-0.062799973) R_x^0.49252588 u + (0.19647097) R_x^1.8004401 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.8004400638087206
+      ],
+      "coefficients": [
+        0.031429676227959544,
+        0.15974019039468412
+      ],
+      "equation": "D_t^0.8 u = (0.031429676) u + (0.15974019) R_x^1.8004401 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06087436554572376,
+        0.19164487692849896
+      ],
+      [
+        0.030452451964338666,
+        0.15604217599214665
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 19,
+    "measurement_seed": 3962115033473220100,
+    "positive_order": 0.3861689247870399,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9895141915684976,
+    "selected_exact_score": 0.2985927112018361,
+    "identity_substitution_score": 0.30216176318591687,
+    "relative_score_change": 0.011952910604265293,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.3861689247870399,
+        1.6213742166470322
+      ],
+      "coefficients": [
+        -0.07362660749115967,
+        0.2218588332518588
+      ],
+      "equation": "D_t^0.8 u = (-0.073626607) R_x^0.38616892 u + (0.22185883) R_x^1.6213742 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.6213742166470322
+      ],
+      "coefficients": [
+        0.04188700939591468,
+        0.18496973957868224
+      ],
+      "equation": "D_t^0.8 u = (0.041887009) u + (0.18496974) R_x^1.6213742 u"
+    },
+    "training_coefficients": [
+      [
+        -0.07226055149090596,
+        0.21905256034903087
+      ],
+      [
+        0.04119790581287627,
+        0.18304508074066572
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 0,
+    "measurement_seed": 9753420196975030472,
+    "positive_order": 0.45353725015703206,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9852701370187192,
+    "selected_exact_score": 0.09904686220488976,
+    "identity_substitution_score": 0.10144563236041414,
+    "relative_score_change": 0.024218537590441274,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.45353725015703206,
+        1.5347770332351898
+      ],
+      "coefficients": [
+        -0.08972042806950006,
+        0.23207931543616447
+      ],
+      "equation": "D_t^0.8 u = (-0.089720428) R_x^0.45353725 u + (0.23207932) R_x^1.534777 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5347770332351898
+      ],
+      "coefficients": [
+        0.044975003870712994,
+        0.18106344683823247
+      ],
+      "equation": "D_t^0.8 u = (0.044975004) u + (0.18106345) R_x^1.534777 u"
+    },
+    "training_coefficients": [
+      [
+        -0.09011594690744879,
+        0.23267541989175336
+      ],
+      [
+        0.045091286295600816,
+        0.18107280128281045
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 6,
+    "measurement_seed": 13794951309712595636,
+    "positive_order": 0.2825996739757447,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9946888449585412,
+    "selected_exact_score": 0.14045572552605373,
+    "identity_substitution_score": 0.14054480877312614,
+    "relative_score_change": 0.0006342443267354271,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.2825996739757447,
+        1.415275870101162
+      ],
+      "coefficients": [
+        -0.06937073055000878,
+        0.19145527417896271
+      ],
+      "equation": "D_t^0.8 u = (-0.069370731) R_x^0.28259967 u + (0.19145527) R_x^1.4152759 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.415275870101162
+      ],
+      "coefficients": [
+        0.04489722459049783,
+        0.16358651035974728
+      ],
+      "equation": "D_t^0.8 u = (0.044897225) u + (0.16358651) R_x^1.4152759 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06940126361355749,
+        0.19245644073383258
+      ],
+      [
+        0.044896395826207344,
+        0.16454618523600187
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.339140637778348,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9924662997395908,
+    "selected_exact_score": 0.12021630108482619,
+    "identity_substitution_score": 0.12358192410485254,
+    "relative_score_change": 0.027996394745597158,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.339140637778348,
+        1.5170799955509673
+      ],
+      "coefficients": [
+        -0.07337889936576447,
+        0.20682677987098977
+      ],
+      "equation": "D_t^0.8 u = (-0.073378899) R_x^0.33914064 u + (0.20682678) R_x^1.51708 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5170799955509673
+      ],
+      "coefficients": [
+        0.04399427330252748,
+        0.17269989470454875
+      ],
+      "equation": "D_t^0.8 u = (0.043994273) u + (0.17269989) R_x^1.51708 u"
+    },
+    "training_coefficients": [
+      [
+        -0.07315407958756924,
+        0.20647541592802773
+      ],
+      [
+        0.04386176982743389,
+        0.17239818585177427
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 17,
+    "measurement_seed": 2678708934229398672,
+    "positive_order": 0.19169518106655936,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9976988169600447,
+    "selected_exact_score": 0.1682486745060363,
+    "identity_substitution_score": 0.16926521684698287,
+    "relative_score_change": 0.006041904008641014,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.19169518106655936,
+        0.9726735742641656
+      ],
+      "coefficients": [
+        -0.10431830141326599,
+        0.21816442354432045
+      ],
+      "equation": "D_t^0.8 u = (-0.1043183) R_x^0.19169518 u + (0.21816442) R_x^0.97267357 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        0.9726735742641656
+      ],
+      "coefficients": [
+        0.07289527369751662,
+        0.18449659193425702
+      ],
+      "equation": "D_t^0.8 u = (0.072895274) u + (0.18449659) R_x^0.97267357 u"
+    },
+    "training_coefficients": [
+      [
+        -0.10518704360802952,
+        0.21933497803520727
+      ],
+      [
+        0.07353534549260998,
+        0.18544754957198142
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 19,
+    "measurement_seed": 3962115033473220100,
+    "positive_order": 0.18489278807246848,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9977719711957886,
+    "selected_exact_score": 0.1053895440774086,
+    "identity_substitution_score": 0.10665804332014624,
+    "relative_score_change": 0.012036291207464845,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.18489278807246848,
+        1.6858810019024968
+      ],
+      "coefficients": [
+        -0.049143369482834896,
+        0.18975022721901696
+      ],
+      "equation": "D_t^0.8 u = (-0.049143369) R_x^0.18489279 u + (0.18975023) R_x^1.685881 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.6858810019024968
+      ],
+      "coefficients": [
+        0.03795088049877092,
+        0.17629121922393698
+      ],
+      "equation": "D_t^0.8 u = (0.03795088) u + (0.17629122) R_x^1.685881 u"
+    },
+    "training_coefficients": [
+      [
+        -0.048658021574029826,
+        0.18858795742703643
+      ],
+      [
+        0.037605006009947976,
+        0.1753264243672415
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 0,
+    "measurement_seed": 9753420196975030472,
+    "positive_order": 0.4511391770588389,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9871615966957615,
+    "selected_exact_score": 0.3273375460002078,
+    "identity_substitution_score": 0.32987195589703305,
+    "relative_score_change": 0.007742496782888546,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4511391770588389,
+        1.3405390600784584
+      ],
+      "coefficients": [
+        -0.14177381124729285,
+        0.3135813945035493
+      ],
+      "equation": "D_t^0.8 u = (-0.14177381) R_x^0.45113918 u + (0.31358139) R_x^1.3405391 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3405390600784584
+      ],
+      "coefficients": [
+        0.06697285229560994,
+        0.2299696074113407
+      ],
+      "equation": "D_t^0.8 u = (0.066972852) u + (0.22996961) R_x^1.3405391 u"
+    },
+    "training_coefficients": [
+      [
+        -0.14135681252405666,
+        0.3139572215573515
+      ],
+      [
+        0.06680564993720944,
+        0.23066537742077986
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 3,
+    "measurement_seed": 1535161220940734532,
+    "positive_order": 0.23917394067665723,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9968885727377829,
+    "selected_exact_score": 0.36124705648951244,
+    "identity_substitution_score": 0.36160022448274837,
+    "relative_score_change": 0.0009776356288350228,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.23917394067665723,
+        1.2302133038813494
+      ],
+      "coefficients": [
+        -0.10190049930717605,
+        0.25962127352672126
+      ],
+      "equation": "D_t^0.8 u = (-0.1019005) R_x^0.23917394 u + (0.25962127) R_x^1.2302133 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.2302133038813494
+      ],
+      "coefficients": [
+        0.06842908065115234,
+        0.22192318314639783
+      ],
+      "equation": "D_t^0.8 u = (0.068429081) u + (0.22192318) R_x^1.2302133 u"
+    },
+    "training_coefficients": [
+      [
+        -0.1018569804694592,
+        0.25913337674633546
+      ],
+      [
+        0.06840005431062425,
+        0.22143688469239164
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 9,
+    "measurement_seed": 16425857291700101358,
+    "positive_order": 0.4739287732529942,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9861896959185417,
+    "selected_exact_score": 0.34555162355645413,
+    "identity_substitution_score": 0.3472359083372495,
+    "relative_score_change": 0.004874191483925078,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4739287732529942,
+        1.3703215892132647
+      ],
+      "coefficients": [
+        -0.13280052058500275,
+        0.30240986425424893
+      ],
+      "equation": "D_t^0.8 u = (-0.13280052) R_x^0.47392877 u + (0.30240986) R_x^1.3703216 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3703215892132647
+      ],
+      "coefficients": [
+        0.0607277800194534,
+        0.22152363860793706
+      ],
+      "equation": "D_t^0.8 u = (0.06072778) u + (0.22152364) R_x^1.3703216 u"
+    },
+    "training_coefficients": [
+      [
+        -0.13310107009737068,
+        0.302912446788028
+      ],
+      [
+        0.0609035491659119,
+        0.22200194333417428
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 12,
+    "measurement_seed": 2273483969431463007,
+    "positive_order": 0.437908599626434,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9882560727541821,
+    "selected_exact_score": 0.27979769148920847,
+    "identity_substitution_score": 0.28058814321916126,
+    "relative_score_change": 0.0028250831010994144,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.437908599626434,
+        1.3112273768591443
+      ],
+      "coefficients": [
+        -0.1377903250108221,
+        0.3118308224264548
+      ],
+      "equation": "D_t^0.8 u = (-0.13779033) R_x^0.4379086 u + (0.31183082) R_x^1.3112274 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3112273768591443
+      ],
+      "coefficients": [
+        0.06601795822468949,
+        0.23176124369735057
+      ],
+      "equation": "D_t^0.8 u = (0.066017958) u + (0.23176124) R_x^1.3112274 u"
+    },
+    "training_coefficients": [
+      [
+        -0.13804650515928046,
+        0.31210577406886486
+      ],
+      [
+        0.06613998916632291,
+        0.23189507720148853
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.4599122907257742,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9872475077069304,
+    "selected_exact_score": 0.29728237472908986,
+    "identity_substitution_score": 0.30002253882447977,
+    "relative_score_change": 0.009217378251525974,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4599122907257742,
+        1.3407887022753915
+      ],
+      "coefficients": [
+        -0.13987150456160782,
+        0.307157480038079
+      ],
+      "equation": "D_t^0.8 u = (-0.1398715) R_x^0.45991229 u + (0.30715748) R_x^1.3407887 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3407887022753915
+      ],
+      "coefficients": [
+        0.06481802713958089,
+        0.22294032785378237
+      ],
+      "equation": "D_t^0.8 u = (0.064818027) u + (0.22294033) R_x^1.3407887 u"
+    },
+    "training_coefficients": [
+      [
+        -0.13902871621098128,
+        0.30550006476625274
+      ],
+      [
+        0.06439196690850828,
+        0.2217024644328726
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 18,
+    "measurement_seed": 11413296947480675796,
+    "positive_order": 0.3519171085409194,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9926529058931928,
+    "selected_exact_score": 0.2796199084577757,
+    "identity_substitution_score": 0.280192940021234,
+    "relative_score_change": 0.0020493231923966117,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.3519171085409194,
+        1.3279189948991759
+      ],
+      "coefficients": [
+        -0.1116832605771984,
+        0.2740267313358347
+      ],
+      "equation": "D_t^0.8 u = (-0.11168326) R_x^0.35191711 u + (0.27402673) R_x^1.327919 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3279189948991759
+      ],
+      "coefficients": [
+        0.0629200032579898,
+        0.21920400997743247
+      ],
+      "equation": "D_t^0.8 u = (0.062920003) u + (0.21920401) R_x^1.327919 u"
+    },
+    "training_coefficients": [
+      [
+        -0.11210493749592743,
+        0.27484187591190096
+      ],
+      [
+        0.06314697755437085,
+        0.21978836337091237
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 19,
+    "measurement_seed": 3962115033473220100,
+    "positive_order": 0.447410977321588,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9873154397576956,
+    "selected_exact_score": 0.2785329750837879,
+    "identity_substitution_score": 0.2809559499749881,
+    "relative_score_change": 0.00869905938595355,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.447410977321588,
+        1.3347560577395887
+      ],
+      "coefficients": [
+        -0.14021869836751363,
+        0.3147304709810836
+      ],
+      "equation": "D_t^0.8 u = (-0.1402187) R_x^0.44741098 u + (0.31473047) R_x^1.3347561 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3347560577395887
+      ],
+      "coefficients": [
+        0.06659907566054984,
+        0.23252799202297667
+      ],
+      "equation": "D_t^0.8 u = (0.066599076) u + (0.23252799) R_x^1.3347561 u"
+    },
+    "training_coefficients": [
+      [
+        -0.14019943852657504,
+        0.3148158278607842
+      ],
+      [
+        0.06660161392631475,
+        0.23268688352994446
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 0,
+    "measurement_seed": 9753420196975030472,
+    "positive_order": 0.338605394774811,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9930807781932932,
+    "selected_exact_score": 0.12042942960369694,
+    "identity_substitution_score": 0.12194485284218463,
+    "relative_score_change": 0.01258349594010839,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.338605394774811,
+        1.469933119741661
+      ],
+      "coefficients": [
+        -0.09777928501203398,
+        0.2699791029498546
+      ],
+      "equation": "D_t^0.8 u = (-0.097779285) R_x^0.33860539 u + (0.2699791) R_x^1.4699331 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.469933119741661
+      ],
+      "coefficients": [
+        0.05803503770820139,
+        0.22384689395478538
+      ],
+      "equation": "D_t^0.8 u = (0.058035038) u + (0.22384689) R_x^1.4699331 u"
+    },
+    "training_coefficients": [
+      [
+        -0.09758384145318917,
+        0.2701677190112651
+      ],
+      [
+        0.05793666175008384,
+        0.22417077346514627
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 1,
+    "measurement_seed": 7266418016849248198,
+    "positive_order": 0.17667679731054936,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9982760896089105,
+    "selected_exact_score": 0.11254694167383243,
+    "identity_substitution_score": 0.11313244894163786,
+    "relative_score_change": 0.00520233832299294,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.17667679731054936,
+        1.422742145232833
+      ],
+      "coefficients": [
+        -0.07524793048248841,
+        0.24055772722391602
+      ],
+      "equation": "D_t^0.8 u = (-0.07524793) R_x^0.1766768 u + (0.24055773) R_x^1.4227421 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.422742145232833
+      ],
+      "coefficients": [
+        0.057471773703122106,
+        0.21966760195179424
+      ],
+      "equation": "D_t^0.8 u = (0.057471774) u + (0.2196676) R_x^1.4227421 u"
+    },
+    "training_coefficients": [
+      [
+        -0.07512475520023619,
+        0.24019829434979031
+      ],
+      [
+        0.057377603006324045,
+        0.21933382426243012
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 3,
+    "measurement_seed": 1535161220940734532,
+    "positive_order": 0.1458031287169847,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9988953968092219,
+    "selected_exact_score": 0.1373962831775462,
+    "identity_substitution_score": 0.13750624697853636,
+    "relative_score_change": 0.0008003404345957189,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.1458031287169847,
+        1.4660389839384056
+      ],
+      "coefficients": [
+        -0.06904918228153169,
+        0.2342215252141241
+      ],
+      "equation": "D_t^0.8 u = (-0.069049182) R_x^0.14580313 u + (0.23422153) R_x^1.466039 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4660389839384056
+      ],
+      "coefficients": [
+        0.05549327195269153,
+        0.21806701768702155
+      ],
+      "equation": "D_t^0.8 u = (0.055493272) u + (0.21806702) R_x^1.466039 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06905397343107887,
+        0.23397277811931738
+      ],
+      [
+        0.05549726461182088,
+        0.2178059895228582
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 6,
+    "measurement_seed": 13794951309712595636,
+    "positive_order": 0.23611388239972902,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9968358727127495,
+    "selected_exact_score": 0.1257661117840736,
+    "identity_substitution_score": 0.12602440113740088,
+    "relative_score_change": 0.0020537277463958895,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.23611388239972902,
+        1.433192066901436
+      ],
+      "coefficients": [
+        -0.0829798864993239,
+        0.2452861182901629
+      ],
+      "equation": "D_t^0.8 u = (-0.082979886) R_x^0.23611388 u + (0.24528612) R_x^1.4331921 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.433192066901436
+      ],
+      "coefficients": [
+        0.057792560641643544,
+        0.21592108740138471
+      ],
+      "equation": "D_t^0.8 u = (0.057792561) u + (0.21592109) R_x^1.4331921 u"
+    },
+    "training_coefficients": [
+      [
+        -0.08309816321689863,
+        0.24548456858631582
+      ],
+      [
+        0.057871884754862817,
+        0.2160711041924646
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 12,
+    "measurement_seed": 2273483969431463007,
+    "positive_order": 0.35496835287965167,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9925401673353759,
+    "selected_exact_score": 0.10515161986431454,
+    "identity_substitution_score": 0.10589095597173603,
+    "relative_score_change": 0.007031143299318825,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.35496835287965167,
+        1.4356748738337337
+      ],
+      "coefficients": [
+        -0.10176904336358589,
+        0.2748895219645388
+      ],
+      "equation": "D_t^0.8 u = (-0.10176904) R_x^0.35496835 u + (0.27488952) R_x^1.4356749 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4356748738337337
+      ],
+      "coefficients": [
+        0.05836561144864517,
+        0.22477330752329802
+      ],
+      "equation": "D_t^0.8 u = (0.058365611) u + (0.22477331) R_x^1.4356749 u"
+    },
+    "training_coefficients": [
+      [
+        -0.1020235036194573,
+        0.27544954415430295
+      ],
+      [
+        0.058512323198791696,
+        0.22521519200987025
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.3489368176712182,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9929888536848774,
+    "selected_exact_score": 0.10952929153669748,
+    "identity_substitution_score": 0.11101743654328886,
+    "relative_score_change": 0.013586730870917555,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.3489368176712182,
+        1.4704448828308974
+      ],
+      "coefficients": [
+        -0.09793997706933152,
+        0.2680318809583134
+      ],
+      "equation": "D_t^0.8 u = (-0.097939977) R_x^0.34893682 u + (0.26803188) R_x^1.4704449 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4704448828308974
+      ],
+      "coefficients": [
+        0.057037851474670526,
+        0.22030022390974363
+      ],
+      "equation": "D_t^0.8 u = (0.057037851) u + (0.22030022) R_x^1.4704449 u"
+    },
+    "training_coefficients": [
+      [
+        -0.09759430536805647,
+        0.26720371243039015
+      ],
+      [
+        0.05681105701192803,
+        0.219570028505295
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 18,
+    "measurement_seed": 11413296947480675796,
+    "positive_order": 0.17530757343881995,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9983211104165193,
+    "selected_exact_score": 0.1029228529833315,
+    "identity_substitution_score": 0.10309377563523822,
+    "relative_score_change": 0.001660687077285043,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.17530757343881995,
+        1.5282924541099594
+      ],
+      "coefficients": [
+        -0.06856233858688816,
+        0.2359605961763304
+      ],
+      "equation": "D_t^0.8 u = (-0.068562339) R_x^0.17530757 u + (0.2359606) R_x^1.5282925 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.5282924541099594
+      ],
+      "coefficients": [
+        0.05297386489278683,
+        0.2174128400487122
+      ],
+      "equation": "D_t^0.8 u = (0.052973865) u + (0.21741284) R_x^1.5282925 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06870054884192153,
+        0.23625107283692348
+      ],
+      [
+        0.053080307642651085,
+        0.2176697030538441
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 19,
+    "measurement_seed": 3962115033473220100,
+    "positive_order": 0.344394358829439,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.992785057567024,
+    "selected_exact_score": 0.10713756116644914,
+    "identity_substitution_score": 0.10868777537883655,
+    "relative_score_change": 0.014469381190962444,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.344394358829439,
+        1.4580805427928256
+      ],
+      "coefficients": [
+        -0.09923836257311831,
+        0.2726286648051347
+      ],
+      "equation": "D_t^0.8 u = (-0.099238363) R_x^0.34439436 u + (0.27262866) R_x^1.4580805 u"
+    },
+    "identity_refit": {
+      "alpha": 0.8,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4580805427928256
+      ],
+      "coefficients": [
+        0.0582291362207041,
+        0.2251761500265499
+      ],
+      "equation": "D_t^0.8 u = (0.058229136) u + (0.22517615) R_x^1.4580805 u"
+    },
+    "training_coefficients": [
+      [
+        -0.09930667294425563,
+        0.2729242585457693
+      ],
+      [
+        0.058270252875298224,
+        0.22547111575898077
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 6,
+    "measurement_seed": 13794951309712595636,
+    "positive_order": 0.482667467473061,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9846623996268034,
+    "selected_exact_score": 0.16560456462748088,
+    "identity_substitution_score": 0.1679296079238858,
+    "relative_score_change": 0.014039729530614055,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.482667467473061,
+        1.1643040089143826
+      ],
+      "coefficients": [
+        -0.11476068674878741,
+        0.2013312803266666
+      ],
+      "equation": "D_t^0.65 u = (-0.11476069) R_x^0.48266747 u + (0.20133128) R_x^1.164304 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.1643040089143826
+      ],
+      "coefficients": [
+        0.04731286311223889,
+        0.12885711874500436
+      ],
+      "equation": "D_t^0.65 u = (0.047312863) u + (0.12885712) R_x^1.164304 u"
+    },
+    "training_coefficients": [
+      [
+        -0.11703001570574394,
+        0.20540527528242525
+      ],
+      [
+        0.0482573529751854,
+        0.13145558058516224
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 11,
+    "measurement_seed": 6896659893335398693,
+    "positive_order": 0.03275862068965517,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9999403209845532,
+    "selected_exact_score": 0.13914918015016092,
+    "identity_substitution_score": 0.1392843107223259,
+    "relative_score_change": 0.0009711201461563846,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.03275862068965517,
+        1.3026705225239525
+      ],
+      "coefficients": [
+        -0.04477642934396608,
+        0.13879229646401112
+      ],
+      "equation": "D_t^0.65 u = (-0.044776429) R_x^0.032758621 u + (0.1387923) R_x^1.3026705 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3026705225239525
+      ],
+      "coefficients": [
+        0.04255503078081464,
+        0.13619378954747552
+      ],
+      "equation": "D_t^0.65 u = (0.042555031) u + (0.13619379) R_x^1.3026705 u"
+    },
+    "training_coefficients": [
+      [
+        -0.04461443327621911,
+        0.13874256140661134
+      ],
+      [
+        0.04240622440420622,
+        0.13617112386707433
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 10,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.14748426371781023,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9987707981633525,
+    "selected_exact_score": 0.10816466280412454,
+    "identity_substitution_score": 0.10952065501541063,
+    "relative_score_change": 0.012536369791506246,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.14748426371781023,
+        1.2888753692156714
+      ],
+      "coefficients": [
+        -0.06152101481165744,
+        0.16401964479160766
+      ],
+      "equation": "D_t^0.65 u = (-0.061521015) R_x^0.14748426 u + (0.16401964) R_x^1.2888754 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.2888753692156714
+      ],
+      "coefficients": [
+        0.04864665210514752,
+        0.1492726827776512
+      ],
+      "equation": "D_t^0.65 u = (0.048646652) u + (0.14927268) R_x^1.2888754 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06178268138547148,
+        0.16382175260957837
+      ],
+      [
+        0.0489067292771319,
+        0.14917399520351593
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 3,
+    "measurement_seed": 1535161220940734532,
+    "positive_order": 0.45556948188205093,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9870056196998069,
+    "selected_exact_score": 0.04914473797576796,
+    "identity_substitution_score": 0.050015514711931344,
+    "relative_score_change": 0.01771861590945387,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.45556948188205093,
+        1.571125235226238
+      ],
+      "coefficients": [
+        -0.0682093586133321,
+        0.17858264217615646
+      ],
+      "equation": "D_t^0.65 u = (-0.068209359) R_x^0.45556948 u + (0.17858264) R_x^1.5711252 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.571125235226238
+      ],
+      "coefficients": [
+        0.03417164735061644,
+        0.1390154430459205
+      ],
+      "equation": "D_t^0.65 u = (0.034171647) u + (0.13901544) R_x^1.5711252 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06813701838201937,
+        0.1784479184555574
+      ],
+      [
+        0.03411355969380061,
+        0.13894823694783423
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 6,
+    "measurement_seed": 13794951309712595636,
+    "positive_order": 0.4461470749243823,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9870670005187794,
+    "selected_exact_score": 0.048023010213593294,
+    "identity_substitution_score": 0.049991145355650184,
+    "relative_score_change": 0.04098316897052392,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.7210595296855324,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4461470749243823,
+        1.2625505522414224
+      ],
+      "coefficients": [
+        -0.089508191032371,
+        0.18049574569531146
+      ],
+      "equation": "D_t^0.72105953 u = (-0.089508191) R_x^0.44614707 u + (0.18049575) R_x^1.2625506 u"
+    },
+    "identity_refit": {
+      "alpha": 0.7210595296855324,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.2625505522414224
+      ],
+      "coefficients": [
+        0.04158166476108452,
+        0.12785103963124042
+      ],
+      "equation": "D_t^0.72105953 u = (0.041581665) u + (0.12785104) R_x^1.2625506 u"
+    },
+    "training_coefficients": [
+      [
+        -0.09049793239028496,
+        0.1824677470841704
+      ],
+      [
+        0.04205199192258714,
+        0.12920875092574421
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 8,
+    "measurement_seed": 6602011329303292679,
+    "positive_order": 0.03275862068965517,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9999428742919512,
+    "selected_exact_score": 0.06553671280287211,
+    "identity_substitution_score": 0.06562638917837468,
+    "relative_score_change": 0.0013683380149429822,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6746033465570069,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.03275862068965517,
+        1.221358975055482
+      ],
+      "coefficients": [
+        -0.047835552751008946,
+        0.14073692658022455
+      ],
+      "equation": "D_t^0.67460335 u = (-0.047835553) R_x^0.032758621 u + (0.14073693) R_x^1.221359 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6746033465570069,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.221358975055482
+      ],
+      "coefficients": [
+        0.04539825910171459,
+        0.13795163942577066
+      ],
+      "equation": "D_t^0.67460335 u = (0.045398259) u + (0.13795164) R_x^1.221359 u"
+    },
+    "training_coefficients": [
+      [
+        -0.04760160784658386,
+        0.1396973440710473
+      ],
+      [
+        0.04518022453864716,
+        0.13693627239673367
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 11,
+    "measurement_seed": 6896659893335398693,
+    "positive_order": 0.03275862068965517,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9999406648645724,
+    "selected_exact_score": 0.040769889458665436,
+    "identity_substitution_score": 0.04083779796824584,
+    "relative_score_change": 0.0016656535124838438,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6842523315955471,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.03275862068965517,
+        1.4549620749008048
+      ],
+      "coefficients": [
+        -0.037905360297491336,
+        0.13439519830885827
+      ],
+      "equation": "D_t^0.68425233 u = (-0.03790536) R_x^0.032758621 u + (0.1343952) R_x^1.4549621 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6842523315955471,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4549620749008048
+      ],
+      "coefficients": [
+        0.036116321653013886,
+        0.13224647217940433
+      ],
+      "equation": "D_t^0.68425233 u = (0.036116322) u + (0.13224647) R_x^1.4549621 u"
+    },
+    "training_coefficients": [
+      [
+        -0.03782021250487925,
+        0.13434201143754312
+      ],
+      [
+        0.036039345481371284,
+        0.13221456167234388
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.03275862068965517,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9999425600932889,
+    "selected_exact_score": 0.036072681610367356,
+    "identity_substitution_score": 0.03655144329650527,
+    "relative_score_change": 0.013272140156065208,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6734573451152879,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.03275862068965517,
+        1.4664104857246323
+      ],
+      "coefficients": [
+        -0.04037171518978734,
+        0.14179154924750395
+      ],
+      "equation": "D_t^0.67345735 u = (-0.040371715) R_x^0.032758621 u + (0.14179155) R_x^1.4664105 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6734573451152879,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4664104857246323
+      ],
+      "coefficients": [
+        0.03846380344822544,
+        0.13949713070271008
+      ],
+      "equation": "D_t^0.67345735 u = (0.038463803) u + (0.13949713) R_x^1.4664105 u"
+    },
+    "training_coefficients": [
+      [
+        -0.04045206230689783,
+        0.14150119548341858
+      ],
+      [
+        0.038566132097185575,
+        0.13928812974527552
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 15,
+    "measurement_seed": 14632443728239817910,
+    "positive_order": 0.4858182485264463,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9846330395566353,
+    "selected_exact_score": 0.04458937001591795,
+    "identity_substitution_score": 0.04923989700595987,
+    "relative_score_change": 0.1042967637439535,
+    "ambiguous": false,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6679338526503118,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4858182485264463,
+        1.4405865627990213
+      ],
+      "coefficients": [
+        -0.08209995029483082,
+        0.19149566864812273
+      ],
+      "equation": "D_t^0.66793385 u = (-0.08209995) R_x^0.48581825 u + (0.19149567) R_x^1.4405866 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6679338526503118,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4405865627990213
+      ],
+      "coefficients": [
+        0.03775320756682713,
+        0.1415737304766125
+      ],
+      "equation": "D_t^0.66793385 u = (0.037753208) u + (0.14157373) R_x^1.4405866 u"
+    },
+    "training_coefficients": [
+      [
+        -0.08237819360556492,
+        0.192107357477618
+      ],
+      [
+        0.03789543980023232,
+        0.14202492253176124
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 1,
+    "noise": 5,
+    "seed": 17,
+    "measurement_seed": 2678708934229398672,
+    "positive_order": 0.3078075907922384,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9944385381999816,
+    "selected_exact_score": 0.037668230142056856,
+    "identity_substitution_score": 0.03798552288933941,
+    "relative_score_change": 0.00842335161715741,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.3078075907922384,
+        1.514104594059003
+      ],
+      "coefficients": [
+        -0.06211885785040563,
+        0.16996987391855517
+      ],
+      "equation": "D_t^0.65 u = (-0.062118858) R_x^0.30780759 u + (0.16996987) R_x^1.5141046 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.514104594059003
+      ],
+      "coefficients": [
+        0.03903204550976445,
+        0.14284672852590968
+      ],
+      "equation": "D_t^0.65 u = (0.039032046) u + (0.14284673) R_x^1.5141046 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06236685296586418,
+        0.17015916054684893
+      ],
+      [
+        0.03921149038845639,
+        0.14301918571880365
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 3,
+    "measurement_seed": 1535161220940734532,
+    "positive_order": 0.4913766088711037,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9871273180465174,
+    "selected_exact_score": 0.1194291081960978,
+    "identity_substitution_score": 0.12184215412223949,
+    "relative_score_change": 0.02020483919363753,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4913766088711037,
+        1.4401869333680897
+      ],
+      "coefficients": [
+        -0.10385798125084061,
+        0.23836024399803926
+      ],
+      "equation": "D_t^0.65 u = (-0.10385798) R_x^0.49137661 u + (0.23836024) R_x^1.4401869 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4401869333680897
+      ],
+      "coefficients": [
+        0.04685173682635149,
+        0.1731349764487445
+      ],
+      "equation": "D_t^0.65 u = (0.046851737) u + (0.17313498) R_x^1.4401869 u"
+    },
+    "training_coefficients": [
+      [
+        -0.10331536759526225,
+        0.23755524190687702
+      ],
+      [
+        0.04660077927489349,
+        0.1726831810113453
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 8,
+    "measurement_seed": 6602011329303292679,
+    "positive_order": 0.12520792892548033,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9992894247800473,
+    "selected_exact_score": 0.15752714659769643,
+    "identity_substitution_score": 0.15779418643893023,
+    "relative_score_change": 0.0016951988720762276,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.12520792892548033,
+        1.048447065712383
+      ],
+      "coefficients": [
+        -0.08563612944623664,
+        0.20015790458538038
+      ],
+      "equation": "D_t^0.65 u = (-0.085636129) R_x^0.12520793 u + (0.2001579) R_x^1.0484471 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.048447065712383
+      ],
+      "coefficients": [
+        0.06859697825441716,
+        0.18135443967566822
+      ],
+      "equation": "D_t^0.65 u = (0.068596978) u + (0.18135444) R_x^1.0484471 u"
+    },
+    "training_coefficients": [
+      [
+        -0.08639589874555105,
+        0.20176455619773292
+      ],
+      [
+        0.06920181432212126,
+        0.18279113037522932
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 13,
+    "measurement_seed": 236024884927280080,
+    "positive_order": 0.2699897349118429,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9964170612745703,
+    "selected_exact_score": 0.13154801597798574,
+    "identity_substitution_score": 0.13299594980030258,
+    "relative_score_change": 0.011006884532254341,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.2699897349118429,
+        1.2971564424671365
+      ],
+      "coefficients": [
+        -0.08491998726441996,
+        0.21123037947104706
+      ],
+      "equation": "D_t^0.65 u = (-0.084919987) R_x^0.26998973 u + (0.21123038) R_x^1.2971564 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.2971564424671365
+      ],
+      "coefficients": [
+        0.054597238219743965,
+        0.17661221971985863
+      ],
+      "equation": "D_t^0.65 u = (0.054597238) u + (0.17661222) R_x^1.2971564 u"
+    },
+    "training_coefficients": [
+      [
+        -0.0843134222412147,
+        0.20996767505637456
+      ],
+      [
+        0.054207249047797466,
+        0.17557792269562064
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 15,
+    "measurement_seed": 14632443728239817910,
+    "positive_order": 0.4478658133448582,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9892721938008778,
+    "selected_exact_score": 0.1106460027987286,
+    "identity_substitution_score": 0.11371831421461884,
+    "relative_score_change": 0.02776703485148888,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.4478658133448582,
+        1.3980655850465538
+      ],
+      "coefficients": [
+        -0.10282161326687947,
+        0.23748876311566322
+      ],
+      "equation": "D_t^0.65 u = (-0.10282161) R_x^0.44786581 u + (0.23748876) R_x^1.3980656 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.3980655850465538
+      ],
+      "coefficients": [
+        0.04956724747027479,
+        0.17694352276257674
+      ],
+      "equation": "D_t^0.65 u = (0.049567247) u + (0.17694352) R_x^1.3980656 u"
+    },
+    "training_coefficients": [
+      [
+        -0.10279841948310185,
+        0.2372002057298449
+      ],
+      [
+        0.049585495075881426,
+        0.17671122844679354
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 10,
+    "seed": 19,
+    "measurement_seed": 3962115033473220100,
+    "positive_order": 0.38146535524647807,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9923617065861153,
+    "selected_exact_score": 0.111095953088154,
+    "identity_substitution_score": 0.1128852862714944,
+    "relative_score_change": 0.016106195892847484,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.38146535524647807,
+        1.392067939919328
+      ],
+      "coefficients": [
+        -0.09506842027971557,
+        0.23211614677963818
+      ],
+      "equation": "D_t^0.65 u = (-0.09506842) R_x^0.38146536 u + (0.23211615) R_x^1.3920679 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.392067939919328
+      ],
+      "coefficients": [
+        0.051329398051678556,
+        0.1815781210642999
+      ],
+      "equation": "D_t^0.65 u = (0.051329398) u + (0.18157812) R_x^1.3920679 u"
+    },
+    "training_coefficients": [
+      [
+        -0.09508557813910193,
+        0.23242298913605539
+      ],
+      [
+        0.05131404495569025,
+        0.18178446842039192
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 1,
+    "measurement_seed": 7266418016849248198,
+    "positive_order": 0.31920628908504206,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9947349350957922,
+    "selected_exact_score": 0.04212905045108671,
+    "identity_substitution_score": 0.0430858003141986,
+    "relative_score_change": 0.022709979286685018,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6788194775332902,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.31920628908504206,
+        1.4817001671605068
+      ],
+      "coefficients": [
+        -0.06878641944388696,
+        0.19277015004096715
+      ],
+      "equation": "D_t^0.67881948 u = (-0.068786419) R_x^0.31920629 u + (0.19277015) R_x^1.4817002 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6788194775332902,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4817001671605068
+      ],
+      "coefficients": [
+        0.042077374909035896,
+        0.16130674166952913
+      ],
+      "equation": "D_t^0.67881948 u = (0.042077375) u + (0.16130674) R_x^1.4817002 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06876518557199734,
+        0.19263543378515782
+      ],
+      [
+        0.04206243154211609,
+        0.1611785805157125
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 2,
+    "measurement_seed": 9938759694362151644,
+    "positive_order": 0.1866255773135609,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9983181819187102,
+    "selected_exact_score": 0.04699423456112656,
+    "identity_substitution_score": 0.047202084322427375,
+    "relative_score_change": 0.004422877896446249,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6637142768861186,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.1866255773135609,
+        1.41260807401364
+      ],
+      "coefficients": [
+        -0.062353111115438245,
+        0.1845410266897769
+      ],
+      "equation": "D_t^0.66371428 u = (-0.062353111) R_x^0.18662558 u + (0.18454103) R_x^1.4126081 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6637142768861186,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.41260807401364
+      ],
+      "coefficients": [
+        0.04677641368997033,
+        0.16615075085561154
+      ],
+      "equation": "D_t^0.66371428 u = (0.046776414) u + (0.16615075) R_x^1.4126081 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06232781129310857,
+        0.18436716926134986
+      ],
+      [
+        0.046767167411009856,
+        0.1660003988390028
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 4,
+    "measurement_seed": 13772533230364130501,
+    "positive_order": 0.31835692012343625,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9948178834539303,
+    "selected_exact_score": 0.04429206761156418,
+    "identity_substitution_score": 0.04518219124426315,
+    "relative_score_change": 0.020096682785397165,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.677623855157085,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.31835692012343625,
+        1.488814207882442
+      ],
+      "coefficients": [
+        -0.06863911695181109,
+        0.19209821777440825
+      ],
+      "equation": "D_t^0.67762386 u = (-0.068639117) R_x^0.31835692 u + (0.19209822) R_x^1.4888142 u"
+    },
+    "identity_refit": {
+      "alpha": 0.677623855157085,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.488814207882442
+      ],
+      "coefficients": [
+        0.04210919019846523,
+        0.16084882537822717
+      ],
+      "equation": "D_t^0.67762386 u = (0.04210919) u + (0.16084883) R_x^1.4888142 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06865240819937958,
+        0.1922841075452613
+      ],
+      [
+        0.04212291136780523,
+        0.16101672678904316
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 8,
+    "measurement_seed": 6602011329303292679,
+    "positive_order": 0.181113439287978,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9984721212404642,
+    "selected_exact_score": 0.059015242784757026,
+    "identity_substitution_score": 0.05932505598501572,
+    "relative_score_change": 0.005249714914986656,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.666444853619285,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.181113439287978,
+        1.275109230983098
+      ],
+      "coefficients": [
+        -0.07026968812675567,
+        0.18859522882320365
+      ],
+      "equation": "D_t^0.66644485 u = (-0.070269688) R_x^0.18111344 u + (0.18859523) R_x^1.2751092 u"
+    },
+    "identity_refit": {
+      "alpha": 0.666444853619285,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.275109230983098
+      ],
+      "coefficients": [
+        0.052419208546708916,
+        0.16812099700446378
+      ],
+      "equation": "D_t^0.66644485 u = (0.052419209) u + (0.168121) R_x^1.2751092 u"
+    },
+    "training_coefficients": [
+      [
+        -0.07066687144044927,
+        0.18958214439437737
+      ],
+      [
+        0.05271489514198152,
+        0.16899823833504546
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 14,
+    "measurement_seed": 17137307394472467508,
+    "positive_order": 0.346501201683442,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.993943409426365,
+    "selected_exact_score": 0.0492703776533933,
+    "identity_substitution_score": 0.050810498974412456,
+    "relative_score_change": 0.03125856537681895,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6547771795380182,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.346501201683442,
+        1.4664855389819453
+      ],
+      "coefficients": [
+        -0.07890289742332075,
+        0.21090940868482716
+      ],
+      "equation": "D_t^0.65477718 u = (-0.078902897) R_x^0.3465012 u + (0.21090941) R_x^1.4664855 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6547771795380182,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4664855389819453
+      ],
+      "coefficients": [
+        0.04596486648192126,
+        0.17215723957941861
+      ],
+      "equation": "D_t^0.65477718 u = (0.045964866) u + (0.17215724) R_x^1.4664855 u"
+    },
+    "training_coefficients": [
+      [
+        -0.07901730285860936,
+        0.21143483733789356
+      ],
+      [
+        0.04603549792490757,
+        0.17263212212410078
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 15,
+    "measurement_seed": 14632443728239817910,
+    "positive_order": 0.2998165790656817,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9955226707712033,
+    "selected_exact_score": 0.04152483925534578,
+    "identity_substitution_score": 0.04277375243228124,
+    "relative_score_change": 0.030076291668598702,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.2998165790656817,
+        1.4566904752720777
+      ],
+      "coefficients": [
+        -0.07399317192729335,
+        0.20596230580469507
+      ],
+      "equation": "D_t^0.65 u = (-0.073993172) R_x^0.29981658 u + (0.20596231) R_x^1.4566905 u"
+    },
+    "identity_refit": {
+      "alpha": 0.65,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4566904752720777
+      ],
+      "coefficients": [
+        0.046526326286460334,
+        0.17373267650053373
+      ],
+      "equation": "D_t^0.65 u = (0.046526326) u + (0.17373268) R_x^1.4566905 u"
+    },
+    "training_coefficients": [
+      [
+        -0.07402290242084696,
+        0.20585635178893888
+      ],
+      [
+        0.04656097495290223,
+        0.17363255158113894
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  },
+  {
+    "system": "time_space",
+    "factor": 4,
+    "noise": 5,
+    "seed": 19,
+    "measurement_seed": 3962115033473220100,
+    "positive_order": 0.20694770380766686,
+    "replaced_term_index": 0,
+    "abs_correlation": 0.9979309201026368,
+    "selected_exact_score": 0.04206115902114409,
+    "identity_substitution_score": 0.04269289119369323,
+    "relative_score_change": 0.015019371487874921,
+    "ambiguous": true,
+    "criterion": {
+      "max_low_order": 0.5,
+      "min_abs_correlation": 0.98,
+      "max_relative_score_increase": 0.05
+    },
+    "positive_refit": {
+      "alpha": 0.6523596414521247,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.20694770380766686,
+        1.4949306633349888
+      ],
+      "coefficients": [
+        -0.06223024962258898,
+        0.19501176233470233
+      ],
+      "equation": "D_t^0.65235964 u = (-0.06223025) R_x^0.2069477 u + (0.19501176) R_x^1.4949307 u"
+    },
+    "identity_refit": {
+      "alpha": 0.6523596414521247,
+      "alpha_mode": "fractional_subunit",
+      "spatial_family": "riesz",
+      "p_tuple": [
+        0,
+        0
+      ],
+      "beta_tuple": [
+        0.0,
+        1.4949306633349888
+      ],
+      "coefficients": [
+        0.04552061859628042,
+        0.17479492390446555
+      ],
+      "equation": "D_t^0.65235964 u = (0.045520619) u + (0.17479492) R_x^1.4949307 u"
+    },
+    "training_coefficients": [
+      [
+        -0.06225201449506449,
+        0.19523702899304796
+      ],
+      [
+        0.045526227124646414,
+        0.17497024963255556
+      ]
+    ],
+    "advice": "Report both equations when flagged. Prefer identity or impose a positive-order bound only when independent physical knowledge justifies that prior; otherwise seek a new initial condition with broader spectral excitation."
+  }
+]

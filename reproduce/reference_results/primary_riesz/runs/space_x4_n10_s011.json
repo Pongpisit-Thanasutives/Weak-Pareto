@@ -1,0 +1,206 @@
+{
+ "measurement_seed": 6896659893335398693,
+ "engine": "explicit",
+ "spatial_family": "riesz",
+ "system": "space",
+ "factor": 4,
+ "horizon": 4.0,
+ "noise": 10,
+ "seed": 11,
+ "grid": [
+  357,
+  96
+ ],
+ "tests": [
+  165,
+  48
+ ],
+ "widths": [
+  0.0707865168539326,
+  0.5555555555555556
+ ],
+ "clean_sha256": "d3d1396b70551e25d719bd352c4ed226afc7b0241f3d8ec15fb9e5b42d6c8f90",
+ "noisy_sha256": "76fcdb044f68d976f2a06fe8e4f7471951bf9486a2e43208d35f0b818f2fcde7",
+ "selected": {
+  "c": 2,
+  "alpha": 0.8,
+  "alpha_mode": "fractional_subunit",
+  "p_tuple": [
+   0,
+   0
+  ],
+  "beta_tuple": [
+   0.5173321128818928,
+   1.400552330039476
+  ],
+  "coefficients": [
+   -0.13536420138529784,
+   0.3049697118187921
+  ],
+  "train_mse": 3.1380400238542697e-07,
+  "val_mse": 3.2865414247292243e-07,
+  "train_rel_mse": 0.3034679170323187,
+  "val_rel_mse": 0.30754010452983654,
+  "aic": -29547.954558052115,
+  "bic": -29520.00029743367,
+  "objective": -0.5120982423590643,
+  "full_data_rel_l2": 0.5513250968198239,
+  "n_train": 5940,
+  "n_val": 1980,
+  "backend": "weak-pareto-de",
+  "equation": "D_t^0.80000 u = (-0.13536)*D_x^0.51733 u + (0.30497)*D_x^1.40055 u",
+  "terms": [
+   [
+    0,
+    0.5173321128818928
+   ],
+   [
+    0,
+    1.400552330039476
+   ]
+  ]
+ },
+ "metrics": {
+  "symbolic_form_ok": true,
+  "support_power_ok": true,
+  "operator_structure_ok": false,
+  "e_alpha": 0.19999999999999996,
+  "alpha_mode_ok": false,
+  "selected_alpha_mode": "fractional_subunit",
+  "truth_alpha_mode": "integer",
+  "e_beta_max": 0.5173321128818928,
+  "e_xi_max": 4.384105034522843,
+  "e_xi_l2": 1.1678289560380621,
+  "e_xi_abs_max": 0.17536420138529785,
+  "val_rel_mse": 0.30754010452983654,
+  "full_data_rel_l2": 0.5513250968198239
+ },
+ "bounds": [
+  0.8,
+  1.15
+ ],
+ "best_by_c": {
+  "1": {
+   "c": 1,
+   "alpha": 0.8,
+   "alpha_mode": "fractional_subunit",
+   "p_tuple": [
+    0
+   ],
+   "beta_tuple": [
+    2.1
+   ],
+   "coefficients": [
+    0.12515895549091394
+   ],
+   "train_mse": 5.819780206129694e-07,
+   "val_mse": 6.060063641298885e-07,
+   "train_rel_mse": 0.5628068515909224,
+   "val_rel_mse": 0.5670721150572882,
+   "aic": -28340.423191154125,
+   "bic": -28323.65063478306,
+   "objective": -0.24636170798555068,
+   "full_data_rel_l2": null,
+   "n_train": 5940,
+   "n_val": 1980,
+   "backend": "anchor-grid:fractional_subunit",
+   "equation": "D_t^0.80000 u = (0.12516)*D_x^2.10000 u",
+   "terms": [
+    [
+     0,
+     2.1
+    ]
+   ]
+  },
+  "2": {
+   "c": 2,
+   "alpha": 0.8000221693069699,
+   "alpha_mode": "fractional_subunit",
+   "p_tuple": [
+    0,
+    0
+   ],
+   "beta_tuple": [
+    0.3756655240357062,
+    1.5143594551244042
+   ],
+   "coefficients": [
+    -0.09237818790501617,
+    0.2637368591670514
+   ],
+   "train_mse": 3.1380400238542697e-07,
+   "val_mse": 3.2865414247292243e-07,
+   "train_rel_mse": 0.3034679170323187,
+   "val_rel_mse": 0.30754010452983654,
+   "aic": -29547.954558052115,
+   "bic": -29520.00029743367,
+   "objective": -0.5120982423590643,
+   "full_data_rel_l2": null,
+   "n_train": 5940,
+   "n_val": 1980,
+   "backend": "weak-pareto-de",
+   "equation": "D_t^0.80002 u = (-0.092378)*D_x^0.37567 u + (0.26374)*D_x^1.51436 u",
+   "terms": [
+    [
+     0,
+     0.3756655240357062
+    ],
+    [
+     0,
+     1.5143594551244042
+    ]
+   ]
+  },
+  "3": {
+   "c": 3,
+   "alpha": 0.8000006659522911,
+   "alpha_mode": "fractional_subunit",
+   "p_tuple": [
+    0,
+    0,
+    1
+   ],
+   "beta_tuple": [
+    0.5747367951971359,
+    1.4030136723052329,
+    0.724323489883438
+   ],
+   "coefficients": [
+    -0.15356117764750069,
+    0.32678667984259485,
+    -0.003551835137030486
+   ],
+   "train_mse": 3.1247538889045514e-07,
+   "val_mse": 3.2724528796434354e-07,
+   "train_rel_mse": 0.3021820446815211,
+   "val_rel_mse": 0.30622070715689326,
+   "aic": -29552.460545670503,
+   "bic": -29513.32458080468,
+   "objective": -0.5139654449248028,
+   "full_data_rel_l2": null,
+   "n_train": 5940,
+   "n_val": 1980,
+   "backend": "scipy-de:fractional_subunit",
+   "equation": "D_t^0.80000 u = (-0.15356)*D_x^0.57474 u + (0.32679)*D_x^1.40301 u + (-0.0035518)*u D_x^0.72432 u",
+   "terms": [
+    [
+     0,
+     0.5747367951971359
+    ],
+    [
+     0,
+     1.4030136723052329
+    ],
+    [
+     1,
+     0.724323489883438
+    ]
+   ]
+  }
+ },
+ "pareto_sizes": [
+  1,
+  2,
+  3
+ ]
+}

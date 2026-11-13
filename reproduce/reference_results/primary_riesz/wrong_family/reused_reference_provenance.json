@@ -1,0 +1,27 @@
+[
+  {
+    "file": "space_x4_n0_s000.json",
+    "source": "revision_riesz/wrong_family/runs/space_x4_n0_s000.json",
+    "sha256": "99aa36b514c8521eca13079a32cb033ea4ea22fcdc7f1d586c6733e4b5508cc2"
+  },
+  {
+    "file": "space_x4_n0_s001.json",
+    "source": "revision_riesz/wrong_family/runs/space_x4_n0_s001.json",
+    "sha256": "f7bf3b92fba349fb3eb472bd87a8805bf3c7171520efe7a330c3f36fc1de953b"
+  },
+  {
+    "file": "space_x4_n0_s002.json",
+    "source": "revision_riesz/wrong_family/runs/space_x4_n0_s002.json",
+    "sha256": "29b1e40fff48b0c0eb9a3426f162d583be8057f4133572622ad2629af10d69b3"
+  },
+  {
+    "file": "space_x4_n0_s003.json",
+    "source": "revision_riesz/wrong_family/runs/space_x4_n0_s003.json",
+    "sha256": "eca34ca013f5ee093fcd574d7fd03e68f4b2a96cb6f3a390bec8107e47ca8522"
+  },
+  {
+    "file": "space_x4_n0_s004.json",
+    "source": "revision_riesz/wrong_family/runs/space_x4_n0_s004.json",
+    "sha256": "09c8b978ab8a57b7577209e01f1507181e2149259d80448ea09c7d33342b5ba6"
+  }
+]

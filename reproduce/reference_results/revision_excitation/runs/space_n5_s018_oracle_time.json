@@ -1,0 +1,345 @@
+{
+ "system": "space",
+ "seed": 18,
+ "noise": 5.0,
+ "method": "oracle_time",
+ "measurement_seed": 11413296947480675796,
+ "config": {
+  "backend": "spectral_l1",
+  "alpha_grid": [
+   1.0
+  ],
+  "beta_grid": [
+   0.0,
+   0.03620689655172414,
+   0.07241379310344828,
+   0.10862068965517242,
+   0.14482758620689656,
+   0.18103448275862072,
+   0.21724137931034485,
+   0.253448275862069,
+   0.2896551724137931,
+   0.3258620689655173,
+   0.36206896551724144,
+   0.39827586206896554,
+   0.4344827586206897,
+   0.47068965517241385,
+   0.506896551724138,
+   0.5431034482758621,
+   0.5793103448275863,
+   0.6155172413793104,
+   0.6517241379310346,
+   0.6879310344827587,
+   0.7241379310344829,
+   0.7603448275862069,
+   0.7965517241379311,
+   0.8327586206896552,
+   0.8689655172413794,
+   0.9051724137931035,
+   0.9413793103448277,
+   0.9775862068965518,
+   1.013793103448276,
+   1.05,
+   1.0862068965517242,
+   1.1224137931034484,
+   1.1586206896551725,
+   1.1948275862068967,
+   1.2310344827586208,
+   1.267241379310345,
+   1.3034482758620691,
+   1.3396551724137933,
+   1.3758620689655174,
+   1.4120689655172416,
+   1.4482758620689657,
+   1.4844827586206897,
+   1.5206896551724138,
+   1.556896551724138,
+   1.5931034482758621,
+   1.6293103448275863,
+   1.6655172413793105,
+   1.7017241379310346,
+   1.7379310344827588,
+   1.774137931034483,
+   1.810344827586207,
+   1.8465517241379312,
+   1.8827586206896554,
+   1.9189655172413795,
+   1.9551724137931037,
+   1.9913793103448278,
+   2.027586206896552,
+   2.063793103448276,
+   2.1
+  ],
+  "cmax": 4,
+  "p_values": [
+   0,
+   1,
+   2
+  ],
+  "max_patterns_per_c": null,
+  "maxiter": 24,
+  "popsize": 7,
+  "polish": false,
+  "seed": 18,
+  "val_fraction": 0.25,
+  "trim_t": 3,
+  "trim_x": 0,
+  "noise_percent": 5.0,
+  "smooth_sigma_t": 0.0,
+  "smooth_sigma_x": 0.0,
+  "lam_t": 1e-08,
+  "lam_x": 1e-06,
+  "regularized_time_kind": "caputo",
+  "regularized_space_kind": "caputo",
+  "regularized_space_side": "left",
+  "power_mode": "raw",
+  "spectral_riesz": true,
+  "selection": "elbow",
+  "sparse_relaxed_tol": 0.08,
+  "two_point_elbow_margin": 0.15,
+  "selected_contribution_prune_tol": 0.0001,
+  "selected_coef_prune_abs_tol": 1e-10,
+  "selected_coef_prune_rel_tol": 0.001,
+  "exact_order_refit": true,
+  "exact_order_polish": true,
+  "alpha_branch_epsilon": 0.001,
+  "branch_aware_time": true,
+  "duplicate_beta_gap": 0.04,
+  "duplicate_penalty": 0.02,
+  "ridge": 0.001,
+  "beta_min_positive": 0.0,
+  "auto_stop": true,
+  "auto_stop_min_c": 2,
+  "auto_stop_patience": 1,
+  "auto_stop_rel_improvement": 0.03,
+  "auto_stop_log10_improvement": 0.02,
+  "auto_stop_use_selection_stability": true,
+  "auto_stop_selection_patience": 1,
+  "progress": false,
+  "progress_de": false,
+  "progress_leave": false,
+  "weak_space_kind": null
+ },
+ "clean_sha256": "fdfd463fd9e20d67fbc9283de7276f8b1cbec429f2447264f07866fe7c7465e4",
+ "noisy_sha256": "1f757bc64339898f4ee3deb1d9126097dbbef4abcd650c84ea7470e95b49c248",
+ "metadata": {
+  "system": "space",
+  "seed": 18,
+  "grid": [
+   90,
+   96
+  ],
+  "horizon": 1.0,
+  "tests": [
+   30,
+   48
+  ],
+  "widths": [
+   0.0707865168539326,
+   0.5555555555555556
+  ],
+  "clean_sha256": "fdfd463fd9e20d67fbc9283de7276f8b1cbec429f2447264f07866fe7c7465e4",
+  "original_sha256": "cb1cc5dd793448417f058d9ea943640bccdbd6903c067fb2872898430b8c55f8",
+  "reference_sha256": "44d80cea1332c2e55feadc2bdebbd192133641cf14631464f414d3c651550a7a",
+  "reference_relative_l2": 2.1394589962589887e-16,
+  "reference_quadrature_relative_l2": 0.0,
+  "geometry": {
+   "s_beta": 0.2306665598992846,
+   "relative_endpoint_field_change": 0.20990081994437754,
+   "mode1_ratio": 1.0134474319564533,
+   "mode2_ratio": 0.9573252030560284,
+   "mode3_ratio": 0.884053697988278
+  },
+  "baseline_geometry": {
+   "s_beta": 0.11491217708753423,
+   "relative_endpoint_field_change": 0.03947580859955727,
+   "mode1_ratio": 1.0134474319564533,
+   "mode2_ratio": 0.9573252030560288,
+   "mode3_ratio": 0.8840536979882778
+  },
+  "original_initial_mean": -0.0010951126447255528,
+  "rich_initial_mean": -0.001095112644725587,
+  "original_initial_centered_norm": 6.624800039135504,
+  "rich_initial_centered_norm": 6.624800039135502
+ },
+ "selected": {
+  "c": 2,
+  "alpha": 1.0,
+  "alpha_mode": "integer",
+  "p_tuple": [
+   0,
+   0
+  ],
+  "beta_tuple": [
+   0.0,
+   1.6945249352836063
+  ],
+  "coefficients": [
+   0.03430772875498093,
+   0.1711284116292152
+  ],
+  "train_mse": 1.305333774052841e-07,
+  "val_mse": 1.3327093111299225e-07,
+  "train_rel_mse": 0.017734048933672735,
+  "val_rel_mse": 0.020032188237515503,
+  "aic": -5691.1174136967065,
+  "bic": -5675.5729975709055,
+  "objective": -1.6982716074927187,
+  "full_data_rel_l2": 0.13459064470742377,
+  "n_train": 1080,
+  "n_val": 360,
+  "backend": "weak-pareto-de",
+  "equation": "partial_t u = (0.034308)*D_x^0.00000 u + (0.17113)*D_x^1.69452 u",
+  "terms": [
+   [
+    0,
+    0.0
+   ],
+   [
+    0,
+    1.6945249352836063
+   ]
+  ]
+ },
+ "metrics": {
+  "symbolic_form_ok": true,
+  "support_power_ok": true,
+  "operator_structure_ok": true,
+  "e_alpha": 0.0,
+  "alpha_mode_ok": true,
+  "selected_alpha_mode": "integer",
+  "truth_alpha_mode": "integer",
+  "e_beta_max": 0.04452493528360635,
+  "e_xi_max": 0.14230678112191916,
+  "e_xi_l2": 0.05716514573283426,
+  "e_xi_abs_max": 0.008871588370784805,
+  "val_rel_mse": 0.020032188237515503,
+  "full_data_rel_l2": 0.13459064470742377
+ },
+ "elapsed_seconds": 4.469807995999872,
+ "relative_noise_rms": 0.028373605976794246,
+ "best_by_c": {
+  "1": {
+   "c": 1,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0
+   ],
+   "beta_tuple": [
+    2.0523107394740707
+   ],
+   "coefficients": [
+    0.126062768996755
+   ],
+   "train_mse": 2.4025501308594237e-07,
+   "val_mse": 2.641586979623236e-07,
+   "train_rel_mse": 0.032640649030305474,
+   "val_rel_mse": 0.0397061588597425,
+   "aic": -5448.817682873737,
+   "bic": -5441.045474810837,
+   "objective": -1.4011421241852962,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "scipy-de:integer",
+   "equation": "partial_t u = (0.12606)*D_x^2.05231 u",
+   "terms": [
+    [
+     0,
+     2.0523107394740707
+    ]
+   ]
+  },
+  "2": {
+   "c": 2,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0,
+    0
+   ],
+   "beta_tuple": [
+    0.0,
+    1.6506787801849436
+   ],
+   "coefficients": [
+    0.037252892912567184,
+    0.17626453345868037
+   ],
+   "train_mse": 1.305333774052841e-07,
+   "val_mse": 1.3327093111299225e-07,
+   "train_rel_mse": 0.017734048933672735,
+   "val_rel_mse": 0.020032188237515503,
+   "aic": -5691.1174136967065,
+   "bic": -5675.5729975709055,
+   "objective": -1.6982716074927187,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "weak-pareto-de",
+   "equation": "partial_t u = (0.037253)*D_x^0.00000 u + (0.17626)*D_x^1.65068 u",
+   "terms": [
+    [
+     0,
+     0.0
+    ],
+    [
+     0,
+     1.6506787801849436
+    ]
+   ]
+  },
+  "3": {
+   "c": 3,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0,
+    0,
+    2
+   ],
+   "beta_tuple": [
+    0.0,
+    1.6233904395895906,
+    1.050672402911476
+   ],
+   "coefficients": [
+    0.03857904406899942,
+    0.18067180913956146,
+    -0.000870342724078403
+   ],
+   "train_mse": 1.3216126501508584e-07,
+   "val_mse": 1.3235546570867024e-07,
+   "train_rel_mse": 0.017955211054078997,
+   "val_rel_mse": 0.01989458302120045,
+   "aic": -5689.598860227403,
+   "bic": -5666.282236038702,
+   "objective": -1.701265158979995,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "scipy-de:integer",
+   "equation": "partial_t u = (0.038579)*D_x^0.00000 u + (0.18067)*D_x^1.62339 u + (-0.00087034)*u^2 D_x^1.05067 u",
+   "terms": [
+    [
+     0,
+     0.0
+    ],
+    [
+     0,
+     1.6233904395895906
+    ],
+    [
+     2,
+     1.050672402911476
+    ]
+   ]
+  }
+ },
+ "pareto_sizes": [
+  1,
+  2,
+  3
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "pairs": 20,
+  "fresh_observation_hashes_distinct_from_initial_five": 20,
+  "shared_original_clean_field": true,
+  "raw_inputs_regenerated_exactly": 20,
+  "gaussian4_inputs_regenerated_exactly": 20,
+  "full_configurations_checked": 40,
+  "support_and_complete_flags_recomputed": 40,
+  "conditional_coefficient_errors_recomputed": 40,
+  "paired_interval_independently_recomputed": true
+}

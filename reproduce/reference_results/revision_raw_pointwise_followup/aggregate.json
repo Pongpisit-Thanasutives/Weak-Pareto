@@ -1,0 +1,83 @@
+{
+  "n_fits": 20,
+  "completed_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "missing_seeds": [],
+  "arms": {
+    "strong_raw": {
+      "n": 20,
+      "qualifying_seeds": [],
+      "conditional_errors": {
+        "e_alpha": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "e_beta_max": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "e_xi_max": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "e_xi_l2": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        }
+      },
+      "all_run_fit": {
+        "n": 20,
+        "mean": 0.8493016753005639,
+        "sample_sd": 0.004001585779583594
+      },
+      "support": {
+        "k": 0,
+        "n": 20,
+        "wilson95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "branch": {
+        "k": 20,
+        "n": 20,
+        "wilson95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "complete": {
+        "k": 0,
+        "n": 20,
+        "wilson95": [
+          0.0,
+          0.16112515805281938
+        ]
+      }
+    }
+  }
+}

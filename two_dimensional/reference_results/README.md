@@ -1,3 +1,3 @@
-# Reported two-dimensional results
+# Corrected primary two-dimensional results
 
-This directory contains the independently reproduced 70-run archive used by the manuscript: 25 runs for Benchmark A, 25 for Benchmark B, and 20 spatial-window sensitivity runs. `summary_2d.csv` is derived from the three per-run JSONL files. The reproduction manifest records the environment, data hashes, search settings, and weak-row count.
+This archive contains 70 completed fits using separate subunit, exact integer and superunit temporal candidates. Targets are never interpolated across alpha=1. The original fields and noise seeds are unchanged. The superseded single-grid results are preserved in `../legacy_single_grid_reference_results/`. `summary_2d.csv` is derived from the per-run JSONL files; the reproduction manifest records the code hashes and complete environments.

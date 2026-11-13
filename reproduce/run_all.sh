@@ -1,42 +1,31 @@
 #!/usr/bin/env bash
 #
-# run_all.sh -- regenerate the manuscript's INTERNAL tables and figures.
+# run_all.sh -- rerun the original one-dimensional benchmark tables, Figures 2--4
+# and related sensitivity, forward-simulation and ablation checks.
+# See reproduce/README.md for the revision experiments, graphical overview,
+# two-dimensional study, frozen-soil fits and adapted Yu comparison.
 #
-# This driver does NOT run the Yu et al. neural fractional-discovery comparison (Table with
-# label tab:yu / Appendix I); regenerate that separately with
-#   scripts/run_yu2025_comparison.sh
-#
-# By default this runs at the full experiment budgets, i.e. the settings
-# used for the non-"--fast" path in reproduce/_repro_common.py:
-#   * seeds 0..4 (5 seeds)
-#   * differential evolution SciPy population multiplier x generations = 7 x 24
-#     (the multiplier 7 gives 7*(c+1) individuals for a support of size c)
-#   * noise levels 0, 1, 5, 10, 20 (%)
-# This is intentionally slow (the weak-vs-strong sweep dominates the runtime).
+# The full-budget profile uses seeds 0..4, a differential-evolution population
+# multiplier of 7 and 24 generations. The main noise sweep uses 0/1/5/10/20%.
 #
 # Usage:
-#   reproduce/run_all.sh [--fast] [--smoke] [-j N|--jobs N|--jobs=N]
-#                        [--figdir DIR] [--outdir DIR]
+#   bash reproduce/run_all.sh [--fast | --smoke] [-j N | --jobs N | --jobs=N]
+#                             [--figdir DIR] [--outdir DIR]
 #
-#     (no flags)     full publication budget
-#     -j, --jobs N   parallel workers for independent runs (default 2;
-#                    alternatively set FPDE_REPRO_JOBS)
-#     --figdir DIR   write figures into DIR (e.g. your manuscript's figures/
-#                    directory, to overwrite the placeholders); default results/figures
-#     --outdir DIR   write the table CSV and .tex rows into DIR; default results
-#     --fast         small budget: quick, NOT publication quality
-#     --smoke        tiny deterministic Burgers weak/strong self-test
-#     -h | --help    show this help
+#     (no flags)     original publication settings
+#     -j, --jobs N   parallel workers (default 2 or FPDE_REPRO_JOBS)
+#     --figdir DIR   figure output directory (default results/figures)
+#     --outdir DIR   table and diagnostic output directory (default results)
+#     --fast         reduced computational budget
+#     --smoke        test suite and a small Burgers discovery run
+#     -h, --help     show this help
 #
-# The reproduction scripts import the fractional_pareto package. Run this from
-# the package (so its parent directory is the package root), or set the
-# environment variable FRACTIONAL_PARETO_DIR to the package directory. The
-# wrapper puts that directory on PYTHONPATH automatically and can be invoked
-# from any working directory.
+# Paths are relative to the repository root. The wrapper resolves that root
+# and adds it to PYTHONPATH; FRACTIONAL_PARETO_DIR overrides the import path.
 #
 set -euo pipefail
 
-usage() { sed -n '3,36p' "${BASH_SOURCE[0]}" | sed 's/^#\{0,1\} \{0,1\}//'; }
+usage() { sed -n '3,/^set -euo pipefail$/{ /^set -euo pipefail$/!p; }' "${BASH_SOURCE[0]}" | sed 's/^#\{0,1\} \{0,1\}//'; }
 
 # Resolve the directory of this script and the repository root (its parent).
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -127,7 +116,7 @@ export NUMEXPR_NUM_THREADS="${NUMEXPR_NUM_THREADS:-1}"
 cd "${REPO_ROOT}"
 
 echo "=================================================================="
-echo " fractional_pareto -- regenerate all tables and figures"
+echo " fractional_pareto -- original one-dimensional benchmarks"
 echo "   package root : ${PKG_ROOT}"
 echo "   budget       : ${MODE}"
 echo "   workers      : ${JOBS}"
@@ -167,6 +156,7 @@ if [ "${SMOKE}" -eq 1 ]; then
   echo "    - forward-model validation"
   echo "    - representative-equation generation"
   echo "    - component ablation"
+  echo "    - local spatial-order identifiability and elbow-margin diagnostics"
   echo
   echo "Smoke workflow completed successfully (tests + tiny Burgers weak/strong discovery)."
   exit 0
@@ -176,9 +166,9 @@ fi
 # versions whose `set -u` handling treats an empty `${array[@]}` expansion as an
 # unbound variable (the cause of the former BUDGET_ARGS[@] failure).
 
-# --- 0/7: shared run cache ---------------------------------------------------
+# --- 0/9: shared run cache ---------------------------------------------------
 echo
-echo ">>> [0/7] Precomputing shared discovery runs (jobs=${JOBS}, resumable cache) ..."
+echo ">>> [0/9] Precomputing shared discovery runs (jobs=${JOBS}, resumable cache) ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/precompute_campaign.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
@@ -186,9 +176,9 @@ cmd+=(--jobs "${JOBS}")
 "${cmd[@]}"
 echo ">>> shared precompute finished in ${SECONDS}s"
 
-# --- 1/7: tables -------------------------------------------------------------
+# --- 1/9: tables -------------------------------------------------------------
 echo
-echo ">>> [1/7] Generating tables from the shared cache ..."
+echo ">>> [1/9] Generating tables from the shared cache ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/make_tables.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
@@ -196,9 +186,9 @@ cmd+=(--outdir "${OUTDIR}")
 "${cmd[@]}"
 echo ">>> tables finished in ${SECONDS}s"
 
-# --- 2/7: figures (Figures 1-3) ---------------------------------------------
+# --- 2/9: figures (Figures 2-4) ---------------------------------------------
 echo
-echo ">>> [2/7] Generating figures ..."
+echo ">>> [2/9] Generating figures ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/make_figures.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
@@ -206,9 +196,9 @@ cmd+=(--figdir "${FIGDIR}")
 "${cmd[@]}"
 echo ">>> figures finished in ${SECONDS}s"
 
-# --- 3/7: weak-row (K) sensitivity + conditioning (Appendix F) --------------
+# --- 3/9: weak-row (K) sensitivity + conditioning --------------
 echo
-echo ">>> [3/7] Weak-row sensitivity (Appendix F, Table F2) ..."
+echo ">>> [3/9] Weak-row sensitivity (tab:ksens) ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/make_ksens.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
@@ -216,9 +206,9 @@ cmd+=(--jobs "${JOBS}" --outdir "${OUTDIR}")
 "${cmd[@]}"
 echo ">>> K-sensitivity finished in ${SECONDS}s"
 
-# --- 4/7: forward-model validation (Appendix G) -----------------------------
+# --- 4/9: forward-model validation -----------------------------
 echo
-echo ">>> [4/7] Forward-model validation (Appendix G, Table G3) ..."
+echo ">>> [4/9] Forward-model validation (tab:forward) ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/make_forward.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
@@ -226,9 +216,9 @@ cmd+=(--outdir "${OUTDIR}")
 "${cmd[@]}"
 echo ">>> forward validation finished in ${SECONDS}s"
 
-# --- 5/7: representative discovered equations (Appendix H) -----------------
+# --- 5/9: representative discovered equations -----------------
 echo
-echo ">>> [5/7] Representative discovered equations (Appendix H, Table H4) ..."
+echo ">>> [5/9] Representative discovered equations (tab:equations) ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/make_equations.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
@@ -236,15 +226,38 @@ cmd+=(--outdir "${OUTDIR}")
 "${cmd[@]}"
 echo ">>> discovered equations finished in ${SECONDS}s"
 
-# --- 6/7: component ablation on FADE ----------------------------------------
+# --- 6/9: component ablation on FADE ----------------------------------------
 echo
-echo ">>> [6/7] Component ablation on FADE (weak library / continuous orders / polishing) ..."
+echo ">>> [6/9] Component ablation on FADE (weak library / continuous orders / polishing) ..."
 SECONDS=0
 cmd=(python3 -u "${SCRIPT_DIR}/make_ablation.py")
 [ "${FAST}" -eq 0 ] || cmd+=(--fast)
 cmd+=(--outdir "${OUTDIR}")
 "${cmd[@]}"
 echo ">>> ablation finished in ${SECONDS}s"
+
+
+# --- 7/9: support-conditioned local spatial-order identifiability -------------
+echo
+echo ">>> [7/9] Support-conditioned local spatial-order identifiability ..."
+SECONDS=0
+cmd=(python3 -u "${SCRIPT_DIR}/run_local_order_identifiability.py" --out "${OUTDIR}/order_identifiability")
+[ "${FAST}" -eq 0 ] || cmd+=(--fast)
+"${cmd[@]}"
+echo ">>> local order-identifiability diagnostic finished in ${SECONDS}s"
+
+# --- 8/9: two-point elbow-margin sensitivity ---------------------------------
+echo
+echo ">>> [8/9] Two-point elbow-margin sensitivity ..."
+SECONDS=0
+cmd=(python3 -u "${SCRIPT_DIR}/run_elbow_margin_sensitivity.py" --out "${OUTDIR}/elbow_margin_sensitivity" --jobs "${JOBS}")
+if [ "${FAST}" -eq 0 ]; then
+  cmd+=(--all-noise --verify-full-rd-space)
+else
+  cmd+=(--fast)
+fi
+"${cmd[@]}"
+echo ">>> elbow-margin sensitivity finished in ${SECONDS}s"
 
 # --- summary -----------------------------------------------------------------
 echo
@@ -255,7 +268,5 @@ ls -1 "${OUTDIR}"/table_*.csv "${OUTDIR}"/table_*.tex 2>/dev/null | sed 's/^/   
 echo " Figures:"
 ls -1 "${FIGDIR}"/*.png 2>/dev/null | sed 's/^/   /' || true
 echo
-echo " Next: paste each .tex file's rows into the matching tabular* in"
-echo " main.tex, and (re)run with --figdir pointing at the manuscript's"
-echo " figures/ directory to replace the placeholder figures in place."
+echo " See reproduce/README.md for the revision experiments and the figure workflows."
 echo "=================================================================="

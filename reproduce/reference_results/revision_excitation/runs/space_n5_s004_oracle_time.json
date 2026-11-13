@@ -1,0 +1,345 @@
+{
+ "system": "space",
+ "seed": 4,
+ "noise": 5.0,
+ "method": "oracle_time",
+ "measurement_seed": 13772533230364130501,
+ "config": {
+  "backend": "spectral_l1",
+  "alpha_grid": [
+   1.0
+  ],
+  "beta_grid": [
+   0.0,
+   0.03620689655172414,
+   0.07241379310344828,
+   0.10862068965517242,
+   0.14482758620689656,
+   0.18103448275862072,
+   0.21724137931034485,
+   0.253448275862069,
+   0.2896551724137931,
+   0.3258620689655173,
+   0.36206896551724144,
+   0.39827586206896554,
+   0.4344827586206897,
+   0.47068965517241385,
+   0.506896551724138,
+   0.5431034482758621,
+   0.5793103448275863,
+   0.6155172413793104,
+   0.6517241379310346,
+   0.6879310344827587,
+   0.7241379310344829,
+   0.7603448275862069,
+   0.7965517241379311,
+   0.8327586206896552,
+   0.8689655172413794,
+   0.9051724137931035,
+   0.9413793103448277,
+   0.9775862068965518,
+   1.013793103448276,
+   1.05,
+   1.0862068965517242,
+   1.1224137931034484,
+   1.1586206896551725,
+   1.1948275862068967,
+   1.2310344827586208,
+   1.267241379310345,
+   1.3034482758620691,
+   1.3396551724137933,
+   1.3758620689655174,
+   1.4120689655172416,
+   1.4482758620689657,
+   1.4844827586206897,
+   1.5206896551724138,
+   1.556896551724138,
+   1.5931034482758621,
+   1.6293103448275863,
+   1.6655172413793105,
+   1.7017241379310346,
+   1.7379310344827588,
+   1.774137931034483,
+   1.810344827586207,
+   1.8465517241379312,
+   1.8827586206896554,
+   1.9189655172413795,
+   1.9551724137931037,
+   1.9913793103448278,
+   2.027586206896552,
+   2.063793103448276,
+   2.1
+  ],
+  "cmax": 4,
+  "p_values": [
+   0,
+   1,
+   2
+  ],
+  "max_patterns_per_c": null,
+  "maxiter": 24,
+  "popsize": 7,
+  "polish": false,
+  "seed": 4,
+  "val_fraction": 0.25,
+  "trim_t": 3,
+  "trim_x": 0,
+  "noise_percent": 5.0,
+  "smooth_sigma_t": 0.0,
+  "smooth_sigma_x": 0.0,
+  "lam_t": 1e-08,
+  "lam_x": 1e-06,
+  "regularized_time_kind": "caputo",
+  "regularized_space_kind": "caputo",
+  "regularized_space_side": "left",
+  "power_mode": "raw",
+  "spectral_riesz": true,
+  "selection": "elbow",
+  "sparse_relaxed_tol": 0.08,
+  "two_point_elbow_margin": 0.15,
+  "selected_contribution_prune_tol": 0.0001,
+  "selected_coef_prune_abs_tol": 1e-10,
+  "selected_coef_prune_rel_tol": 0.001,
+  "exact_order_refit": true,
+  "exact_order_polish": true,
+  "alpha_branch_epsilon": 0.001,
+  "branch_aware_time": true,
+  "duplicate_beta_gap": 0.04,
+  "duplicate_penalty": 0.02,
+  "ridge": 0.001,
+  "beta_min_positive": 0.0,
+  "auto_stop": true,
+  "auto_stop_min_c": 2,
+  "auto_stop_patience": 1,
+  "auto_stop_rel_improvement": 0.03,
+  "auto_stop_log10_improvement": 0.02,
+  "auto_stop_use_selection_stability": true,
+  "auto_stop_selection_patience": 1,
+  "progress": false,
+  "progress_de": false,
+  "progress_leave": false,
+  "weak_space_kind": null
+ },
+ "clean_sha256": "12ddcf50908e6d89909d6ac58dfea544be56deecd49b4d47d1173fe8618bc67e",
+ "noisy_sha256": "34b0a3567e25de0bf70e29e42f700877b8dc445c3470c7e88a30ee3547ea762f",
+ "metadata": {
+  "system": "space",
+  "seed": 4,
+  "grid": [
+   90,
+   96
+  ],
+  "horizon": 1.0,
+  "tests": [
+   30,
+   48
+  ],
+  "widths": [
+   0.0707865168539326,
+   0.5555555555555556
+  ],
+  "clean_sha256": "12ddcf50908e6d89909d6ac58dfea544be56deecd49b4d47d1173fe8618bc67e",
+  "original_sha256": "6e3bf1485d50e277edb82c5c3745f05e3d61e169bdf8a168e9a44f31b522ebe2",
+  "reference_sha256": "ca5982e2bad18d6dc634405346d1874caac448eabe86a401d7d93d710314b717",
+  "reference_relative_l2": 2.5850859263407543e-16,
+  "reference_quadrature_relative_l2": 0.0,
+  "geometry": {
+   "s_beta": 0.22890272461745434,
+   "relative_endpoint_field_change": 0.21391854348442582,
+   "mode1_ratio": 1.013447431956453,
+   "mode2_ratio": 0.9573252030560288,
+   "mode3_ratio": 0.884053697988278
+  },
+  "baseline_geometry": {
+   "s_beta": 0.12964245501180358,
+   "relative_endpoint_field_change": 0.041455397339058904,
+   "mode1_ratio": 1.0134474319564533,
+   "mode2_ratio": 0.9573252030560289,
+   "mode3_ratio": 0.8840536979882782
+  },
+  "original_initial_mean": -0.004225895888983564,
+  "rich_initial_mean": -0.004225895888983543,
+  "original_initial_centered_norm": 6.526094095084586,
+  "rich_initial_centered_norm": 6.526094095084585
+ },
+ "selected": {
+  "c": 2,
+  "alpha": 1.0,
+  "alpha_mode": "integer",
+  "p_tuple": [
+   0,
+   0
+  ],
+  "beta_tuple": [
+   0.0,
+   1.6383372788620791
+  ],
+  "coefficients": [
+   0.042131513933162223,
+   0.18144016091356252
+  ],
+  "train_mse": 1.5484184423318745e-07,
+  "val_mse": 1.5990459849773636e-07,
+  "train_rel_mse": 0.021277920431446173,
+  "val_rel_mse": 0.021308965730032808,
+  "aic": -5625.52784521662,
+  "bic": -5609.983429090819,
+  "objective": -1.6714376290582151,
+  "full_data_rel_l2": 0.1457932596227585,
+  "n_train": 1080,
+  "n_val": 360,
+  "backend": "weak-pareto-de",
+  "equation": "partial_t u = (0.042132)*D_x^0.00000 u + (0.18144)*D_x^1.63834 u",
+  "terms": [
+   [
+    0,
+    0.0
+   ],
+   [
+    0,
+    1.6383372788620791
+   ]
+  ]
+ },
+ "metrics": {
+  "symbolic_form_ok": true,
+  "support_power_ok": true,
+  "operator_structure_ok": true,
+  "e_alpha": 0.0,
+  "alpha_mode_ok": true,
+  "selected_alpha_mode": "integer",
+  "truth_alpha_mode": "integer",
+  "e_beta_max": 0.011662721137920773,
+  "e_xi_max": 0.05328784832772337,
+  "e_xi_l2": 0.013950980467490411,
+  "e_xi_abs_max": 0.0021315139331622227,
+  "val_rel_mse": 0.021308965730032808,
+  "full_data_rel_l2": 0.1457932596227585
+ },
+ "elapsed_seconds": 5.330812780999622,
+ "relative_noise_rms": 0.029115570965985958,
+ "best_by_c": {
+  "1": {
+   "c": 1,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0
+   ],
+   "beta_tuple": [
+    2.071636931426858
+   ],
+   "coefficients": [
+    0.12604524552111818
+   ],
+   "train_mse": 3.1086891544097373e-07,
+   "val_mse": 3.350434557575062e-07,
+   "train_rel_mse": 0.04271871134137062,
+   "val_rel_mse": 0.04464805630283066,
+   "aic": -5363.242014147786,
+   "bic": -5355.469806084886,
+   "objective": -1.3501974428298378,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "scipy-de:integer",
+   "equation": "partial_t u = (0.12605)*D_x^2.07164 u",
+   "terms": [
+    [
+     0,
+     2.071636931426858
+    ]
+   ]
+  },
+  "2": {
+   "c": 2,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0,
+    0
+   ],
+   "beta_tuple": [
+    0.0,
+    1.6451653577394154
+   ],
+   "coefficients": [
+    0.0414014561319122,
+    0.1810555376389849
+   ],
+   "train_mse": 1.5484184423318745e-07,
+   "val_mse": 1.5990459849773636e-07,
+   "train_rel_mse": 0.021277920431446173,
+   "val_rel_mse": 0.021308965730032808,
+   "aic": -5625.52784521662,
+   "bic": -5609.983429090819,
+   "objective": -1.6714376290582151,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "weak-pareto-de",
+   "equation": "partial_t u = (0.041401)*D_x^0.00000 u + (0.18106)*D_x^1.64517 u",
+   "terms": [
+    [
+     0,
+     0.0
+    ],
+    [
+     0,
+     1.6451653577394154
+    ]
+   ]
+  },
+  "3": {
+   "c": 3,
+   "alpha": 1.0,
+   "alpha_mode": "integer",
+   "p_tuple": [
+    0,
+    0,
+    2
+   ],
+   "beta_tuple": [
+    0.10540693951127489,
+    1.5575547224966533,
+    0.8154646242143095
+   ],
+   "coefficients": [
+    -0.052315222054415474,
+    0.19967997977917046,
+    -0.0025706310083550813
+   ],
+   "train_mse": 1.5394403544032043e-07,
+   "val_mse": 1.5538854954653532e-07,
+   "train_rel_mse": 0.02115454613199965,
+   "val_rel_mse": 0.0207071548175239,
+   "aic": -5631.841350768975,
+   "bic": -5608.524726580274,
+   "objective": -1.6838795694761766,
+   "full_data_rel_l2": null,
+   "n_train": 1080,
+   "n_val": 360,
+   "backend": "scipy-de:integer",
+   "equation": "partial_t u = (-0.052315)*D_x^0.10541 u + (0.19968)*D_x^1.55755 u + (-0.0025706)*u^2 D_x^0.81546 u",
+   "terms": [
+    [
+     0,
+     0.10540693951127489
+    ],
+    [
+     0,
+     1.5575547224966533
+    ],
+    [
+     2,
+     0.8154646242143095
+    ]
+   ]
+  }
+ },
+ "pareto_sizes": [
+  1,
+  2,
+  3
+ ]
+}

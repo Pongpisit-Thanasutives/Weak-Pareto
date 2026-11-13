@@ -1,0 +1,52 @@
+{
+  "frozen_utc": "2026-11-04T13:20:45.573583+00:00",
+  "protocol_sha256": "c8a7af28bfb989ef0fbb9b4cbfcc48e48587296ca12e18b234b397653206cbc7",
+  "protocol": {
+    "schema": "paired-smoothing-confirmation-v1",
+    "benchmark": "paper_FADE_tsfade_fft",
+    "noise_percent": 10.0,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "arms": [
+      "weak_raw",
+      "strong_gaussian4"
+    ],
+    "n_fits": 40,
+    "workers": 1,
+    "observations": "one fixed FADE trajectory; twenty new independent noise realizations; paired arms share each realization",
+    "noise": "observed=clean*(1+0.10*Uniform[-1,1]); np.random.default_rng(seed)",
+    "strong_filter": "Gaussian sigma=(4,4) grid intervals; nearest time and periodic space",
+    "weak_filter": "none; existing paper weak-test windows unchanged",
+    "choice": "Gaussian4 frozen after the earlier 0--6/NLM sweep and before these new seeds; no new tuning; earlier seeds0--4 excluded",
+    "search": "same paper config and seed per pair; maxiter24,popsize7,cmax4; existing bounds,powers,stopping,elbow margin; no order polishing",
+    "final_refit": "both libraries: exact selected-order operators, all finite rows, normalized ridge0.001; support and orders unchanged",
+    "primary_estimand": "mean paired difference strong_gaussian4 minus weak_raw in e_xi_max, conditional on both arms recovering support/powers",
+    "primary_interval": "two-sided paired-t 95% CI over qualifying seed differences; df=n_pairs-1; no interval for fewer than2 pairs",
+    "secondary_errors": "e_alpha,e_beta_max,e_xi_l2; descriptive paired mean and sample SD on the same qualifying pairs; no additional intervals",
+    "recovery": "all20 seeds retained in support, branch and complete counts; Wilson95%; complete requires correct branch/identity labels and absolute order errors<=0.15, no coefficient cutoff",
+    "failure_handling": "support failures remain in counts and per-run models; no zero imputation; execution errors halt instead of silently removing a seed",
+    "pooling": "do not pool these20 seeds with the earlier5 in the primary confirmation",
+    "scope": "conditional single-trajectory comparison; widths and weak windows are not tuned; no claim of optimal denoising or general superiority"
+  },
+  "runs_present_at_freeze": 0
+}

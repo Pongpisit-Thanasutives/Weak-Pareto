@@ -204,6 +204,7 @@ def dataset_candidate_config(dataset_name: str) -> DiscoveryConfig:
     if dataset_name == "paper_ADE_Convection_diffusion":
         return DiscoveryConfig(
             backend="regularized",
+            weak_space_kind="riemann_liouville",  # historical bounded ADE weak library
             alpha_grid=_grid_with_required(0.80, 1.20, 9, (1.00,)),
             beta_grid=_grid_with_required(0.70, 2.00, 27, (1.00, 2.00)),
             cmax=4,
@@ -467,6 +468,7 @@ def config_search_space_fingerprint(config: DiscoveryConfig) -> dict[str, Any]:
         "regularized_time_kind": config.regularized_time_kind,
         "regularized_space_kind": config.regularized_space_kind,
         "regularized_space_side": config.regularized_space_side,
+        "weak_space_kind": config.weak_space_kind,
         "lam_t": float(config.lam_t),
         "lam_x": float(config.lam_x),
     }

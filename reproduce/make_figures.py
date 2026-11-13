@@ -64,9 +64,9 @@ plt.rcParams.update({
     "font.size": 15,
     "axes.labelsize": 16,
     "axes.titlesize": 16,
-    "xtick.labelsize": 14,
-    "ytick.labelsize": 14,
-    "legend.fontsize": 13,
+    "xtick.labelsize": 14.5,
+    "ytick.labelsize": 14.5,
+    "legend.fontsize": 14.5,
     "lines.linewidth": 2.0,
     "lines.markersize": 7,
     "figure.dpi": 200,
@@ -75,8 +75,7 @@ plt.rcParams.update({
 
 # Consistent, colour-blind-safe palette
 _C_WEAK = "#0C5DA5"    # blue   -> weak (proposed)
-_C_STRONG = "#FF2C00"  # red    -> strong-form at 0%
-_C_STRONG_FADE5 = "#FF9500"  # orange -> strong-form FADE at 5%
+_C_STRONG = "#C83232"  # red    -> unregularised strong form
 _C_SEL = "#FF8C00"     # orange -> selected-model highlight
 
 
@@ -91,10 +90,10 @@ def _curve(name: str, noises: list[float], seeds: list[int], fast: bool, runner)
             # unrecovered structure has no meaningful coefficient error
             if m["symbolic_form_ok"]:
                 vals.append(m["e_xi_max"])
-        vals = np.array([v for v in vals if np.isfinite(v)]) if any(np.isfinite(v) for v in vals) else np.array([np.nan])
-        mean.append(np.nanmean(vals))
-        lo.append(np.nanmin(vals))
-        hi.append(np.nanmax(vals))
+        finite_vals = [v for v in vals if np.isfinite(v)]
+        mean.append(float(np.mean(finite_vals)) if finite_vals else np.nan)
+        lo.append(min(finite_vals) if finite_vals else np.nan)
+        hi.append(max(finite_vals) if finite_vals else np.nan)
     return np.array(mean), np.array(lo), np.array(hi)
 
 
@@ -103,7 +102,7 @@ def robustness_figure(figdir: str, fast: bool) -> str:
     seeds = default_seeds(fast)
     fig, axes = plt.subplots(
         1, len(ROBUSTNESS_BENCHMARKS),
-        figsize=(4.3 * len(ROBUSTNESS_BENCHMARKS), 3.7),
+        figsize=(4.3 * len(ROBUSTNESS_BENCHMARKS), 4.15),
     )
     if len(ROBUSTNESS_BENCHMARKS) == 1:
         axes = [axes]
@@ -114,13 +113,10 @@ def robustness_figure(figdir: str, fast: bool) -> str:
         ax.plot(x, wm, "o-", color=_C_WEAK)
 
         # Parameter error is defined only at noise levels where the strong-form
-        # method recovers the support/power pattern. Show those isolated values
-        # as horizontal dotted references instead of visually connecting them.
-        finite_idx = np.flatnonzero(np.isfinite(sm))
-        for idx in finite_idx:
-            noise = float(x[idx])
-            colour = _C_STRONG_FADE5 if (name == "paper_FADE_tsfade_fft" and np.isclose(noise, 5.0)) else _C_STRONG
-            ax.axhline(float(sm[idx]), color=colour, linestyle=":", linewidth=2.4)
+        # method recovers the support/power pattern.
+        finite = np.isfinite(sm)
+        ax.plot(x[finite], sm[finite], linestyle="none", color=_C_STRONG,
+                marker="D", markersize=9, markerfacecolor="none", markeredgewidth=1.5)
 
         ax.set_xlabel(r"noise level (\%)")
         ax.set_ylabel("rel. coefficient error $e_\\xi^{\\max}$")
@@ -136,18 +132,16 @@ def robustness_figure(figdir: str, fast: bool) -> str:
     legend_handles = [
         Line2D([0], [0], color=_C_WEAK, marker="o", linestyle="-",
                linewidth=2.0, markersize=7, label="weak (proposed)"),
-        Line2D([0], [0], color=_C_STRONG, linestyle=":", linewidth=2.4,
-               label=r"strong-form (0\% noise)"),
-        Line2D([0], [0], color=_C_STRONG_FADE5, linestyle=":", linewidth=2.4,
-               label=r"strong-form (FADE, 5\% noise)"),
+        Line2D([0], [0], color=_C_STRONG, linestyle="none", marker="D", markersize=9,
+               markerfacecolor="none", markeredgewidth=1.5, label="unregularised strong"),
     ]
-    fig.legend(handles=legend_handles, loc="upper center", ncol=3,
+    fig.legend(handles=legend_handles, loc="upper center", ncol=2,
                frameon=False, bbox_to_anchor=(0.5, 1.035),
                handlelength=2.2, columnspacing=1.2)
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.91))
     path = os.path.join(figdir, "Fig2.pdf")
-    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.04)
-    fig.savefig(os.path.join(figdir, "Fig2.png"), dpi=600, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.12)
+    fig.savefig(os.path.join(figdir, "Fig2.png"), dpi=600, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
     return path
 
@@ -170,8 +164,8 @@ def pareto_figure(figdir: str, fast: bool) -> str:
     ax.grid(alpha=0.3)
     fig.tight_layout()
     path = os.path.join(figdir, "Fig3.pdf")
-    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.04)
-    fig.savefig(os.path.join(figdir, "Fig3.png"), dpi=600, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(os.path.join(figdir, "Fig3.png"), dpi=600, bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
     return path
 
@@ -199,7 +193,7 @@ def burgers_figure(figdir: str, fast: bool) -> str:
         true_res.append(true_rel)
         competing_res.append(competing_rel)
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.7))
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.15))
     im = axes[0].pcolormesh(data.x, data.t, data.U, shading="auto", cmap="RdBu_r")
     axes[0].set_xlabel("x")
     axes[0].set_ylabel("t")
@@ -210,16 +204,17 @@ def burgers_figure(figdir: str, fast: bool) -> str:
     axes[1].set_xlabel(r"noise level (\%)")
     axes[1].set_ylabel("weak residual")
     axes[1].set_title("recovery margin")
-    axes[1].legend()
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="lower center",
+               ncol=2, frameon=False)
     axes[1].grid(alpha=0.3)
     axes[0].text(-0.16, 1.10, "(a)", transform=axes[0].transAxes,
                  fontsize=16, fontweight="bold", va="top")
     axes[1].text(-0.16, 1.10, "(b)", transform=axes[1].transAxes,
                  fontsize=16, fontweight="bold", va="top")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     path = os.path.join(figdir, "Fig4.pdf")
-    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.04)
-    fig.savefig(os.path.join(figdir, "Fig4.png"), dpi=600, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.12)
+    fig.savefig(os.path.join(figdir, "Fig4.png"), dpi=600, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
     return path
 
@@ -228,7 +223,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fast", action="store_true", help="small budget/seeds for a quick run")
     ap.add_argument("--figdir", default=os.path.join("results", "figures"),
-                    help="output directory for figures (point at the paper's figures/ to overwrite placeholders)")
+                    help="output directory for Figures 2--4")
     ap.add_argument("--only", choices=["robustness", "pareto", "burgers"], default=None)
     args = ap.parse_args()
     os.makedirs(args.figdir, exist_ok=True)

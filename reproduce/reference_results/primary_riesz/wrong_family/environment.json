@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "measurement_namespace": 20261103,
+  "engine": "original explicit weak rows",
+  "spatial_family": "spectral_directional",
+  "horizon_factor": 4,
+  "DE_popsize": 7,
+  "DE_maxiter": 24
+}

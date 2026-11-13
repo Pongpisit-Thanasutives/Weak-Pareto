@@ -19,7 +19,7 @@ as a drop-in, integrated-feature alternative to strong-form candidate libraries.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from math import ceil
 from typing import Callable, Iterable, Literal, Sequence
@@ -57,10 +57,10 @@ class FractionalOperatorSpec:
         Side of a one-sided operator. ``"symmetric"`` averages left and right
         GL stencils. Riesz ignores this parameter because it is self-adjoint.
     caputo_initial:
-        Boundary convention for Caputo mode. ``"first"`` subtracts the first
-        grid value along the operator axis. ``"zero"`` gives a zero initial
-        polynomial. For 1 < order <= 2, the first derivative in the initial
-        polynomial is estimated by a first-order boundary difference.
+        Boundary convention for Caputo mode. ``"first"`` subtracts the Taylor
+        polynomial at the starting endpoint of each stencil (left or right).
+        ``"zero"`` assumes zero endpoint data. For 1 < order <= 2 the slope
+        is estimated by a first-order difference at the same endpoint.
     """
 
     kind: FractionalKind
@@ -76,6 +76,8 @@ class FractionalOperatorSpec:
             raise ValueError("side must be 'left', 'right', or 'symmetric'")
         if self.axis not in {"t", "x"}:
             raise ValueError("axis must be 't' or 'x'")
+        if self.caputo_initial not in {"first", "zero"}:
+            raise ValueError("caputo_initial must be 'first' or 'zero'")
         if float(self.order) < 0.0:
             raise ValueError("order must be nonnegative")
         if self.kind in {"caputo", "riemann_liouville", "grunwald_letnikov"} and float(self.order) > 2.0 + 1e-12:
@@ -254,9 +256,9 @@ def caputo_corrected_field(U: NDArray[np.float64], axis: int, order: float, h: f
 
     For 0 < order <= 1, subtract the initial value. For 1 < order <= 2,
     subtract the initial value plus a one-sided boundary-slope estimate from the
-    first two samples times the axis coordinate. This helper belongs to the
-    optional Volterra target; the reported L1-adjoint superunit experiment does
-    not call it. The operation is vectorized over all other dimensions.
+    first two samples times the axis coordinate. This helper is used for the
+    optional Volterra target. The reported L1-adjoint experiment uses the
+    transpose of the L1 matrix directly.
     """
     if initial not in {"first", "zero"}:
         raise ValueError("initial must be 'first' or 'zero'")
@@ -287,12 +289,13 @@ def gaussian_test_matrix(
     periodic: bool = False,
     normalize: bool = True,
 ) -> NDArray[np.float64]:
-    """Build smooth Gaussian test functions on a 1-D grid.
+    """Build Gaussian test samples on a 1-D grid.
 
-    The output has shape ``(n_tests, n_grid)``.  Gaussian tests are not compactly
-    supported, but for periodic Riesz operators and interior time windows they
-    provide stable, spectrally localized weak features.  Their derivatives and
-    fractional adjoints are computed numerically by this module.
+    The output has shape ``(n_tests, n_grid)``. Gaussian tests are not compactly
+    supported. Periodic samples use shortest distance and have an antipodal
+    derivative kink; they are not a globally smooth periodisation. Derivatives
+    and fractional adjoints are computed by the discrete operators in this
+    module, whose transpose identity does not require continuum smoothness.
     """
     x = _as_float_array(grid, name="grid")
     if width <= 0:
@@ -342,7 +345,8 @@ def fourier_test_matrix(
     max_mode = int(max_mode)
     if max_mode < 0:
         raise ValueError("max_mode must be nonnegative")
-    max_mode = min(max_mode, max(0, n // 2 - 1))
+    # On even grids the Nyquist mode has no independent sine partner.
+    max_mode = min(max_mode, (n - 1) // 2)
     L = float(h * n)
     rows: list[NDArray[np.float64]] = []
     if include_constant:
@@ -427,15 +431,8 @@ def caputo_l1_matrix(n: int, alpha: float, h: float) -> sparse.csr_matrix:
         raise ValueError("alpha must lie in [0, 2]")
     if h <= 0:
         raise ValueError("h must be positive")
-    if alpha <= EPS:
-        return sparse.eye(n, format="csr")
-    if abs(alpha - 1.0) < 1e-11:
-        D = sparse.lil_matrix((n, n), dtype=float)
-        D[0, 0] = -1.0 / h; D[0, 1] = 1.0 / h
-        for i in range(1, n - 1):
-            D[i, i - 1] = -0.5 / h; D[i, i + 1] = 0.5 / h
-        D[n - 1, n - 2] = -1.0 / h; D[n - 1, n - 1] = 1.0 / h
-        return D.tocsr()
+    if abs(alpha - round(alpha)) < 1e-11:
+        return integer_time_derivative_matrix(n, h, round(alpha))
     if alpha > 1.0:
         # Compose L1(alpha-1) with the same first-derivative matrix.  This
         # mirrors fpde_derivatives.caputo_l1_time for 1 < alpha < 2.
@@ -472,6 +469,8 @@ def integer_time_derivative_matrix(n: int, h: float, order: int = 1) -> sparse.c
         D[n - 1, n - 2] = -1.0 / h; D[n - 1, n - 1] = 1.0 / h
         return D.tocsr()
     if order == 2:
+        if n < 3:
+            raise ValueError("the second derivative requires at least three time points")
         D = sparse.lil_matrix((n, n), dtype=float)
         for i in range(1, n - 1):
             D[i, i - 1] = 1.0 / (h * h); D[i, i] = -2.0 / (h * h); D[i, i + 1] = 1.0 / (h * h)
@@ -493,10 +492,7 @@ def caputo_l1_adjoint_tests(tests: ArrayLike, grid: ArrayLike, alpha: float) -> 
     h = _uniform_spacing(x, name="grid")
     if phi.ndim != 2 or phi.shape[1] != x.size:
         raise ValueError("tests must have shape (n_tests, n_grid)")
-    if abs(float(alpha) - round(float(alpha))) < 1e-11:
-        D = integer_time_derivative_matrix(x.size, h, int(round(float(alpha))))
-    else:
-        D = caputo_l1_matrix(x.size, float(alpha), h)
+    D = caputo_l1_matrix(x.size, float(alpha), h)
     return phi @ D
 
 
@@ -520,12 +516,25 @@ def adjoint_tests_1d(
     if spec.kind == "integer":
         D = integer_time_derivative_matrix(x.size, h, int(round(float(spec.order))))
         return phi @ D
-    # For left model operators, the weak adjoint is represented by D_left.T on
-    # column vectors.  With row-wise tests this is phi @ D_left.  The same exact
-    # discrete-adjoint rule applies to R-L, Caputo, and GL; Caputo differs only
-    # by data-side initial-polynomial correction during assembly.
+    if spec.kind == "caputo" and spec.caputo_initial == "first" and spec.side == "symmetric":
+        # Each one-sided stencil has its own endpoint Taylor polynomial.
+        left = adjoint_tests_1d(phi, x, replace(spec, side="left"))
+        right = adjoint_tests_1d(phi, x, replace(spec, side="right"))
+        return 0.5 * (left + right)
+
     D = gl_matrix(x.size, float(spec.order), h, spec.side)
-    return phi @ D
+    weights = phi @ D
+    if spec.kind == "caputo" and spec.caputo_initial == "first":
+        # Apply the transpose of f_i -> f_i - f_0 [- i(f_1-f_0)].
+        # Orient the view so index zero is the endpoint of either stencil.
+        oriented = weights[:, ::-1] if spec.side == "right" else weights
+        endpoint_weight = oriented.sum(axis=1)
+        if spec.order > 1.0 + 1e-12:
+            slope_weight = oriented @ np.arange(x.size)
+            oriented[:, 0] += slope_weight
+            oriented[:, 1] -= slope_weight
+        oriented[:, 0] -= endpoint_weight
+    return weights
 
 
 class SeparableWeakLibrary2D:
@@ -588,13 +597,6 @@ class SeparableWeakLibrary2D:
             self._adjoint_cache[spec] = adjoint_tests_1d(self._tests_for_axis(spec), self._grid_for_axis(spec), spec)
         return self._adjoint_cache[spec]
 
-    def _correct_for_caputo(self, F: NDArray[np.float64], spec: FractionalOperatorSpec) -> NDArray[np.float64]:
-        if spec.kind != "caputo" or float(spec.order) <= EPS:
-            return F
-        axis = 0 if spec.axis == "t" else 1
-        h = self.dt if spec.axis == "t" else self.dx
-        return caputo_corrected_field(F, axis=axis, order=float(spec.order), h=h, initial=spec.caputo_initial)
-
     def weak_inner(
         self,
         F: ArrayLike,
@@ -620,7 +622,6 @@ class SeparableWeakLibrary2D:
     def weak_operator_feature(self, F: ArrayLike, spec: FractionalOperatorSpec) -> NDArray[np.float64]:
         """Assemble ``<operator(F), phi>`` by applying ``operator^*`` to tests."""
         arr = np.asarray(F, dtype=float)
-        arr = self._correct_for_caputo(arr, spec)
         if spec.kind == "identity" or abs(float(spec.order)) < EPS:
             return self.weak_inner(arr)
         if spec.axis == "t":

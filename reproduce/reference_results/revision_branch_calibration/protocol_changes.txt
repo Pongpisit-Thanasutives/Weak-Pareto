@@ -1,0 +1,35 @@
+The operational branch calibration campaign supersedes the older fixed-support
+revision_branches control when reporting the final public method. Old outputs
+are retained as a historical diagnostic, not pooled with the new campaign.
+
+Old: direct one-term per-mode optimization with seeds seed+1009*mode_index;
+training-only normalized ridge coefficients; no post-selection exact polish or
+full-data refit; training noise seed=seed; calibration noise seed=100000+seed;
+analytic control forward helper; near-tie and allbranch candidates diagnostically
+rescored only. Counts in old Table7 belong to this protocol.
+
+New: public discover_temporal_branch_candidates does a complete support sweep,
+within-branch elbow/stopping, pruning and exact order polish/full-data refit;
+DE seeds follow the standard support-sweep seed schedule plus original per-mode
+offset; training measurement_seed=SeedSequence([seed,20261103]); calibration and
+final-test streams SeedSequence([seed,20261104,1/2]); all finalists compared by
+public branch_validation solver on the same independently observed calibration
+field. Known prescribed initial fields and zero initial rate are separate
+inputs. Third field is never used for model selection. New controls cover all
+0/1/5% x truealpha(.82,1,1.65) x20 seeds =180 full fits (540branchfinalists).
+
+The focused controls retain cmax1,p0,one positive spatial order; the space-Riesz
+extension uses either the original unrestricted power library or a separately
+declared p0-only library, both with cmax4 and automatic support selection. True
+orders, coefficients and support labels only generate references and post-hoc
+recovery metrics. Incomplete allbranch predictions are marked unavailable;
+no nonlinear candidate is silently removed.
+
+Completeoperator: correct temporal branch, alpha absolute error<=.15, correct
+support/powers, each matched positive spatial order error<=.15, exactidentity
+mode for beta0truth (tolerance1e-8). Coefficient errors are reported separately
+and are not part of completeoperator counts. This matches mainbenchmark rules.
+
+Near-tie diagnostic uses validation score<=1.10*best score, then the same noisy
+calibration field. Its failure can result from excluding the true branch before
+external ranking. The operational option compares ALL retained branch finalists.

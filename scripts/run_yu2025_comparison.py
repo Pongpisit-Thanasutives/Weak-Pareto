@@ -274,7 +274,7 @@ def _summary_markdown(rows: list[dict[str, Any]], manifest: dict[str, Any]) -> s
             f"- Yu profile: `{manifest['yu_profile']}`; protocol `{manifest['yu_protocol']}`; order mode `{manifest['yu_order_mode']}`.",
             "- `yu2025_full` uses the neural reconstruction + Gauss–Jacobi + STRidge + DE framework.",
             "- `yu2025_optimizer_only` replaces only the neural reconstruction by a tensor-product quintic spline, retaining Gauss–Jacobi + STRidge + DE.",
-            "- The adapted neural fractional-discovery framework and optimizer-only comparison remain separate rows.",
+            "- The adapted neural fractional-discovery framework and Yu spline comparison remain separate rows; the spline retains the identifier yu2025_optimizer_only.",
             "- Yu runs are intentionally skipped for periodic signed-Riesz datasets because those operators fall outside the adapter's declared comparison scope.",
             "",
         ]
@@ -302,7 +302,7 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
             "same clean data file and same multiplicative-uniform noise generator/seed",
             "same post-hoc truth metadata and strict operator-recovery tolerances",
             "runtime includes each method's complete fitting framework",
-            "Yu neural and optimizer-only variants are reported separately",
+            "Yu neural and Yu spline variants are reported separately",
             "periodic signed-Riesz cases outside the Yu adapter's declared scope are skipped rather than silently redefined",
         ],
     }

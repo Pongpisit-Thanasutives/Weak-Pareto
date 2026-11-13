@@ -1,0 +1,74 @@
+{
+  "n_attempted": 20,
+  "n_finite": 20,
+  "n_better_than_persistence": 20,
+  "median_finite": 0.028199784370299415,
+  "quartiles_finite": [
+    0.02660160732436265,
+    0.032388705930137686
+  ],
+  "range_finite": [
+    0.02401752376123152,
+    0.04782237190126411
+  ],
+  "median_error_relative_to_change": 0.14574930727670438,
+  "persistence": 0.19348142984146233,
+  "true_solver_floor": 1.8774317179655763e-16,
+  "test_modes": [
+    [
+      0,
+      0.6,
+      0.0
+    ],
+    [
+      2,
+      0.32,
+      -0.18
+    ],
+    [
+      4,
+      0.75,
+      -0.55
+    ],
+    [
+      7,
+      0.65,
+      0.8
+    ],
+    [
+      11,
+      0.24,
+      0.3
+    ]
+  ],
+  "domain": 20.0,
+  "horizon": 1.0,
+  "positive_times_only": true,
+  "training_dataset": "original 5% space-Riesz",
+  "test_initial_mean": 0.6,
+  "tested_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "engine": "explicit",
+  "published_input_directory": "revision_riesz/runs",
+  "ordered_parameters_sha256": "7d505c97765ab9b897f126d6985bb7511ebdffd5ff38fdcbc7474378177db3a5"
+}
